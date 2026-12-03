@@ -135,12 +135,6 @@ and press Ctrl+C (or close it) when you are done. Both helpers need Python 3;
 if neither works, install Python or use any other static file server on port
 8000. Any modern browser on the same machine will do.
 
-POSTING IT ON ITCH.IO OR GITHUB
--------------------------------
-Upload the whole zip as an HTML5 project: the page is in there twice, as
-"guitared.html" and as "index.html", because itch.io only opens index.html.
-On GitHub, attach the zip to a release or drop the files in the repo as they
-are.
 
 PROGRESS
 --------
