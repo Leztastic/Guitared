@@ -24,34 +24,13 @@ This zip is also ready for itch.io's HTML5 uploader (index.html is at the root).
 Any static host works too: upload the files and open the URL it gives you — that
 also fixes the mic, since it is a real http(s) page.
 
-WHAT'S NEW IN 2.8
------------------
-- "First 3 wins" checklist for brand-new players: tune up, learn your first notes, run the slow highway. Auto-ticks as you go,
-  has a "Tuned by ear" skip for no-mic setups, and pays +10 XP once when all three are done. It stays visible in Focus mode.
-  Existing users never see it.
-- Top bar slimmed down: level, theme and screen-awake now live in one "Lv N ⚙️" menu (Esc or outside click closes it).
-- tests/smoke.py: headless check of the whole new-user flow (pip install playwright; playwright install chromium; python3 tests/smoke.py).
+WHAT'S IN IT
+------------
+- 30 lessons (12 from Rock Lead & Technique and Punk Rhythm & Speed, 18 original) with a demo you can hear, a quiz, and a
+  highway run that checks you actually play it.
+- Tuner, metronome, tabs, a practice studio, ear training, Riff Recall, boss gates and a daily 5-minute session with a streak.
+- Rhythm Highway with real-guitar input (mic or interface), calibrated per input device.
+- Five themes. Works fully offline once opened; installable as an app.
+- No ads, no accounts, no subscriptions. Everything you log stays in your browser (localStorage) - nothing is sent anywhere.
 
-WHAT'S NEW IN 2.7
------------------
-- Beginner mode: choosing "New to guitar" + Focused layout hides Riff Recall, Song Mode, the Ear Gym and Studio Mode,
-  and starts the metronome at 70 BPM and the highway at slow speed with quarter notes. Controls stay adjustable.
-  Tools unlock after 3 mastered lessons, or any time with "Show all tools".
-- 3-card beginner primer (strings, reading tab, finger numbers) opens after that pick; reopen it with "Beginner primer".
-- The intro header collapses once you pick a path or master a lesson ("Show intro" brings it back).
-- If the mic is blocked or missing, the highway switches to keyboard mode with a clear message; the file:// banner says so too.
-
-WHAT'S NEW IN 2.6
------------------
-- Update banner: when a new version installs you get a "Reload" prompt.
-- Stay awake: screen stays on while the metronome, a tab, the highway or the mic runs (toggle beside Sound).
-- Latency calibration: Tuner > Latency > "Calibrate by tapping" (sound on first; fine-tune with the slider).
-- First-run welcome: pick a path + Focused layout (only shown when you have no progress).
-- Tab import: import a .txt/.tab file, or drop/paste into the tab editor; lyrics/chords are stripped and string labels fixed.
-- Security: imported assignments/reports are sanitised; backups carry a schema version.
-
-NOTES
------
-- No account, no install, no network calls: one self-contained page (index.html) plus a service worker so it works offline once loaded.
-- Clearing site data / localStorage wipes your practice log and day totals.
-- Audio is only used for the tuner/metronome; nothing is recorded or uploaded.
+See CHANGELOG.txt for what changed in each version. RELEASING.md is for whoever hosts it.
