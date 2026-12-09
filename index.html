@@ -9,10 +9,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
-<meta name="description" content="Guitared v2.8.0 — 30 guitar lessons, tabs and a practice studio in one offline file.">
-<title>Guitared v2.8.0 — guitar lessons, tabs &amp; practice studio</title>
+<meta name="description" content="30 guitar lessons, tabs, a tuner and a practice studio in one free offline app. No ads, no accounts, no subscriptions.">
+<title>Guitared — free offline guitar lessons, tabs &amp; practice studio</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎸</text></svg>">
-<script>try{Object.keys(localStorage).forEach(function(k){var nk=null;if(k.indexOf('rgs_')===0)nk='guitared_'+k.slice(4);else if(k.indexOf('guitared_')===0)nk='guitared_'+k.slice(10);if(nk&&localStorage.getItem(nk)===null)localStorage.setItem(nk,localStorage.getItem(k))});if(localStorage.getItem('guitared_schema')===null)localStorage.setItem('guitared_schema','2');var t=JSON.parse(localStorage.getItem('guitared_theme')||localStorage.getItem('rgs_theme'));document.documentElement.dataset.theme=['stage','amp','zine','vinyl','tube'].indexOf(t)>-1?t:'stage'}catch(e){}</script>
+<script>try{Object.keys(localStorage).forEach(function(k){var nk=null;if(k.indexOf('rgs_')===0)nk='guitared_'+k.slice(4);else if(k.indexOf('guitared_')===0)nk='guitared_'+k.slice(10);if(nk&&localStorage.getItem(nk)===null)localStorage.setItem(nk,localStorage.getItem(k))});if(localStorage.getItem('guitared_schema')===null)localStorage.setItem('guitared_schema','2');var t=JSON.parse(localStorage.getItem('guitared_theme')||localStorage.getItem('rgs_theme'));var sp={};try{sp=JSON.parse(localStorage.getItem('guitared_supp'))||{}}catch(e){}try{if(localStorage.getItem('guitared_onboard')===null)document.documentElement.classList.add('fresh')}catch(e){}document.documentElement.dataset.theme=['stage','amp','zine','vinyl','tube'].concat(sp.on?['spotlight']:[]).indexOf(t)>-1?t:'stage'}catch(e){}</script>
 <style>
 /* Embedded webfonts - licensing
 
@@ -778,6 +778,7 @@ kbd{background:var(--sf2);border:1px solid var(--ln);border-radius:5px;padding:1
 .nupgo:active{transform:scale(.995)}
 /* Nothing shows until nupDraw() names the real step, so the first paint never flashes "Loading…". */
 .nupgo:not([data-k]){visibility:hidden}
+.fresh .nupgo:not([data-k]){visibility:visible}/* brand-new visitors: the static default is already the right first step */
 .nupgo .nupk{font-size:9.5px;font-weight:900;letter-spacing:1.3px;opacity:.75}
 .nupgo b{font-size:16.5px;font-weight:900;line-height:1.25}
 .nupgo em{font-style:normal;font-size:11.5px;font-weight:700;opacity:.85;line-height:1.4}
@@ -980,13 +981,17 @@ body.hero-min .hero{display:none}
 /* checklist must survive Focus mode (which hides every Learn child except #studio) */
 #panel-learn.lesson-focus > #firstWins{display:block!important;grid-column:span 12}
 #navMenuBtn{display:inline-flex!important;align-items:center}
+#hcD{text-align:center;margin:8px 0}.hcd{display:inline-block;width:12px;height:12px;border-radius:50%;margin:0 3px;background:currentColor;opacity:.25}.hcd.on{background:#4ade80;opacity:1}
+.dly{margin:0 0 9px;padding:10px 12px;border:1px solid var(--ln);border-radius:12px;background:var(--sf2)}.dly .fwh b{font-size:14px}.dly .dstr{margin-left:auto;font-weight:700}.dly .fwl{margin-top:8px}.dly .dgo{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+[data-theme=spotlight]{--bg:#120b05;--bg2:#3b200c;--sf:#1e130a;--sf2:#2d1a0d;--ink:#fff3dc;--mut:#c9a97f;--ln:#523417;--br:#ffc233;--br2:#e8671f;--bink:#2a1400;--root:#ffd23f;--third:#ff8f6b;--four:#ff9e2c;--five:#ffe27a;--sev:#7fd3c4;--scl:#e6b422;--free:#4d3a22;--ghost:#35261a;--ok:#9fd356;--warn:#ffd23f;--bad:#e0552b;--info:#7fd3c4;--w1:#b5651d;--w2:#5a2a0c;--mt1:#fff1d6;--mt2:#a98a62;--bone:#fff4e0;--inlay:#f3d98d;--dink:#1c1008;--flib:#fff3dc;--glow:rgba(255,194,51,.32);--sh:rgba(12,6,2,.62);--scrim:rgba(14,8,3,.82);--tab:#2a1a0c;--tabink:#fff3dc;--tabln:#5a3d1c;--hm1:#2a1707;--hm2:#8a5410;--hm3:#e0912a;--hm4:#fff0cf}
+.supb{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:60;max-width:560px;margin:0 auto;padding:10px 12px;border:1px solid var(--ln);border-radius:12px;background:var(--sf2);box-shadow:0 6px 24px var(--sh);font-size:13px;line-height:1.4}.supb .io{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}.sgoal{margin:8px 0;padding:8px 10px;border-radius:10px;border:1px dashed var(--ln)}.sgoal b{color:var(--br)}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="lights" aria-hidden="true"><i class="l1"></i><i class="l2"></i></div>
 <nav id="nav"><div class="navin">
-<a class="brand" href="#guide" data-a="tab-go" data-tab="learn"><span class="ic">🎸</span><span><b>Guitared</b></span><em>v2.8.0</em></a>
+<a class="brand" href="#guide" data-a="tab-go" data-tab="learn"><span class="ic">🎸</span><span><b>Guitared</b></span><em>v2.11.5</em></a>
 <div class="nlinks" id="nlinks" role="tablist" aria-label="Sections">
 <button type="button" role="tab" id="tab-learn" data-tab="learn" aria-selected="true" aria-controls="panel-learn" class="on" title="Lessons, today's review and your plan">🎓 Learn</button>
 <button type="button" role="tab" id="tab-practice" data-tab="practice" aria-selected="false" aria-controls="panel-practice" tabindex="-1" title="Highway, recall and the gym">🛣 Practice</button>
@@ -1050,7 +1055,7 @@ body.hero-min .hero{display:none}
 <div class="gbody">
 <p class="gline" id="gwelcome"></p>
 <div class="seg nuppaths" id="paths" role="group" aria-label="Practice path"><button data-p="new">🌱 New to guitar</button><button data-p="rock">🤘 Rock player</button><button data-p="punk">⚡ Punk fast-track</button></div>
-<button class="nupgo" id="nupGo" type="button" data-a="nup-go"><span class="nupk" id="nupKicker">NEXT UP</span><b id="nupTitle">Loading…</b><em id="nupMeta"></em></button>
+<button class="nupgo" id="nupGo" type="button" data-a="nup-go"><span class="nupk" id="nupKicker">NEXT STEP</span><b id="nupTitle">Tune up first</b><em id="nupMeta">≈3 min · Tap string 6 for a reference tone, or start the mic tuner.</em></button>
 <div class="nupalt">
 <button class="btn s" data-a="nup-daily">▶ 15-min review</button>
 <button class="btn s" data-a="nup-plan">🗓️ Plan</button>
@@ -1280,8 +1285,10 @@ E|--------------------------------|</pre>
 <div class="tabgrid" id="tabGrid"></div>
 </details>
 <div id="tabEditorWrap" style="display:none">
-<div class="mh" style="margin:10px 0 6px">✎ Custom tab editor <span class="sub">paste or type standard 6-line tab (several systems OK; 3 characters ≈ one eighth note) · press Play</span></div>
+<div class="mh" style="margin:10px 0 6px">✎ Custom tab editor <span class="sub">paste or type standard 6-line tab (several systems OK) · bars between | lines are fitted to the time signature, so any spacing keeps even timing · press Play</span></div>
 <textarea class="tabeditor" id="tabEditor" spellcheck="false" placeholder="e|----------------|&#10;B|----------------|&#10;G|----------------|&#10;D|----------------|&#10;A|--0--0--3--3--5-|&#10;E|--0--0--3--3--5-|"></textarea>
+<div class="io" style="margin-top:8px;align-items:center;gap:10px;flex-wrap:wrap"><label class="sub" for="tabSig">Time signature <select id="tabSig"><option>4/4</option><option>3/4</option><option>5/4</option><option>6/8</option><option>7/8</option></select></label><label class="sub" for="tabFit">Bars <select id="tabFit"><option value="1">Fit to the bar (even timing)</option><option value="0">Raw spacing (3 characters = ⅛)</option></select></label><label class="sub" for="tabSnap">Snap <select id="tabSnap"><option value="">Off</option><option value="8">⅛ notes</option><option value="16">1/16 notes</option><option value="T">Triplets</option></select></label></div>
+<p class="sub" id="tabFitNote" aria-live="polite" style="margin:6px 0 0"></p>
 <div class="io" style="margin-top:8px">
 <button class="btn s p" id="tabEditorPlay">▶ Play this tab</button>
 <button class="btn s" id="tabEditorSave">💾 Save to library</button>
@@ -1417,7 +1424,7 @@ E|--------------------------------|</pre>
 </main>
 </div>
 <footer>
-<span>🎸 Guitared v2.8.0 · Rock Lead &amp; Technique + Punk Rhythm &amp; Speed + 18 original lessons · 30 lessons in one practice loop</span>
+<span>🎸 Guitared v2.11.5 · Rock Lead &amp; Technique + Punk Rhythm &amp; Speed + 18 original lessons · 30 lessons in one practice loop</span>
 <span><kbd>Space</kbd> metronome · <kbd>1</kbd>–<kbd>6</kbd> highway lanes · <kbd>←</kbd><kbd>→</kbd> tour · 🔊 mutes everything</span>
 <div class="fio"><button class="btn s" id="pExport" type="button">⬇ Export progress</button><button class="btn s" id="pImport" type="button">⬆ Import progress</button><button class="btn s" id="pReset" type="button" title="Clear this browser's saved progress">↺ Start over</button><button class="btn s" id="studioModeBtn" type="button">🎓 Studio Mode</button><input type="file" id="pFile" accept="application/json,.json" hidden></div>
 <div id="studioModal" hidden style="position:fixed;inset:0;z-index:470;display:flex;align-items:center;justify-content:center;background:var(--scrim);padding:16px"><div style="width:min(560px,100%);max-height:80vh;overflow:auto;background:var(--sf);border:1px solid var(--br);border-radius:15px;padding:16px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:16px">🎓 Studio Mode (Teacher / Student)</b><button class="tx" id="studioClose">✕</button></div><div class="seg" id="studioTabs" style="margin-bottom:10px"><button data-t="student" class="on">Student View</button><button data-t="teacher">Teacher View</button></div><div id="studioStudent"></div><div id="studioTeacher" hidden></div></div></div>
@@ -1449,11 +1456,11 @@ return LET[li]+(d<0?'b'.repeat(-d):'#'.repeat(d))}
 const mname=m=>SH[((m%12)+12)%12]+(Math.floor(m/12)-1);
 const hz=m=>440*Math.pow(2,(m-69)/12);
 const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/'/g,'&#39;');
 const today=()=>new Date().toLocaleDateString('en-CA'),yday=()=>new Date(Date.now()-864e5).toLocaleDateString('en-CA');
 function rng32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 /* daily XP caps per repeatable source: stops grinding the same activity for unlimited XP */
-const XPCAP={hw:60,rc:120,plan:15,rep:20,gym:60,ear:40,boss:100};
+const XPCAP={hw:60,rc:120,plan:15,rep:20,gym:60,ear:40,boss:100,daily:10};
 function earn(src,n){const d=today();let L=null;try{L=JSON.parse(localStorage.getItem('guitared_xpday')||localStorage.getItem('rgs_xpday'))}catch(e){}
 if(!L||L.d!==d)L={d:d};const got=L[src]||0,pay=Math.max(0,Math.min(n,(XPCAP[src]||1e9)-got));
 L[src]=got+pay;try{localStorage.setItem('guitared_xpday',JSON.stringify(L))}catch(e){}P.xp+=pay;return pay}
@@ -1525,14 +1532,14 @@ if(typeof P.last!=='string')P.last='';if(typeof P.done!=='string')P.done='';
 let sound=S.get('sound',true)!==false;
 const TONE_NAMES={tubeCrunch:'Tube Crunch',chorus80s:'80s Chorus',fuzzDoom:'Fuzz Doom',shimmer12:'12-String Shimmer',arcadeLead:'Arcade Lead'};
 const THEME_NAMES={sunburst:'Vintage Sunburst',neon:'Neon Arcade',crimson:'Tube Amp Crimson',violet:'Dark Mystery Violet',gold:'Overdrive Gold'};
-function unlockedTones(){try{return S.get('unlockedTones',[])}catch(e){return[]}}
-function unlockedThemes(){try{return S.get('unlockedThemes',[])}catch(e){return[]}}
+function unlockedTones(){try{const a=S.get('unlockedTones',[]);return Array.isArray(a)?a.filter(x=>Object.prototype.hasOwnProperty.call(TONE_NAMES,x)):[]}catch(e){return[]}}
+function unlockedThemes(){try{const a=S.get('unlockedThemes',[]);return Array.isArray(a)?a.filter(x=>Object.prototype.hasOwnProperty.call(THEME_NAMES,x)):[]}catch(e){return[]}}
 function isToneUnlocked(id){return unlockedTones().indexOf(id)>=0}
 function isThemeUnlocked(id){return unlockedThemes().indexOf(id)>=0}
 function unlockTone(id){const a=unlockedTones();if(a.indexOf(id)<0){a.push(id);S.set('unlockedTones',a);syncToneSelector();toast('🎸 Unlocked synth tone: '+(TONE_NAMES[id]||id),'ok')}}
 function unlockTheme(id){const a=unlockedThemes();if(a.indexOf(id)<0){a.push(id);S.set('unlockedThemes',a);syncThemeSwitcher();toast('🎨 Unlocked UI theme: '+(THEME_NAMES[id]||id),'ok')}}
 function syncToneSelector(){const sel=$('tone');if(!sel)return;Object.keys(TONE_NAMES).forEach(id=>{const opt=sel.querySelector('option[value="'+id+'"]');if(!opt)return;const unlocked=isToneUnlocked(id);opt.disabled=!unlocked;opt.textContent=unlocked?TONE_NAMES[id]:'🔒 '+TONE_NAMES[id]+' (Beat Boss '+({'tubeCrunch':1,'chorus80s':2,'fuzzDoom':3,'shimmer12':4,'arcadeLead':5}[id])+' with 2+ guitars)'});if(!isToneUnlocked(st.tone)&&TONE_NAMES[st.tone]){st.tone='ac';saveNeck();sel.value='ac'}}
-function applyUITheme(id){id=id||'default';S.set('uiTheme',id);document.body.classList.remove('ui-theme-sunburst','ui-theme-neon','ui-theme-crimson','ui-theme-violet','ui-theme-gold');if(id!=='default')document.body.classList.add('ui-theme-'+id);const sel=$('themeSwitcher');if(sel)sel.value=id}
+function applyUITheme(id){id=Object.prototype.hasOwnProperty.call(THEME_NAMES,id)?id:'default';S.set('uiTheme',id);document.body.classList.remove('ui-theme-sunburst','ui-theme-neon','ui-theme-crimson','ui-theme-violet','ui-theme-gold');if(id!=='default')document.body.classList.add('ui-theme-'+id);const sel=$('themeSwitcher');if(sel)sel.value=id}
 function syncThemeSwitcher(){const sel=$('themeSwitcher');if(!sel)return;const cur=sel.value||S.get('uiTheme','default');sel.innerHTML='<option value="default">🎨 Default</option>'+unlockedThemes().map(id=>'<option value="'+id+'">🎨 '+(THEME_NAMES[id]||id)+'</option>').join('');sel.value=isThemeUnlocked(cur)||cur==='default'?cur:'default';applyUITheme(sel.value)}
 function syncUnlocks(){safe(syncToneSelector,'tone selector');safe(syncThemeSwitcher,'theme switcher')}
 const saveNeck=()=>S.set('neck',{key:st.key,mode:st.mode,labs:st.labs,frets:st.frets,lefty:st.lefty,inlays:st.inlays,tone:st.tone,vol:st.vol,tune:st.tune});
@@ -1673,6 +1680,23 @@ function micSave(){S.set('mic',MIC.prof)}
 function micGain(v){MIC.gain=cl(+v||1,1,4);MIC.prof.gain=MIC.gain;if(MIC.gn)MIC.gn.gain.value=MIC.gain;micSave();return MIC.gain}
 function micLatency(v){MIC.prof.latencyMs=cl(Math.round(+v)||0,-200,200);micSave();return MIC.prof.latencyMs}
 function micLag(){return (MIC.prof.latencyMs||0)/1000}
+/* ── v2.9: Rhythm Highway input delay, stored per input device ──
+   The Highway judges what the pitch detector reports, which lags the pluck (capture + 85 ms window + 150 ms hold).
+   Calibration measures that whole path per input (mic vs interface differ by tens of ms) and the Highway compensates. */
+const CAL={on:false,ev:[],st:null,prev:0,lastOn:0,cb:null};
+MIC.hwLat=0;
+function hwKey(){let id='';try{const t=MIC.stream&&MIC.stream.getAudioTracks()[0];id=t&&t.getSettings?(t.getSettings().deviceId||''):''}catch(e){}
+ if(id){if(S.get('hwlastkey','')!==id)S.set('hwlastkey',id);return id}
+ return MIC.prof.deviceId||S.get('hwlastkey','')||'default'}
+function hwLatMap(){const m=S.get('hwlat',{});return m&&typeof m==='object'&&!Array.isArray(m)?m:{}}
+function hwLatEntry(){const e=hwLatMap()[hwKey()];return e&&Number.isFinite(+e.ms)?e:null}
+const HWHINT=new Set();
+function hwLatSync(){const e=hwLatEntry();MIC.hwLat=e?cl(Math.round(+e.ms),0,600):0;
+ if(!e&&MIC.on){const k=hwKey();if(Object.keys(hwLatMap()).length&&!HWHINT.has(k)){HWHINT.add(k);try{toast('🎯 New input — recalibrate for accurate Highway timing','warn')}catch(x){}}}
+ try{hwCalBadge()}catch(x){}return MIC.hwLat}
+function hwLatSet(ms,kind){const m=hwLatMap();m[hwKey()]={ms:cl(Math.round(+ms)||0,0,600),kind:kind==='line'?'line':'mic',label:MIC.prof.label||'',at:Date.now()};S.set('hwlat',m);
+ const r=hwLatSync();try{if(typeof fwDraw==='function')fwDraw()}catch(x){}return r}
+function hwCalNeeded(){return !!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)&&!S.get('hwcalno',false)&&!Object.keys(hwLatMap()).length}
 let MICTOK=0,MICREC=false;
 function micDetach(){if(MIC.stream){MIC.stream.getTracks().forEach(t=>{try{t.stop()}catch(e){}})}
 if(MIC.gn)try{MIC.gn.disconnect()}catch(e){}if(MIC.lp)try{MIC.lp.disconnect()}catch(e){}if(MIC.src)try{MIC.src.disconnect()}catch(e){}
@@ -1711,7 +1735,7 @@ const tr=s.getAudioTracks()[0];if(tr){let g={};try{g=tr.getSettings?tr.getSettin
  tr.onended=()=>{if(MIC.on)micRecover()}}
 if(fell){MIC.prof.deviceId='';MIC.dev='';if(!silent)toast('🎙 Saved microphone unavailable — using the default','warn')}
 if(MIC.prof.deviceId)MIC.dev=MIC.prof.deviceId;MIC.prof.updatedAt=Date.now();micSave();
-MIC.on=true;MIC.h=[];MIC.miss=0;MIC.cur=null;await devs()}
+MIC.on=true;MIC.h=[];MIC.miss=0;MIC.cur=null;hwLatSync();await devs()}
 async function micRecover(){if(MICREC)return;MICREC=true;
 try{const users=MIC.users.size;if(!users){micOff();return}
  try{await micOpen(MIC.prof.deviceId||undefined,true);toast('🎙 Microphone reconnected','ok')}
@@ -1805,7 +1829,7 @@ if(MIC.smPc===r.pc)MIC.smC+=(raw-MIC.smC)*.25;else{MIC.smPc=r.pc;MIC.smC=raw};
 r.sc=Math.round(MIC.smC*10)/10}
 else{MIC.miss++;if(MIC.miss>6){MIC.h=[];MIC.smPc=null}}
 if(r){if(MIC.lastPc===r.pc)MIC.stable++;else MIC.stable=1;MIC.lastPc=r.pc}else{MIC.stable=0;MIC.lastPc=null}
-MIC.cur=r;if(tuner.on)tunerDraw(r);if(typeof qkTuner==='function')qkTuner(r);if(CO.on)coachFeed(r,n);if(RC.on&&RC.mode==='mic')rcFeed(r,n);if(HW.on&&HW.mic)hwFeed(r,n);if(typeof CR!=='undefined'&&CR.on)crFeed(r,n);
+MIC.cur=r;if(DIAG.on)diagFrame(n,f,r);if(tuner.on)tunerDraw(r);if(typeof qkTuner==='function')qkTuner(r);if(CO.on)coachFeed(r,n);if(RC.on&&RC.mode==='mic')rcFeed(r,n);if(CAL.on)calFeed(r,n);if(HW.on&&HW.mic)hwFeed(r,n);if(typeof CR!=='undefined'&&CR.on)crFeed(r,n);
 const lf=$('miclvlfill');if(lf)lf.style.width=(MIC.level*100).toFixed(0)+'%';
 const ms=$('micstab');if(ms)ms.textContent='stability '+(MIC.stable||0)+' frames'+(MIC.gate?' · gate '+MIC.gate:'')}
 /* ── MIC PROFILE / QUALITY / TAKE HOOK (phase 0) ── */
@@ -1816,6 +1840,98 @@ return{on:MIC.on,deviceId:MIC.prof.deviceId||'',label:MIC.prof.label||'',rms:+rm
 const TAKES=[];
 function takeResult(activity,payload){const rec=Object.assign({activity:String(activity),at:new Date().toISOString()},payload||{},{mic:micQuality()});TAKES.push(rec);if(TAKES.length>200)TAKES.shift();return rec}
 if(typeof window!=='undefined')window.__gtdMic={takes:TAKES,quality:micQuality,takeResult:takeResult,profile:()=>Object.assign({},MIC.prof),save:micSave,error:micError,open:micOpen,close:micOff,get:micGet,put:micPut,gain:micGain,latency:micLatency,lag:micLag,node:()=>MIC.gn};
+/* ── v2.11.5: detection log (diagnostics) ──
+   Opt-in and local. While armed it keeps the last ~15 s of exactly what the pitch detector was handed (the post-gain, post-low-pass
+   analyser window, stitched together from its overlapping 4096-sample reads), one log row per detection frame, and the drill events.
+   Nothing is written to storage or sent anywhere; the only way it leaves the device is a file you save and share yourself. */
+const DIAG={on:false,max:15,sr:0,win:4096,chunks:[],total:0,prev:null,prevN:0,frames:[],ev:[],gaps:[],t0:0};
+function diagReset(){DIAG.chunks=[];DIAG.total=0;DIAG.prev=null;DIAG.prevN=0;DIAG.frames=[];DIAG.ev=[];DIAG.gaps=[];DIAG.t0=0}
+/* where does window w start inside prev? returns the number of NEW samples at the end of w, or null if the windows do not overlap */
+function diagStitch(prev,w,hop){const N=w.length;
+ const ok=d=>{const m=N-d;if(m<64||d<1)return false;for(let k=0;k<16;k++){const i=Math.floor(k*(m-1)/15);if(w[i]!==prev[d+i])return false}for(let i=0;i<m;i++)if(w[i]!==prev[d+i])return false;return true};
+ for(let o=0;o<=N;o++){if(ok(hop+o))return hop+o;if(o&&ok(hop-o))return hop-o}/* nearest-to-the-guess first; the whole range is searched so a late animation frame can never be mistaken for a gap */
+ return null}
+function diagBadge(){const b=$('cdiag');if(b)b.textContent=DIAG.on?'🔴':'🔧'}
+function diagFrame(n,f,r){diagBadge();const sr=AC.sampleRate,w=new Float32Array(MIC.buf),N=w.length;
+ if(!DIAG.t0){DIAG.t0=n;DIAG.sr=sr;DIAG.win=N}
+ let add=null;
+ if(DIAG.prev&&DIAG.prev.length===N&&DIAG.sr===sr){const d=diagStitch(DIAG.prev,w,Math.round((n-DIAG.prevN)*sr/1000));if(d!==null&&d<N)add=w.subarray(N-d);else if(d===N)add=new Float32Array(0)}
+ if(add===null){if(DIAG.prev)DIAG.gaps.push(DIAG.total+N);add=w}/* first window: nothing to stitch to; later: a stall longer than the window starts a new run (logged as a gap) */
+ DIAG.chunks.push({start:DIAG.total,data:add});DIAG.total+=add.length;DIAG.prev=w;DIAG.prevN=n;
+ const t=(CO&&CO.on)?coachTarget():null;
+ DIAG.frames.push({n:Math.round(n-DIAG.t0),pos:DIAG.total,f:f>0?+f.toFixed(3):-1,rms:+(MIC.rms||0).toFixed(5),pk:+(MIC.peak||0).toFixed(3),cf:+(MIC.conf||0).toFixed(3),hz:r?+r.hz.toFixed(2):0,mi:r?r.midi:null,ct:r?r.cents:null,tg:t==null?null:t});
+ const keep=Math.round(DIAG.max*sr);
+ while(DIAG.chunks.length>1&&DIAG.total-DIAG.chunks[1].start>=keep)DIAG.chunks.shift();
+ const base=DIAG.chunks.length?DIAG.chunks[0].start:0;
+ while(DIAG.frames.length&&DIAG.frames[0].pos-N<base)DIAG.frames.shift();
+ const t0n=DIAG.frames.length?DIAG.frames[0].n:0;while(DIAG.ev.length&&DIAG.ev[0].n<t0n)DIAG.ev.shift()}
+function diagEv(k,o){if(!DIAG.t0)return;const e=Object.assign({n:Math.round(performance.now()-DIAG.t0),k:k},o||{});DIAG.ev.push(e);if(DIAG.ev.length>400)DIAG.ev.shift()}
+function diagSeconds(){const a=DIAG.chunks.length?DIAG.total-DIAG.chunks[0].start:0;return DIAG.sr?a/DIAG.sr:0}
+function diagBuild(sec){sec=sec||10;const sr=DIAG.sr||AC.sampleRate;if(!DIAG.chunks.length)return null;
+ const base=DIAG.chunks[0].start,want=Math.max(base,DIAG.total-Math.round(sec*sr)),N=DIAG.win;
+ const first=DIAG.frames.find(fr=>fr.pos-N>=want);const start=first?Math.min(want,first.pos-N):want;
+ const out=new Float32Array(DIAG.total-start);let o=0;
+ DIAG.chunks.forEach(c=>{const a=Math.max(start,c.start),b=c.start+c.data.length;if(b>a){out.set(c.data.subarray(a-c.start,b-c.start),o);o+=b-a}});
+ const frames=DIAG.frames.filter(fr=>fr.pos-N>=start).map(fr=>Object.assign({},fr,{pos:fr.pos-start}));
+ const n0=frames.length?frames[0].n:0,ev=DIAG.ev.filter(e=>e.n>=n0).map(e=>Object.assign({},e,{n:e.n-n0}));
+ frames.forEach(fr=>{fr.n-=n0});
+ const q=(typeof micQuality==='function')?micQuality():{};
+ return{format:'guitared-capture',v:1,app:(document.querySelector('.brand em')||{}).textContent||'',when:new Date().toISOString(),sr:sr,win:N,
+  input:{label:MIC.prof.label||'',gain:MIC.prof.gain||1,gate:MIC.prof.gate||0,lowpassHz:1000,noiseFloor:q.noiseFloor||0,latencyMs:MIC.prof.latencyMs||0,highwayDelayMs:MIC.hwLat||0},
+  coach:(CO&&CO.ex)?{drill:CO.ex.id||'',name:CO.ex.n||'',notes:CO.ex.notes||[],matchOctave:!!CO.oct,holdMs:380}:null,
+  frames:frames,events:ev,gaps:DIAG.gaps.filter(g=>g>start).map(g=>g-start),samples:out.length,audio:diagB64(out)}}
+function diagB64(f32){const u=new Uint8Array(f32.buffer,f32.byteOffset,f32.byteLength);let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}
+function diagFromB64(b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Float32Array(u.buffer)}
+function diagWav(f32,sr){const n=f32.length,b=new ArrayBuffer(44+n*2),v=new DataView(b);const W=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+ W(0,'RIFF');v.setUint32(4,36+n*2,true);W(8,'WAVE');W(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);W(36,'data');v.setUint32(40,n*2,true);
+ let m=0;for(let i=0;i<n;i++)m=Math.max(m,Math.abs(f32[i]));const g=m>0?Math.min(8,.9/m):1;/* normalised so a quiet take is audible; the JSON keeps the real levels */
+ for(let i=0;i<n;i++)v.setInt16(44+i*2,Math.max(-1,Math.min(1,f32[i]*g))*32767,true);return new Blob([b],{type:'audio/wav'})}
+/* what the detector made of a take: runs the REAL detector over the saved windows (so it also proves the file is faithful) */
+function diagReplay(cap,opt){opt=opt||{};const a=diagFromB64(cap.audio),N=cap.win||4096,sr=cap.sr,save={rms:MIC.rms,peak:MIC.peak,conf:MIC.conf,noise:MIC.noise,gate:MIC.gate};
+ MIC.gate=(cap.input&&cap.input.gate)||0;const rows=[];let agree=0,cmp=0,maxd=0,hist=[],miss=0;
+ cap.frames.forEach(fr=>{const w=new Float32Array(N);w.set(a.subarray(Math.max(0,fr.pos-N),fr.pos));const f=acf(w,sr),cf=MIC.conf,rms=MIC.rms;
+  let hz=0,mi=null,ct=null;
+  if(f>=55&&f<=1600){hist.push(f);if(hist.length>5)hist.shift();const q=[...hist].sort((x,y)=>x-y),m=q[q.length>>1],mf=69+12*Math.log2(m/440);mi=Math.round(mf);hz=m;ct=Math.round((mf-mi)*100);miss=0}else{miss++;if(miss>6)hist=[]}
+  if(typeof fr.f==='number'&&!opt.ignoreLogged){cmp++;const lf=fr.f,same=(lf<0&&!(f>0))||(lf>0&&f>0&&Math.abs(lf-f)<=Math.max(.01,lf*1e-4));if(same)agree++;else if(lf>0&&f>0)maxd=Math.max(maxd,Math.abs(lf-f))}
+  rows.push({n:fr.n,f:f>0?+f.toFixed(3):-1,rms:+rms.toFixed(5),cf:+cf.toFixed(3),hz:+hz.toFixed(2),mi:mi,ct:ct,tg:fr.tg==null?null:fr.tg,pk:fr.pk})});
+ Object.assign(MIC,{rms:save.rms,peak:save.peak,conf:save.conf,noise:save.noise,gate:save.gate});
+ return{frames:rows.length,compared:cmp,agree:agree,agreePct:cmp?+(100*agree/cmp).toFixed(1):null,maxDiffHz:+maxd.toFixed(3),rows:rows,summary:diagSummary(rows,380)}}
+function diagSummary(rows,hold){const n=rows.length;if(!n)return{frames:0,hints:['Nothing recorded yet.']};
+ const voiced=rows.filter(r=>r.mi!=null),med=a=>{if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y);return s[s.length>>1]};
+ let flips=0,oct=0,run=1,best=1,runPc=1,bestPc=1;
+ for(let i=1;i<n;i++){const a=rows[i-1],b=rows[i];
+  if(a.mi!=null&&b.mi!=null){if(a.mi!==b.mi){flips++;if((a.mi-b.mi)%12===0)oct++;run=1}else run++;if(((a.mi%12)+12)%12===((b.mi%12)+12)%12)runPc++;else runPc=1}else{run=1;runPc=1}
+  best=Math.max(best,run);bestPc=Math.max(bestPc,runPc)}
+ const step=n>1?(rows[n-1].n-rows[0].n)/(n-1):60,need=Math.ceil(hold/step)+1;
+ const s={frames:n,voicedPct:Math.round(100*voiced.length/n),noPitchPct:Math.round(100*(n-voiced.length)/n),medianRms:+med(rows.map(r=>r.rms)).toFixed(4),medianClarity:+med(voiced.map(r=>r.cf)).toFixed(2),
+  lowClarityPct:voiced.length?Math.round(100*voiced.filter(r=>r.cf<.6).length/voiced.length):0,noteChanges:flips,octaveFlips:oct,longestSameNoteMs:Math.round(best*step),longestSamePitchClassMs:Math.round(bestPc*step),holdNeededMs:hold,framesNeeded:need,
+  clippingPct:Math.round(100*rows.filter(r=>(r.pk||0)>=.98).length/n),hints:[]};
+ if(s.noPitchPct>50)s.hints.push('More than half the readings had no pitch at all: the signal is too quiet or too noisy for a reading. Raise the input level, or lower the fuzz/gain.');
+ if(s.clippingPct>5)s.hints.push('The input is clipping ('+s.clippingPct+'% of readings). Lower the input gain at the source.');
+ if(voiced.length>3&&s.octaveFlips>=Math.max(2,.15*voiced.length))s.hints.push('The pitch keeps jumping an octave ('+s.octaveFlips+' times). That resets the lock timer. Match octave off will help.');
+ if(s.longestSameNoteMs<hold)s.hints.push('The same note never stayed steady for '+hold+' ms (best run '+s.longestSameNoteMs+' ms), which is why notes do not lock. This is the main thing to fix.');
+ if(voiced.length&&s.lowClarityPct>40)s.hints.push('Many readings were unclear ('+s.lowClarityPct+'% low clarity): heavy distortion or ringing neighbouring strings.');
+ if(!s.hints.length)s.hints.push('The readings look healthy: steady notes, clear pitch.');
+ return s}
+function diagOpen(){if($('dgDlg'))return;
+ const ov=v26ov('<h3>🔧 Detection log</h3><p class="sub">If Guitared keeps missing notes you are playing correctly, this records what it hears so the problem can be fixed for <b>your</b> setup. It only listens while it is turned on, keeps just the last 15 seconds in memory, saves nothing automatically and sends nothing anywhere. The only way it leaves your device is a file you save and share yourself.</p><p class="sub"><b>1.</b> Press Start recording, then start the drill and play as normal. <b>2.</b> After a take that should have worked, press Save last 10 s. <b>3.</b> Send me the file.</p><div class="sgoal" id="dgS" aria-live="polite"></div><div class="io" id="dgIO"><button class="btn p" id="dgGo" type="button">Start recording</button><button class="btn s" id="dgSave" type="button">Save last 10 s</button><button class="btn s" id="dgSee" type="button">What does it hear?</button></div><div class="io" style="margin-top:6px"><button class="btn s" id="dgWav" type="button">Save as WAV</button><button class="btn s" id="dgCopy" type="button">Copy to clipboard</button><button class="btn s" id="dgClr" type="button">Discard</button><button class="btn s" id="dgX" type="button">Close</button></div><div class="sub" id="dgR" style="margin-top:8px"></div>','Detection log');ov.id='dgDlg';
+ const st=()=>{const s=diagSeconds();$('dgGo').textContent=DIAG.on?'Pause recording':(s>0?'Resume recording':'Start recording');
+  $('dgS').textContent=(DIAG.on?(MIC.on?'● Recording · ':'● Armed, but the microphone is not listening yet — start the drill · '):'Not recording · ')+s.toFixed(1)+' s buffered · '+DIAG.frames.length+' readings';
+  const has=s>0;['dgSave','dgSee','dgWav','dgCopy','dgClr'].forEach(i=>{$(i).disabled=!has})};
+ const tick=setInterval(()=>{if(!$('dgDlg')){clearInterval(tick);return}st()},300);st();
+ const get=()=>diagBuild(10);
+ const dl=(blob,name)=>{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},1500)};
+ const stamp=()=>new Date().toISOString().replace(/[:T]/g,'-').slice(0,19);
+ $('dgGo').onclick=()=>{if(DIAG.on){DIAG.on=false}else{if(!DIAG.chunks.length)diagReset();DIAG.on=true}diagBadge();st()};
+ $('dgSave').onclick=()=>{const c=get();if(!c){toast('Nothing recorded yet','warn');return}dl(new Blob([JSON.stringify(c)],{type:'application/json'}),'guitared-capture-'+stamp()+'.json');$('dgR').textContent='Saved '+(c.samples/c.sr).toFixed(1)+' s ('+c.frames.length+' readings). If nothing downloaded (some embedded pages block it), use Copy to clipboard and paste it into a text file.'};
+ $('dgWav').onclick=()=>{const c=get();if(!c)return;dl(diagWav(diagFromB64(c.audio),c.sr),'guitared-capture-'+stamp()+'.wav')};
+ $('dgCopy').onclick=async()=>{const c=get();if(!c)return;try{await navigator.clipboard.writeText(JSON.stringify(c));toast('Copied. Paste it into a text file and send it','ok')}catch(e){toast('Copy was blocked by the browser','warn')}};
+ $('dgSee').onclick=()=>{const c=get();if(!c)return;const r=diagReplay(c),s=r.summary;
+  $('dgR').innerHTML='<b>'+s.frames+' readings</b> · '+s.voicedPct+'% had a pitch · median clarity '+s.medianClarity+' · longest steady note '+s.longestSameNoteMs+' ms (the drill needs '+s.holdNeededMs+' ms)<ul style="margin:6px 0 0 18px">'+s.hints.map(h=>'<li>'+esc(h)+'</li>').join('')+'</ul>'};
+ $('dgClr').onclick=()=>{DIAG.on=false;diagReset();diagBadge();$('dgR').textContent='Discarded.';st()};
+ $('dgX').onclick=()=>ov.close();
+ ov.onEsc=()=>{clearInterval(tick)}}
+if(typeof window!=='undefined')window.__gtdDiag={state:DIAG,reset:diagReset,stitch:diagStitch,build:diagBuild,replay:diagReplay,summary:diagSummary,fromB64:diagFromB64,b64:diagB64,open:diagOpen,seconds:diagSeconds};
 /* ═════ WEB MIDI INPUT ═════ */
 /* Lets a MIDI guitar/controller feed notes straight into the coach (and tuner) instead of the
    microphone. Falls back to the mic when no MIDI device is available. */
@@ -2173,7 +2289,7 @@ if(HW.judged>=HW.notes.length)hwFinish()}
 function hwNearest(lane,pc){
 let best=null,bd=1e9;
 HW.notes.forEach(n=>{if(n.judged)return;if(lane!=null&&n.lane!==lane)return;if(pc!=null&&n.pc!==pc)return;
-const d=Math.abs(n.x-HITX);if(d<bd&&d<HW.spd*.22){bd=d;best=n}});
+const d=Math.abs(n.x+(pc!=null?HW.spd*(MIC.hwLat||0)/1000:0)-HITX);if(d<bd&&d<HW.spd*.22){bd=d;best=n}});
 return best?{n:best,d:bd}:null}
 function hwStrike(lane){
 if(!HW.on){hwFlash(lane);pluck(TUNE[st.tune].v[lane]);return}
@@ -2194,7 +2310,7 @@ for(let i=0;i<HW.notes.length;i++){const n=HW.notes[i];if(n.judged)continue;
 const px=n.x;n.x-=dx;
 if(HW.guide&&!HW.mic&&px>=HITX&&n.x<HITX)pluck(n.midi,null,.7);
 if(n.el)n.el.setAttribute('transform','translate('+n.x.toFixed(1)+','+LANEY(n.lane)+')');
-if(n.x<HITX-HW.spd*.24)hwMark(n,'miss');
+if(n.x<HITX-HW.spd*(.24+(HW.mic?(MIC.hwLat||0)/1000:0)))hwMark(n,'miss');
 if(!HW.on)break}}
 async function hwStart(){
 if(HW.on){hwPause();return}
@@ -2216,6 +2332,7 @@ hwStop();const acc=HW.judged?Math.round(HW.hits/HW.judged*100):0;rqHw(HW.src,acc
 const first=HW.score>P.hwbest;if(first)P.hwbest=HW.score;
 const xp=earn('hw',Math.max(4,Math.round(HW.score/40)));saveP();prof();hwStats();
 const boss=!!(typeof BOSS!=='undefined'&&BOSS.live);
+if(!boss&&HW.judged>=4){try{dailyHook('hw')}catch(e){}}
 if(!boss)takeResult('highway',{src:HW.src,score:HW.score,accuracy:acc,hits:HW.hits,judged:HW.judged,perfect:HW.perf,maxCombo:HW.maxCombo,bpm:MT.bpm,den:HW.den,len:HW.len,micInput:HW.mic});
 if(!boss){if(acc>=70){win();conf($('hwconf'))}else lose()}
 if(boss)bossResolve(bossPass(HW.hits,HW.judged),acc);
@@ -2266,10 +2383,15 @@ const TABLIB=[
 ];
 let customTabs=ar('customTabs');
 const TAB={on:false,cur:null,events:[],t0:0,bpm:110,loop:false,band:false,swing:false,triplet:false,vol:.9,bandVol:.7,songUrl:'',cursor:0,total:0,tick:0,raf:null,loopA:0,loopB:0,ramp:false,loopCount:0,_lp:0};
+function tabOptsOf(t){if(t&&t.opts)return t.opts;return t&&t.custom?{fit:true,sig:'4/4',snap:''}:{}}
 function allTabs(){return TABLIB.concat(bossTabList()).concat(customTabs.map((t,i)=>Object.assign({},t,{id:'c'+i,custom:true})))}
 function tabFilter(f){if(f==='all')return allTabs();if(f==='custom')return customTabs.map((t,i)=>Object.assign({},t,{id:'c'+i,custom:true}));
 return allTabs().filter(t=>t.tags&&t.tags.indexOf(f)>=0)}
-function parseTab(text){
+/* opts (custom tabs only): {fit:bool, sig:'4/4'|'3/4'|'5/4'|'6/8'|'7/8', snap:''|'8'|'16'|'T'}.
+   fit: every bar between | lines is stretched to exactly one bar of the time signature, so 2- or 4-characters-per-eighth tabs and
+   unevenly wide bars keep even timing. Library tabs pass no opts and keep the raw 6-columns-per-beat grid. */
+const SIGBEATS={'4/4':4,'3/4':3,'5/4':5,'6/8':3,'7/8':3.5};
+function parseTab(text,opts){opts=opts||{};
 const lines=String(text||'').replace(/\r/g,'').split('\n').map(l=>l.trim()).filter(l=>/^[ebgda]\|/i.test(l));
 if(!lines.length||lines.length%6!==0)return null;
 const _st=(typeof st!=='undefined')?st:null;
@@ -2277,12 +2399,22 @@ const _tune=(_st&&_st.tune&&typeof TUNE!=='undefined'&&TUNE[_st.tune])?_st.tune:
 const tn=(typeof TUNE!=='undefined'&&TUNE[_tune])?TUNE[_tune].v.slice().reverse():[64,59,55,50,45,40];
 if(_tune==='std'&&/^D\|/.test(lines[5]))tn[5]=38;
 const base=tn;
-const str=['','','','','',''];
+const fit=!!opts.fit,B=SIGBEATS[opts.sig]||4,cpb=Math.round(B*6);
+const str=['','','','','',''],bars=[];let off=0;
 for(let b=0;b<lines.length;b+=6){
-const seg=lines.slice(b,b+6).map(l=>l.replace(/^[ebgda]\|/i,'').replace(/\|/g,'').replace(/[hp/\\b~()^r]/gi,'-'));
+const rows=lines.slice(b,b+6).map(l=>l.replace(/^[ebgda]\|/i,''));
+const seg=rows.map(l=>l.replace(/\|/g,'').replace(/[hp/\\b~()^r]/gi,'-'));
 const L=Math.max.apply(null,seg.map(s=>s.length));
-seg.forEach((s,k)=>{str[k]+=s+'-'.repeat(L-s.length)})}
+const cnt={};rows.forEach(r=>{let pos=0;for(const ch of r){if(ch==='|'){if(pos>0&&pos<=L)cnt[pos]=(cnt[pos]||0)+1}else pos++}});
+const top=Math.max(0,...Object.values(cnt)),need=Math.min(3,Math.max(1,top));
+const cuts=Object.keys(cnt).map(Number).filter(k=>cnt[k]>=need).sort((x,y)=>x-y);
+if(cuts.length){const e=[0].concat(cuts.filter(c=>c<L),[L]);for(let q=0;q<e.length-1;q++)if(e[q+1]>e[q])bars.push({from:off+e[q],to:off+e[q+1],w:e[q+1]-e[q],lined:true})}
+else for(let q=0;q<L;q+=cpb)bars.push({from:off+q,to:off+Math.min(L,q+cpb),w:cpb,lined:false});/* no bar lines: keep the raw grid */
+seg.forEach((s,k)=>{str[k]+=s+'-'.repeat(L-s.length)});off+=L}
 const maxLen=str[0].length,events=[];
+const barOf=new Int32Array(maxLen).fill(-1);bars.forEach((br,j)=>{for(let i=br.from;i<br.to&&i<maxLen;i++)barOf[i]=j});
+const grid=opts.snap==='8'?.5:opts.snap==='16'?.25:opts.snap==='T'?1/3:0;
+const raw=[];
 for(let i=0;i<maxLen;i++){
 const notes=[];
 str.forEach((s,k)=>{const c=s[i];
@@ -2290,9 +2422,18 @@ if(c>='0'&&c<='9'){const p=s[i-1];if(p>='0'&&p<='9')return;
 let f=parseInt(c,10),dig=1;const n=s[i+1];if(n>='0'&&n<='9'){f=f*10+parseInt(n,10);dig=2}
 const art=s[i+dig];const a=/[hp\/b~]/.test(art)?art:null;
 notes.push({s:k,f:f,m:base[k]+f,art:a})}});
-if(notes.length)events.push({t:events.length,col:i,notes:notes})}
+if(notes.length){let v=i;if(fit&&barOf[i]>=0){const br=bars[barOf[i]];v=barOf[i]*cpb+(i-br.from)/br.w*cpb}
+if(grid)v=Math.round(v/6/grid)*grid*6;
+raw.push({v:v,notes:notes})}}
+/* notes snapped onto the same spot share one event (a later note on the same string wins) */
+raw.forEach(r=>{const last=events[events.length-1];
+if(last&&Math.abs(last.col-r.v)<1e-6){r.notes.forEach(n=>{const j=last.notes.findIndex(x=>x.s===n.s);if(j>=0)last.notes[j]=n;else last.notes.push(n)})}
+else events.push({t:events.length,col:r.v,notes:r.notes})});
 if(!events.length)return null;
-events.cols=maxLen;return events}
+events.cols=fit?Math.max(1,bars.length)*cpb:maxLen;events.beatsPerBar=B;
+const lw=bars.filter(x=>x.lined).map(x=>x.w);
+events.fit={on:fit,bars:bars.length,min:lw.length?Math.min(...lw):0,max:lw.length?Math.max(...lw):0,cpb:cpb,changed:fit&&lw.some(w=>Math.abs(w-cpb)>1)};
+return events}
 function renderTabGrid(filter){
 const list=tabFilter(filter||'all');
 const q=($('tabSearch').value||'').toLowerCase().trim();
@@ -2305,7 +2446,7 @@ TAB.cur=t;TAB.bpm=t.bpm||110;$('tabBpm').value=TAB.bpm;$('tabBpmV').textContent=
 $('tabTitle').textContent=t.t;$('tabArtist').textContent=t.a||'';
 $('tabDesc').textContent=t.desc||'';
 $('tabPre').textContent=t.tab||'';
-TAB.events=parseTab(t.tab||'')||[];
+TAB.events=parseTab(t.tab||'',tabOptsOf(t))||[];
 TAB.total=TAB.events.length;TAB.cursor=0;TAB._lp=0;TAB.loopA=0;TAB.loopB=0;
 renderTabGrid(currentFilter());
 $('tabLib').open=false;
@@ -2317,7 +2458,7 @@ function currentFilter(){const on=document.querySelector('.tabfilter.on');return
 function tabPlay(){
 if(TAB.on){tabStop();return}
 if(!TAB.cur){toast('Pick a tab first','warn');return}
-if(!TAB.events.length){TAB.events=parseTab(TAB.cur.tab||'')||[];TAB.total=TAB.events.length}
+if(!TAB.events.length){TAB.events=parseTab(TAB.cur.tab||'',tabOptsOf(TAB.cur))||[];TAB.total=TAB.events.length}
 if(!TAB.events.length){toast('No playable notes — need 6 lines like e|--0--|','warn');return}
 audio();TAB.on=true;TAB.t0=AC.currentTime+.1;TAB.tick=0;TAB.cursor=0;
 $('tabPlay').textContent='⏹ Stop';$('tabPlay').classList.add('d');$('tabPlay').classList.remove('p');
@@ -2345,11 +2486,11 @@ const cols=evs.length?(evs[evs.length-1].col-evs[0].col+1):(TAB.events.cols||(la
 const span=Math.max(1,cols),endT=TAB.t0+span*colSec;
 TAB.span=span;TAB.gb=AC.createGain();TAB.gb.connect(PB);TAB.bb=AC.createGain();TAB.bb.connect(BB);
 const baseCol=evs.length?evs[0].col:0;
-evs.forEach(ev=>{let t=TAB.t0+(ev.col-baseCol)*colSec;if(TAB.swing&&( (ev.col-baseCol)%2===1))t+=colSec*.33;ev.notes.forEach(n=>{let v=TAB.vol;if(n.art==='h'||n.art==='p')v*=.7;pluck(n.m,t,v,TAB.gb);if(n.art==='b'||n.art==='/'){pluck(n.m-1,Math.max(TAB.t0,t-colSec*.12),v*.5,TAB.gb)}if(n.art==='~'){pluck(n.m,t+colSec*.12,v*.45,TAB.gb)}})});
-if(TAB.band){let ei=0,low=null;const bars=Math.max(1,Math.ceil(cols/24));
-for(let s=0;s<bars*16;s++){const t=TAB.t0+s*beat/4;
+evs.forEach(ev=>{let t=TAB.t0+(ev.col-baseCol)*colSec;{const rc=ev.col-baseCol,ri=Math.round(rc);if(TAB.swing&&Math.abs(rc-ri)<.01&&ri%2===1)t+=colSec*.33}ev.notes.forEach(n=>{let v=TAB.vol;if(n.art==='h'||n.art==='p')v*=.7;pluck(n.m,t,v,TAB.gb);if(n.art==='b'||n.art==='/'){pluck(n.m-1,Math.max(TAB.t0,t-colSec*.12),v*.5,TAB.gb)}if(n.art==='~'){pluck(n.m,t+colSec*.12,v*.45,TAB.gb)}})});
+if(TAB.band){let ei=0,low=null;const spb=Math.round((TAB.events.beatsPerBar||4)*4),bars=Math.max(1,Math.ceil(cols/(spb*1.5)));
+for(let s=0;s<bars*spb;s++){const t=TAB.t0+s*beat/4;
 while(ei<TAB.events.length&&TAB.t0+TAB.events[ei].col*colSec<=t+.001){low=Math.max(28,Math.min.apply(null,TAB.events[ei].notes.map(n=>n.m))-12);ei++}
-tabBandHit(s,t,low)}}
+tabBandHit(s,t,low,spb)}}
 clearTimeout(TAB.end);
 TAB.end=setTimeout(()=>{if(!TAB.on)return;if(TAB.loop){TAB.loopCount=(TAB.loopCount||0)+1;if(TAB.ramp&&TAB.loopCount%4===0){TAB.bpm=Math.min(200,TAB.bpm+5);if($('tabBpm')){$('tabBpm').value=TAB.bpm;$('tabBpmV').textContent=TAB.bpm;fillRange($('tabBpm'))}toast('↗ Tempo '+TAB.bpm+' BPM','ok')}TAB.t0=Math.max(endT,AC.currentTime+.02);tabSchedule()}else tabStop()},Math.max(50,(endT-AC.currentTime)*1000))}
 function tabTick(){
@@ -2357,10 +2498,10 @@ if(!TAB.on)return;
 const c=(AC.currentTime-TAB.t0)/(60/TAB.bpm/6);
 if(c>=0&&TAB.span)$('tabProg').style.width=cl(c/TAB.span*100,0,100)+'%';
 TAB.raf=requestAnimationFrame(tabTick)}
-function tabBandHit(s,t,low){
-const b=s%16,kick=b===0||b===8,snare=b===4||b===12,hat=b%2===0;
+function tabBandHit(s,t,low,spb){spb=spb||16;
+const b=s%spb,kick=b===0||b===spb/2,snare=b%8===4,hat=b%2===0;
 if(kick)drumKick(t);if(snare)drumSnare(t);if(hat)drumHat(t);
-if(low!==null&&(b===0||b===8))drumBass(low,t)}
+if(low!==null&&kick)drumBass(low,t)}
 function bvFlash(id,t,ms){setTimeout(()=>{if(!TAB.on)return;const e=$(id);if(e){e.classList.add('go');setTimeout(()=>e.classList.remove('go'),ms)}},Math.max(0,(t-AC.currentTime)*1000))}
 function drumKick(t){
 const c=audio(),B=TAB.bb||BB,o=c.createOscillator(),g=c.createGain();
@@ -2413,16 +2554,26 @@ $('tabRamp').onchange=e=>{TAB.ramp=e.target.checked};
 $('tabEdit').onclick=()=>{const w=$('tabEditorWrap');w.style.display=w.style.display==='none'?'block':'none'};
 $('tabEditorPlay').onclick=()=>{
 const txt=$('tabEditor').value;
-const ev=parseTab(txt);
+const o=tabEditorOpts(),ev=parseTab(txt,o);
 if(!ev||!ev.length){toast('No notes found in that tab','warn');return}
-TAB.cur={t:$('tabEditor').dataset.title||'Custom tab',a:'You',tab:txt,bpm:TAB.bpm,tags:['custom'],desc:'Your own tab'};
+TAB.cur={t:$('tabEditor').dataset.title||'Custom tab',a:'You',tab:txt,bpm:TAB.bpm,tags:['custom'],desc:'Your own tab',opts:o};tabFitNoteUpdate(ev);
 TAB.events=ev;TAB.total=ev.length;
 tabPlay()};
+function tabEditorOpts(){const f=$('tabFit'),g=$('tabSig'),n=$('tabSnap');return{fit:!f||f.value!=='0',sig:g?g.value:'4/4',snap:n?n.value:''}}
+function tabFitNoteUpdate(ev){const el=$('tabFitNote');if(!el)return;
+ if(!ev){const t=$('tabEditor').value;ev=t.trim()?parseTab(t,tabEditorOpts()):null}
+ if(!ev||!ev.fit){el.textContent='';return}
+ const f=ev.fit,sig=tabEditorOpts().sig;
+ el.textContent=!f.on?'Raw spacing: each character is a sixth of a beat, so bars of different widths play at different speeds.'
+  :f.changed?'Fitted '+f.bars+' bar'+(f.bars>1?'s':'')+' ('+f.min+(f.max!==f.min?'–'+f.max:'')+' characters wide) to '+sig+' — timing is now even.'
+  :'Bars already match '+sig+' — nothing needed fitting.'}
+try{['tabSig','tabFit','tabSnap'].forEach(id=>{const e=$(id);if(e)e.onchange=()=>tabFitNoteUpdate()});
+ let tm=0;$('tabEditor').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>tabFitNoteUpdate(),250)})}catch(e){console.warn('RGS init: tab fit note',e)}
 $('tabEditorSave').onclick=()=>{
 const txt=$('tabEditor').value.trim();
 if(!txt){toast('Editor is empty','warn');return}
 const name=prompt('Name this tab:',$('tabEditor').dataset.title||'My Riff');if(!name)return;
-customTabs.push({t:name,a:'Custom',tags:['custom'],bpm:TAB.bpm,desc:'Saved from the editor',tab:txt});
+customTabs.push({t:name,a:'Custom',tags:['custom'],bpm:TAB.bpm,desc:'Saved from the editor',tab:txt,opts:tabEditorOpts()});
 S.set('customTabs',customTabs);
 renderTabGrid(currentFilter());
 toast('💾 Saved to library','ok')};
@@ -4522,7 +4673,7 @@ function qNext(){const qs=byId(LID).quiz;if(QZ.i>=qs.length-1){QZ.done=true;qRes
 function drillDone(l){return !!l&&(l.drills||[]).some(d=>CO.passed.has(d.id))}
 function qRes(){const l=byId(LID),qs=l.quiz,right=QZ.marks.filter(Boolean).length,need=Math.max(1,Math.round(qs.length*.7)),pass=right>=need,mk=topMistake(l);
 const b=$('qin');if(!b)return;let xp=0;
-if(pass){const first=!mastered.has(l.id);mastered.add(l.id);S.set('mastered',[...mastered]);xp=first?(P.xp+=30,30):earn('rep',5);saveP();prof();list();markStep('quiz');if(typeof nupDraw==='function')nupDraw();if(first&&mastered.size===1){S.set('learnExpanded',true);if(typeof learnApplyDisclosure==='function')learnApplyDisclosure()}
+if(pass){const first=!mastered.has(l.id);mastered.add(l.id);S.set('mastered',[...mastered]);xp=first?(P.xp+=30,30):earn('rep',5);saveP();prof();list();markStep('quiz');if(typeof nupDraw==='function')nupDraw();try{dailyHook('lesson')}catch(e){}if(mastered.size===5){try{supportMile('lessons5')}catch(e){}}if(first&&mastered.size===1){S.set('learnExpanded',true);if(typeof learnApplyDisclosure==='function')learnApplyDisclosure()}
 const missed=ar('missed').filter(i=>i!==l.id);S.set('missed',missed);rqPass('quiz',l.id);
 const mb=document.querySelector('.badge');if(mb){mb.className='badge on';mb.textContent='✅ Mastered'}
 const t=document.querySelector('.tab[data-p="prove"]');if(t)t.classList.add('done');
@@ -4547,9 +4698,9 @@ b.innerHTML='<div class="coach" id="coach"><div class="conf" id="cconf"></div><d
 '<div class="cread"><div id="ccents">waiting for mic…</div><div id="cmsg">Press start, then play the first note.</div></div></div>'+
 '<div id="heatWrapCoach" style="display:none;margin:8px 0"><div id="heatTextCoach" style="font-size:12px;font-weight:700;margin-bottom:4px">Cold ❄️</div><div style="height:8px;background:var(--ln);border-radius:4px;overflow:hidden"><div id="heatBarCoach" style="height:100%;width:0%;background:#00d2ff;transition:width .12s,background .12s"></div></div></div>'+
 '<div class="chint" id="chint"></div>'+
-'<div class="cio"><button class="btn p" id="ctog" data-a="ctog">🎙️ Start listening</button><button class="btn" data-a="cdemo">🔊 Hear it first</button><label class="sw"><input type="checkbox" id="coct"><i></i>Match octave</label></div><div id="cerr"></div><div class="cmiss" id="cmiss" role="status" aria-live="polite" hidden></div></div>'+
+'<div class="cio"><button class="btn p" id="ctog" data-a="ctog">🎙️ Start listening</button><button class="btn" data-a="cdemo">🔊 Hear it first</button><label class="sw"><input type="checkbox" id="coct"><i></i>Match octave</label><button class="btn s" id="cdiag" type="button" title="Detection log (diagnostics)" aria-label="Detection log (diagnostics)" style="margin-left:auto;opacity:.65">🔧</button></div><div id="cerr"></div><div class="cmiss" id="cmiss" role="status" aria-live="polite" hidden></div></div>'+
 '<div class="foot"><span class="sub">First pass pays +20 XP. Then take it to the <b>Rhythm Highway</b> or play the riff in <b>Tabs</b>.</span><button class="btn s" data-a="goto" data-s="#highway">🛣️ To the highway</button><button class="btn s" data-a="goto" data-s="#tabs">🎼 Open in Tabs</button></div>';
-coachDraw()}
+coachDraw();const dg=$('cdiag');if(dg){dg.onclick=diagOpen;diagBadge()}}
 function coachTarget(){return CO.ex&&CO.ex.notes?CO.ex.notes[CO.idx]:null}
 /* The meter folds MIDI distance to the nearest octave unless Match octave is on — the same
    rule the note check below uses — so a note an octave away still reads and locks perfect. */
@@ -4591,7 +4742,7 @@ if(was&&!q){
 function cmsg(t,c){const m=$('cmsg');if(!m)return;m.textContent=t;m.className=c||''}
 function coachDemo(){if(!CO.ex||!CO.ex.notes)return;stopPlucks();const t0=audio().currentTime+.06;
 CO.ex.notes.forEach((m,i)=>pluck(m,t0+i*.3,.9));markStep('coach');toast('🔊 That is the target sequence')}
-function coachLockSuccess(){if(!CO.on)return;const t=coachTarget();if(t==null)return;
+function coachLockSuccess(){if(!CO.on)return;const t=coachTarget();if(t==null)return;if(DIAG.on)diagEv('lock',{tg:t});
  let tmsg='✅ '+mname(t)+' locked!';if(CO.metro&&CO.nextOnset){const delta=Math.round((AC.currentTime-(CO.nextOnset-60/CO.bpm))*1000-(MIC.prof.latencyMs||0));CO.timings.push(delta);tmsg+=' '+(Math.abs(delta)<80?'on time':(delta<0?Math.abs(delta)+'ms early':delta+'ms late'))}
  CO.idx++;CO.st.reset();if(CO.metro)CO.nextOnset=CO.nextOnset||AC.currentTime+60/CO.bpm;const t2=coachTarget();
  if(t2!=null){CP=t2%12;CM=CO.oct?t2:null;drawNeck();blip(880,AC.currentTime,.12,.25);cmsg(tmsg+' Next: '+mname(t2),'ok');const cn=$('cnote');if(cn){cn.classList.remove('lockpop');void cn.offsetWidth;cn.classList.add('lockpop');clearTimeout(cn._lp);cn._lp=setTimeout(()=>cn.classList.remove('lockpop'),340)}coachDraw()}else coachDone()}
@@ -4600,9 +4751,10 @@ if(!r){updateProximityFeedback(null,'coach');return}
 const e=CO.st.feed(r,n);const t=coachTarget();if(t==null)return;
 updateProximityFeedback(coachDev(r,t),'coach');
 if(!e)return;
-if(Math.abs(e.cents)>45){cmsg('You are '+e.cents+'¢ off — tune up, then re-pick.','bad');return}
+if(DIAG.on)diagEv('stable',{mi:e.midi,pc:e.pc,ct:e.cents,tg:t});
+if(Math.abs(e.cents)>45){if(DIAG.on)diagEv('offcents',{ct:e.cents});cmsg('You are '+e.cents+'¢ off — tune up, then re-pick.','bad');return}
 if(CO.oct?e.midi===t:e.pc===t%12){cmsg('Hold it… locking in.','hint')}
-else{CO.wrong=(CO.wrong||0)+1;cmsg('That is '+(CO.oct?mname(e.midi):SH[e.pc])+' — you need '+mname(t)+'.','bad');blip(196,AC.currentTime,.14,.2,'sawtooth')}}
+else{CO.wrong=(CO.wrong||0)+1;if(DIAG.on)diagEv('wrong',{mi:e.midi,tg:t});cmsg('That is '+(CO.oct?mname(e.midi):SH[e.pc])+' — you need '+mname(t)+'.','bad');blip(196,AC.currentTime,.14,.2,'sawtooth')}}
 function coachDone(){const e=CO.ex,wrong=CO.wrong||0,miss=wrong>0;CO.on=false;micPut('coach');
 resetCoachLock();updateProximityFeedback(null,'coach');CP=null;CM=null;drawNeck();
 const first=!CO.passed.has(e.id);CO.passed.add(e.id);S.set('drills',[...CO.passed]);rqPass('drill',e.id);
@@ -4701,6 +4853,7 @@ const BOSS_ROSTER=[
 ];
 function bossRoster(g){const i=GATES.indexOf(g);return BOSS_ROSTER[Math.max(0,Math.min(i,BOSS_ROSTER.length-1))]}
 function bossImgFail(img){img.style.display='none';if(img.nextElementSibling)img.nextElementSibling.style.display='flex'}
+window.bossImgFail=bossImgFail;/* inline onerror= handlers look the name up globally; this file lives in a closure */
 function bossPortraitHTML(g){
  const b=bossRoster(g),badges='<div class="boss-badges"><span class="boss-badge gold">Gold · First Cut</span><span class="boss-badge silver">Silver · Second Take</span><span class="boss-badge bronze">Bronze · Ground Out</span></div>';
  const svg='<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="48" height="48" rx="6" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="26" r="4" fill="currentColor"/><circle cx="40" cy="26" r="4" fill="currentColor"/><path d="M20 42 Q32 50 44 42" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
@@ -4875,7 +5028,7 @@ takeResult('boss',{gate:g.id,boss:g.t,pass:!!pass,accuracy:a,practice:practice,a
   const tier=pass?bossRank(n):'bronze',before=bossClearedCount();
   BOSS.gates[g.id]={tier:tier,best:a,try:pass?cl(n,1,3):3,ground:!pass&&n>=3};
   bossSave();bossAward(g,tier,a);
-  if(pass){
+  if(pass){try{supportMile('boss')}catch(e){}
    const reward=BOSS_REWARDS[g.id];
    if(reward){
     if(lives>=1){try{earn('boss',25)}catch(e){};toast('🏅 Bonus XP for clearing with '+lives+' guitar'+(lives>1?'s':''),'ok')}
@@ -5001,7 +5154,7 @@ const RQ={items:{},ses:null};
     if(!it.kind||it.ref===undefined||it.ref===null)return;
     const reps=Math.max(0,Math.round(+it.reps)||0),lapses=Math.max(0,Math.round(+it.lapses)||0);
     const due=typeof it.due==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(it.due)?it.due:today();
-    const kind=String(it.kind),ref=String(it.ref);
+    const kind=String(it.kind),ref=String(it.ref);if(!/^[a-z][a-z0-9_-]{0,19}$/.test(kind))return;
     out[rqKey(kind,ref)]={kind:kind,ref:ref,due:due,reps:reps,lapses:lapses,last:typeof it.last==='string'?it.last:''};
   });
   RQ.items=out;
@@ -5072,8 +5225,8 @@ function rqRender(){
   $('rqList').innerHTML='<div class="rqlist">'+list.map(it=>{
     const d=due.indexOf(it)>=0;
     return '<div class="rqrow'+(d?' due':'')+'"><em>'+rqIcon(it.kind)+'</em><div class="rqn"><b>'+esc(rqLabel(it))+'</b><span>'+rqWhen(it.due)+' · missed '+(it.lapses||1)+'×</span></div>'+
-      '<button class="btn s" data-a="rq-open" data-k="'+it.kind+'" data-r="'+esc(it.ref)+'">Open</button>'+
-      (d?'<button class="btn s p" data-a="rq-done" data-k="'+it.kind+'" data-r="'+esc(it.ref)+'">Done</button>':'')+'</div>'}).join('')+'</div>';
+      '<button class="btn s" data-a="rq-open" data-k="'+esc(it.kind)+'" data-r="'+esc(it.ref)+'">Open</button>'+
+      (d?'<button class="btn s p" data-a="rq-done" data-k="'+esc(it.kind)+'" data-r="'+esc(it.ref)+'">Done</button>':'')+'</div>'}).join('')+'</div>';
   if(RQ.ses&&RQ.ses.on)rqDrawSes();
 }
 function rqBuild(){
@@ -5172,8 +5325,8 @@ function rqInit(){rqSeed();rqRender()}
 const RD={easy:{pool:[0,7],t:0,n:'Easy'},norm:{pool:[0,5,7],t:11000,n:'Normal'},hard:{pool:[0,2,4,5,7,9,11],t:8000,n:'Hard'}};
 const RC={on:false,phase:'idle',monthly:true,diff:'norm',mode:'click',rounds:[],i:0,lives:3,score:0,combo:0,maxCombo:0,hits:0,dl:0,dur:0,pc:0,midi:0,str:0,st:stable(380,true),last:'monthly',period:''};
 function prof(){const lv=Math.floor(P.xp/400)+1;$('lvl').textContent=lv;$('xp').textContent=P.xp;
-$('rbest').textContent=P.best;$('rstreak').textContent=P.streak;$('rlvl').textContent=lv;$('hwBest').textContent=P.hwbest;
-$('schip').textContent='🔥 '+P.streak+'-day streak';$('rbadge').textContent=P.done===today()?'✅ cleared today':'daily'}
+$('rbest').textContent=P.best;$('rstreak').textContent=streakNow();$('rlvl').textContent=lv;$('hwBest').textContent=P.hwbest;
+$('schip').textContent='🔥 '+streakNow()+'-day streak';$('rbadge').textContent=P.done===today()?'✅ cleared today':'daily'}
 function rcView(v){['rcIdle','rcPlay','rcEnd'].forEach(i=>$(i).classList.toggle('on',i===v))}
 function rcLock(l){$('bctl').disabled=l;['playscale','rand','svg','reset'].forEach(i=>$(i).disabled=l);
 [...$('rdiff').children].forEach(b=>b.disabled=l);[...$('rans').children].forEach(b=>b.disabled=l);
@@ -5235,7 +5388,7 @@ function rcEnd(won){RC.phase='done';RC.on=false;QON=false;micPut('recall');rcLoc
 $('thint').textContent='Tap a string number for a reference tone';
 const played=RC.i+1,xp=earn('rc',won?Math.max(5,Math.round(RC.score/10))+(RC.monthly?40:0):Math.round(RC.score/20));
 P.best=Math.max(P.best,RC.score);let sn='';
-if(won&&RC.monthly&&P.done!==RC.period){P.streak=P.last===yday()?P.streak+1:1;P.last=today();P.done=RC.period;sn=' · 🔥 '+P.streak}
+if(won&&RC.monthly&&P.done!==RC.period){streakBump();P.done=RC.period;try{supportMile('recall')}catch(e){}sn=' · 🔥 '+P.streak}
 saveP();prof();markStep('recall');
 const modeLabel=(RC.monthly?'Monthly Riff Recall':'Practice Riff Recall')+' ('+RC.period+' · '+RD[RC.diff].n+')';
 $('rtitle').textContent=won?(RC.monthly?'📅 MONTHLY CLEARED 🏆':'VICTORY 🏆'):'DEFEATED 💀';
@@ -5379,7 +5532,7 @@ $('gwelcome').innerHTML=(S.get('seen',false)?'Welcome back — <b>'+mastered.siz
 [...$('paths').children].forEach(b=>{const q=PATHS[b.dataset.p]||PATHS[G.path],on=b.dataset.p===G.path;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));b.innerHTML=q.n+' <small>'+pathDone(q)+'/'+q.s.length+'</small>'});
 $('nupKicker').textContent=r.kicker;$('nupTitle').textContent=r.title;$('nupMeta').textContent=r.meta;
 go.dataset.k=r.k;if(r.id)go.dataset.id=r.id;else delete go.dataset.id;if(r.go)go.dataset.go=r.go;else delete go.dataset.go;
-fwDraw();}
+fwDraw();dailyDraw();}
 function guideDraw(){$('guide').classList.toggle('hid',G.hid);$('gtog').textContent=G.hid?'▸ Open guide':'▾ Hide';nupDraw();
 $('feats').innerHTML=FEATS.map(f=>'<div class="stop"><b>'+f.e+' '+f.n+'</b><p>'+f.d+'</p><button class="btn s" '+attrs(f)+'>Show me →</button></div>').join('')}
 function guideGo(d){if(d.id){openLesson(d.id,d.ph||'learn');$('studio').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>pulse('#studio'),430);return}
@@ -6410,8 +6563,8 @@ function onbOpen(){const pick={path:G.path,focus:true};
 const o=v26ov('<h3>👋 Welcome to Guitared</h3><p class="sub">Two quick picks — you can change both any time.</p><div class="mh">Where are you at?</div><div class="v26opts" id="v26p">'+Object.keys(PATHS).map(k=>'<button type="button" class="btn v26opt'+(k===G.path?' on':'')+'" data-p="'+esc(k)+'">'+esc(PATHS[k].n)+'</button>').join('')+'</div><div class="mh">Layout</div><div class="v26opts" id="v26f"><button type="button" class="btn v26opt on" data-f="1">🔍 Focused (recommended)</button><button type="button" class="btn v26opt" data-f="0">🧰 Show everything</button></div><div class="io"><button class="btn p" id="v26go" type="button">Let’s play</button><button class="btn s" id="v26sk" type="button">Skip</button></div>','Welcome');
 const sel=(id,fn)=>{$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$(id).children].forEach(x=>x.classList.toggle('on',x===b));fn(b)}};
 sel('v26p',b=>{pick.path=b.dataset.p});sel('v26f',b=>{pick.focus=b.dataset.f==='1'});
-const fin=ok=>{S.set('onboard',true);if(ok){if(PATHS[pick.path]){G.path=pick.path;S.set('path',G.path);nupDraw()}setFocusMode(pick.focus,true);heroMin(true,true);if(pick.path==='new'&&pick.focus){begStart();setTimeout(primerOpen,350)}}o.close()};
-$('v26go').onclick=()=>fin(true);$('v26sk').onclick=()=>fin(false);o.onEsc=()=>S.set('onboard',true)}
+const fin=ok=>{S.set('onboard',true);let after=()=>{};if(ok){if(PATHS[pick.path]){G.path=pick.path;S.set('path',G.path);nupDraw()}setFocusMode(pick.focus,true);heroMin(true,true);if(pick.path==='new'&&pick.focus){begStart();after=()=>setTimeout(primerOpen,350)}}o.close();setTimeout(()=>hwCalFirstRun(after),250)};
+$('v26go').onclick=()=>fin(true);$('v26sk').onclick=()=>fin(false);o.onEsc=()=>{S.set('onboard',true);setTimeout(()=>hwCalFirstRun(()=>{}),250)}}
 safe(()=>{if(!S.get('onboard',false)&&mastered.size===0&&G.steps.size===0&&!/assign=/.test(location.hash))setTimeout(onbOpen,700)},'onboarding');
 /* ASCII tab import: tidy messy pastes/files into 6-line blocks parseTab understands */
 function cleanTab(src){const L=String(src||'').replace(/^\uFEFF/,'').replace(/\r/g,'').replace(/[\u2010-\u2015\u2212]/g,'-').split('\n');
@@ -6460,9 +6613,9 @@ const done=[G.steps.has('tuner'),mastered.has('r1')||mastered.size>=1,G.steps.ha
 if(S.get('fwon',false)&&all&&!S.get('fwpaid',false)){S.set('fwpaid',true);P.xp+=10;saveP();prof();conf($('gconf'));toast('🎉 First 3 wins done! +10 XP','ok')}
 if(!S.get('fwon',false)||S.get('fwpaid',false)||S.get('fwhide',false)){if(box)box.remove();return}
 if(!box){box=document.createElement('div');box.id='firstWins';box.className='fw card c12';const g=$('guide');(g||go).insertAdjacentElement(g?'beforebegin':'afterend',box)}
-const rows=[['🎛️ Tune up','~30 sec',attrs({go:'#tuner'}),'Open tuner'],['🎵 Learn your first notes','~60 sec',attrs({lid:'r1'}),'Start lesson 1'],['🛣️ Run the slow highway','~90 sec',attrs({go:'#highway'}),'Open highway']];
+const rows=[['🎛️ Tune up','~30 sec',attrs({go:'#tuner'}),'Open tuner'],['🎵 Learn your first notes','~60 sec',attrs({lid:'r1'}),'Start lesson 1'],hwCalNeeded()?['🛣️ Run the slow highway','~2 min · calibrates first',' id="fwCal"','Calibrate & start']:['🛣️ Run the slow highway','~90 sec',attrs({go:'#highway'}),'Open highway']];
 box.innerHTML='<div class="fwh"><b>First 3 wins</b><span class="sub">'+done.filter(Boolean).length+'/3 · +10 XP when all done</span><button type="button" class="btn s" id="fwX">Hide</button></div><ol class="fwl">'+rows.map((r,i)=>'<li'+(done[i]?' class="ok"':'')+'><span class="fwk" aria-hidden="true">'+(done[i]?'✓':i+1)+'</span><span class="fwt">'+r[0]+' <small>'+r[1]+'</small></span>'+(done[i]?'':'<button type="button" class="btn s" '+r[2]+'>'+r[3]+'</button>'+(i===0?'<button type="button" class="btn s" id="fwSkip">Tuned by ear</button>':''))+'</li>').join('')+'</ol>';
-$('fwX').onclick=()=>{S.set('fwhide',true);fwDraw()};const k=$('fwSkip');if(k)k.onclick=()=>markStep('tuner')}
+$('fwX').onclick=()=>{S.set('fwhide',true);fwDraw()};const k=$('fwSkip');if(k)k.onclick=()=>markStep('tuner');const cb=$('fwCal');if(cb)cb.onclick=()=>hwCalOpen({onDone:()=>{fwDraw();jump('#highway')}})}
 safe(()=>{const nav=$('nav'),nt=nav&&nav.querySelector('.ntools');if(!nt)return;
 const btn=document.createElement('button');btn.type='button';btn.id='navMenuBtn';btn.className='navquick';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','navMenuP');btn.title='Level, theme and settings';
 const pnl=document.createElement('div');pnl.id='navMenuP';pnl.hidden=true;pnl.setAttribute('role','group');pnl.setAttribute('aria-label','Settings');
@@ -6476,6 +6629,149 @@ document.addEventListener('click',e=>{if(!pnl.hidden&&!pnl.contains(e.target)&&e
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pnl.hidden){set(false);btn.focus()}})},'nav menu');
 safe(fwDraw,'first wins');
 safe(fileWarnInit,'file warn');
+/* ── v2.9: input-delay calibration for Rhythm Highway ── */
+function calFeed(r,n){const rm=MIC.rms||0;
+ if(rm>.02&&rm>CAL.prev*2.2&&n-CAL.lastOn>250){CAL.lastOn=n;if(CAL.st)CAL.st.reset()}/* fresh attack: let the same note fire again */
+ CAL.prev=rm;
+ const ok=r&&r.hz>=70&&r.hz<=700?r:null;/* guitar range only: ignores the 1-1.5 kHz clicks leaking into the mic */
+ if(CAL.st&&CAL.st.feed(ok,n))CAL.ev.push(n);
+ if(CAL.cb)CAL.cb()}
+/* clicks/events: ms on one clock. Pairs each detected note with the click before it; median = input delay. */
+function hwCalCompute(clicks,events){const L=[],used=new Set();
+ for(const e of events){let bi=-1;for(let i=0;i<clicks.length;i++){if(clicks[i]<=e-40)bi=i;else break}
+  if(bi<0||used.has(bi))continue;const d=e-clicks[bi];if(d>1100)continue;used.add(bi);L.push(d)}
+ if(L.length<5)return{err:'few',n:L.length};
+ const q=[...L].sort((a,b)=>a-b),med=q[q.length>>1],dev=L.map(x=>Math.abs(x-med)).sort((a,b)=>a-b)[L.length>>1];
+ if(dev>70)return{err:'uneven',spread:Math.round(dev),n:L.length};
+ return{ms:Math.round(med),spread:Math.round(dev),n:L.length}}
+function hwCalFirstRun(after){if(hwCalNeeded())hwCalOpen({required:true,onDone:after});else after()}
+function hwCalOpen(o){o=o||{};if($('hwcal'))return;const req=!!o.required;
+let kind='mic',busy=false,tick=null,tmo=null,called=false,okDone=false;const wasSound=sound;
+const ov=v26ov('<h3>🎯 Calibrate your input</h3><p class="sub">Rhythm Highway judges what the app <b>hears</b>, and that arrives a little late — more with a microphone than with an audio interface. This 15-second test measures it for the input you are using now, so your hits line up with the notes.</p><div class="mh">What are you playing through?</div><div class="v26opts" id="hcK"><button type="button" class="btn v26opt on" data-k="mic">🎙 Microphone</button><button type="button" class="btn v26opt" data-k="line">🔌 Interface / line in</button></div><p class="sub" id="hcTip"></p><p class="sub"><b>Play any single note — open low E is perfect — on each of the 8 clicks.</b> Let it ring.</p><div id="hcD" aria-hidden="true">'+'<i class="hcd"></i>'.repeat(8)+'</div><p class="sub" id="hcS" aria-live="polite">Ready when you are.</p><div class="io" id="hcIO"><button class="btn p" id="hcGo" type="button">Start</button>'+(req?'':'<button class="btn s" id="hcX" type="button">Cancel</button>')+'</div>','Input calibration');ov.id='hwcal';
+const st=t=>{$('hcS').textContent=t};
+const tip=()=>{$('hcTip').textContent=kind==='mic'?'Hold the guitar close to the mic and play at a steady volume.':'Use headphones so the click can’t bleed into your input.'};tip();
+$('hcK').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;kind=b.dataset.k;[...$('hcK').children].forEach(x=>x.classList.toggle('on',x===b));tip()};
+const cleanup=()=>{CAL.on=false;CAL.cb=null;clearInterval(tick);clearTimeout(tmo);if(MIC.users.has('cal'))micPut('cal');if(!wasSound&&sound)setSound(false)};
+const fin=()=>{if(called)return;called=true;if(o.onDone)o.onDone()};
+const fail=x=>{busy=false;$('hcGo').disabled=false;$('hcGo').textContent='Try again';
+ st('🎤 '+(x&&x.message==='insecure'?'The mic needs HTTPS or localhost — see the README.':micErrText(x)));
+ if(req&&!$('hcNo')){const b=document.createElement('button');b.type='button';b.className='btn s';b.id='hcNo';b.textContent='I can’t use an input right now';b.onclick=()=>{S.set('hwcalno',true);cleanup();ov.close();fin()};$('hcGo').insertAdjacentElement('afterend',b)}};
+const done=()=>{okDone=true;$('hcS').innerHTML='✓ Input delay <b id="hcV">'+MIC.hwLat+' ms</b> saved for '+esc(MIC.prof.label||'this input')+'. Nudge it if Highway still feels early or late.';
+ $('hcIO').innerHTML='<button class="btn s" id="hcM" type="button">−10 ms</button><button class="btn s" id="hcP" type="button">+10 ms</button><button class="btn s" id="hcRe" type="button">Redo</button><button class="btn p" id="hcOk" type="button">Done</button>';
+ const nud=d=>{hwLatSet(cl(MIC.hwLat+d,0,600),kind);$('hcV').textContent=MIC.hwLat+' ms'};
+ $('hcM').onclick=()=>nud(-10);$('hcP').onclick=()=>nud(10);
+ $('hcRe').onclick=()=>{okDone=false;busy=false;$('hcIO').innerHTML='<button class="btn p" id="hcGo" type="button">Start</button>';$('hcGo').onclick=start;st('Ready when you are.');[...$('hcD').children].forEach(d=>d.classList.remove('on'))};
+ $('hcOk').onclick=()=>{ov.close();fin()}};
+const finish=clicks=>{const ev=CAL.ev.slice(),r=hwCalCompute(clicks,ev);if(!r.err)hwLatSet(r.ms,kind);cleanup();
+ if(r.err){busy=false;$('hcGo').disabled=false;$('hcGo').textContent='Try again';st(r.err==='few'?'Only heard '+r.n+' of 8 notes. Play a clear single note on each click (closer to the mic helps), then try again.':'Timing was uneven (~'+r.spread+' ms spread) — keep a steady beat and try again.');return}
+ done()};
+async function start(){if(busy)return;busy=true;$('hcGo').disabled=true;st('Opening your input…');
+ try{await micGet('cal')}catch(x){fail(x);return}
+ if(!MIC.on){fail({message:'Could not open the input'});return}
+ const c=audio();try{if(c.resume)await c.resume()}catch(e){}
+ if(!sound)setSound(true);
+ const N=10,skip=2,gap=1.3,t0=c.currentTime+1.8,T=[];
+ const ts=c.getOutputTimestamp?c.getOutputTimestamp():null;
+ const toPerf=t=>ts&&ts.contextTime>0&&ts.performanceTime>0?ts.performanceTime+(t-ts.contextTime)*1000:performance.now()+(t-c.currentTime)*1000+((c.outputLatency||c.baseLatency||0)*1000);
+ for(let i=0;i<N;i++){T.push(t0+i*gap);blip(i%4?1000:1500,t0+i*gap,.06,.7,'square')}
+ const clicks=T.slice(skip).map(toPerf);CAL.clicks=clicks;
+ CAL.ev=[];CAL.st=stable(150,false);CAL.prev=0;CAL.lastOn=0;CAL.on=true;
+ CAL.cb=()=>{const k=CAL.ev.filter(e=>e>=clicks[0]-100).length;[...$('hcD').children].forEach((d,i)=>d.classList.toggle('on',i<k))};
+ tick=setInterval(()=>{const k=Math.floor((c.currentTime-t0)/gap)+1;if(k<1)st('Get ready…');else if(k<=skip)st('Click '+k+' of '+skip+' · practice — play on the click');else if(k<=N)st('Click '+(k-skip)+' of '+(N-skip)+' · keep playing on each click')},100);
+ tmo=setTimeout(()=>finish(clicks),(t0+N*gap+1.0-c.currentTime)*1000)}
+$('hcGo').onclick=start;
+const hx=$('hcX');if(hx)hx.onclick=()=>{cleanup();ov.close()};
+ov.onEsc=()=>{cleanup();if(okDone)fin();else if(req&&hwCalNeeded())setTimeout(()=>hwCalOpen(o),60)}}
+function hwCalBadge(){const m=$('hwMic');if(!m)return;let b=$('hwCalB');
+ if(!b){b=document.createElement('div');b.id='hwCalB';b.className='sub';b.style.margin='6px 0';(m.closest('label')||m.parentElement).insertAdjacentElement('afterend',b)}
+ if(!m.checked){b.hidden=true;return}
+ const e=hwLatEntry();b.hidden=false;
+ b.innerHTML=(e?'🎯 Input delay <b>'+Math.round(+e.ms)+' ms</b> · ':'⚠️ This input isn’t calibrated yet — notes may read late. ')+'<button type="button" class="btn s" id="hwCalGo">'+(e?'Recalibrate':'Calibrate (15 s)')+'</button>';
+ $('hwCalGo').onclick=()=>hwCalOpen({})}
+safe(()=>{const m=$('hwMic');if(m)m.addEventListener('change',hwCalBadge);hwCalBadge()},'hw cal badge');
+if(typeof window!=='undefined')window.__gtdCal={compute:hwCalCompute,needed:hwCalNeeded,set:hwLatSet,sync:hwLatSync,nearest:hwNearest,MIC:MIC,HW:HW,HITX:HITX,CAL:CAL};
+/* ── v2.10: daily 5-minute session, shared streak with one grace day a week ── */
+function dayN(d){return Math.round(Date.parse(d+'T00:00:00Z')/864e5)}
+function daysSince(d){return d?dayN(today())-dayN(d):99}
+function graceOK(){const g=S.get('graceAt','');return !g||daysSince(g)>=7}
+function streakNow(){if(!P.streak||!P.last)return 0;const g=daysSince(P.last);return g<=1||(g===2&&graceOK())?P.streak:0}
+function streakBump(){const t=today();if(P.last===t)return false;const g=daysSince(P.last);
+ if(P.last&&g===1)P.streak=(P.streak||0)+1;
+ else if(P.last&&g===2&&graceOK()&&P.streak>0){P.streak++;S.set('graceAt',t)}
+ else P.streak=1;
+ P.last=t;return true}
+function dailyPick(){const p=PATHS[G.path];
+ for(const st of p.s)if(st.id&&!mastered.has(st.id)&&byId(st.id))return st.id;
+ const nid=nextLessonId();if(nid&&!mastered.has(nid)&&byId(nid))return nid;
+ return ALL[dayN(today())%ALL.length].id}
+function dailyGet(){let d=S.get('daily',null);
+ if(!d||typeof d!=='object'||d.d!==today()||!byId(d.lesson)){d={d:today(),lesson:dailyPick(),ls:0,hs:0,done:0,more:0};S.set('daily',d)}return d}
+function dailyHook(k){const d=dailyGet();
+ if(k==='lesson'){if(d.ls)return;d.ls=1}
+ else if(k==='hw'){if(!d.hs)d.hs=1;else if(d.done)d.more=(d.more||0)+1}
+ else return;
+ let fin=false;if(d.ls&&d.hs&&!d.done){d.done=1;fin=true}
+ S.set('daily',d);
+ if(fin){streakBump();const g=earn('daily',10);saveP();prof();conf($('gconf'));win();toast('✅ Today’s 5 min done · 🔥 '+streakNow()+'-day streak'+(g?' · +'+g+' XP':''),'ok');if(streakNow()===7){try{supportMile('streak7')}catch(e){}}}
+ dailyDraw()}
+function dailyDraw(){const go=$('nupGo');if(!go)return;let box=$('dailyBox');
+ if($('firstWins')){if(box)box.remove();return}/* the First 3 wins checklist owns this spot until it is done or hidden */
+ const d=dailyGet(),l=byId(d.lesson),sk=streakNow();
+ if(!box){box=document.createElement('div');box.id='dailyBox';box.className='dly';go.insertAdjacentElement('beforebegin',box)}
+ const streak='<span class="dstr">🔥 '+(sk?sk+'-day streak':'start your streak')+'</span>';
+ if(d.done){
+  box.innerHTML='<div class="fwh"><b>✅ Today’s 5 min — done</b>'+streak+'</div><p class="sub" style="margin:6px 0 0">Nice. Come back tomorrow to keep the streak'+(d.more?' · '+d.more+' bonus run'+(d.more>1?'s':'')+' today':'')+'.</p><div class="dgo"><button type="button" class="btn s" id="dlyMore">🛣️ One more Highway run</button></div>';
+  $('dlyMore').onclick=()=>jump('#highway');return}
+ const rows=[['📘 '+(l?l.t:'One lesson'),'~4 min',d.ls,'Start lesson','dlyL'],['🛣️ One Rhythm Highway run','~90 sec',d.hs,'Open highway','dlyH']];
+ const n=(d.ls?1:0)+(d.hs?1:0);
+ box.innerHTML='<div class="fwh"><b>Today’s 5 min</b><span class="sub">'+n+'/2 · one lesson + one highway run</span>'+streak+'</div><ol class="fwl">'+rows.map((r,i)=>'<li'+(r[2]?' class="ok"':'')+'><span class="fwk" aria-hidden="true">'+(r[2]?'✓':i+1)+'</span><span class="fwt">'+r[0]+' <small>'+r[1]+'</small></span>'+(r[2]?'':'<button type="button" class="btn s" id="'+r[4]+'">'+r[3]+'</button>')+'</li>').join('')+'</ol>';
+ const a=$('dlyL');if(a)a.onclick=()=>{openLesson(d.lesson,'learn');jump('#studio')};
+ const h=$('dlyH');if(h)h.onclick=()=>jump('#highway')}
+safe(dailyDraw,'daily');
+if(typeof window!=='undefined')window.__gtdTab={parse:(t,o)=>parseTab(t,o),all:()=>allTabs(),TAB:TAB};
+if(typeof window!=='undefined')window.__gtdDaily={get:dailyGet,hook:dailyHook,bump:streakBump,now:streakNow,P:P,S:S};
+/* ── v2.11: support dialog, milestone banner, honor-system Supporter theme ──
+   Set SUPPORT_URL to your Ko-fi / Buy Me a Coffee / GitHub Sponsors link (https only).
+   While it is empty every support surface stays hidden. Nothing here locks any lesson. */
+let SUPPORT_URL='';
+const SUPPORT_GOAL={amt:'$50',what:'20 new Metalcore, Hardcore, Alt-Rock and odd-meter tabs, plus real recorded guitar samples',more:'Tips beyond the goal go toward more tabs.'};
+let SUPP_DELAY=2500;
+const supUrl=()=>/^https:\/\/[^\s"'<>]+$/i.test(SUPPORT_URL)?SUPPORT_URL:'';
+const suppGet=()=>{const v=S.get('supp',null);return v&&typeof v==='object'?v:{last:0,snooze:0,never:false,seen:{},on:false}};
+const suppSet=v=>S.set('supp',v);
+function supportBusy(){return !!(HW.on||(typeof tuner!=='undefined'&&tuner.on)||(BOSS&&BOSS.live)||document.querySelector('.v26ov'))}
+function supportCan(m){const u=suppGet(),n=Date.now();
+ return !!supUrl()&&!u.never&&!u.on&&n>(u.snooze||0)&&n-(u.last||0)>14*864e5&&!(u.seen&&u.seen[m])}
+function supportMile(m){if(!supportCan(m))return false;let tries=0;
+ const go=()=>{if(!supportCan(m)||$('supBanner'))return;if(supportBusy()){if(++tries<8)setTimeout(go,5000);return}supportBanner(m)};
+ setTimeout(go,SUPP_DELAY);return true}
+function supportBanner(m){const u=suppGet();u.seen=u.seen||{};u.seen[m]=1;u.last=Date.now();suppSet(u);
+ const b=document.createElement('div');b.id='supBanner';b.className='supb';b.setAttribute('role','status');
+ b.innerHTML='<div>☕ <b>Guitared has no ads, no accounts, and no subscriptions.</b> If this helped your playing today, consider tossing a few bucks in the tip jar to keep it free for everyone.</div><div class="io"><button type="button" class="btn p s" data-s="open">Tip jar</button><button type="button" class="btn s" data-s="later">Not now</button><button type="button" class="btn s" data-s="never">Don’t ask again</button></div>';
+ b.onclick=e=>{const k=e.target.closest('button');if(!k)return;const v=suppGet();
+  if(k.dataset.s==='later'){v.snooze=Date.now()+30*864e5;suppSet(v);b.remove()}
+  else if(k.dataset.s==='never'){v.never=true;suppSet(v);b.remove()}
+  else{b.remove();supportOpen()}};
+ document.body.appendChild(b)}
+function supportOpen(){if(!supUrl()||$('supDlg'))return;const u=suppGet(),g=SUPPORT_GOAL;
+ const ov=v26ov('<h3>☕ Keep Guitared free</h3><p class="sub">Guitared has no ads, no accounts, and no subscriptions. If it helped your playing, a few bucks in the tip jar keeps it that way.</p><div class="sgoal"><b>Goal: '+esc(g.amt)+'</b> → '+esc(g.what)+'. <span class="sub">'+esc(g.more)+'</span></div><div class="io"><a class="btn p" id="supGo" href="'+esc(supUrl())+'" target="_blank" rel="noopener noreferrer">Open the tip jar ↗</a><button type="button" class="btn s" id="supX">Maybe later</button></div><hr style="border:0;border-top:1px solid var(--ln);margin:12px 0"><p class="sub" id="supP"></p><div class="io" id="supB"></div>','Support Guitared');ov.id='supDlg';
+ const draw=()=>{const v=suppGet();
+  $('supP').textContent=v.on?'🌟 Supporter theme unlocked — thank you! It’s on the honor system, and nothing real is ever locked.':'Already tipped? Unlock the Spotlight Supporter theme. It’s on the honor system, and nothing real is ever locked.';
+  $('supB').innerHTML=v.on?'<button type="button" class="btn s" id="supT">Use the Supporter theme</button>':'<button type="button" class="btn s" id="supU">I tipped — unlock the theme</button>';
+  const t=$('supT');if(t)t.onclick=()=>supportTheme(true);
+  const k=$('supU');if(k)k.onclick=()=>{const w=suppGet();w.on=true;suppSet(w);supportThemeBtn();supportTheme(true);draw();toast('🌟 Supporter theme unlocked — thank you!','ok')}};
+ draw();
+ $('supGo').onclick=()=>{const v=suppGet();v.snooze=Math.max(v.snooze||0,Date.now()+90*864e5);suppSet(v)};
+ $('supX').onclick=()=>ov.close()}
+function supportThemeBtn(){const th=document.querySelector('.themes');if(!th||!suppGet().on||th.querySelector('[data-th=spotlight]'))return;
+ const b=document.createElement('button');b.className='th';b.dataset.th='spotlight';b.title='Spotlight (Supporter)';b.textContent='🌅';
+ b.onclick=()=>supportTheme(true);th.appendChild(b);
+ if(document.documentElement.dataset.theme==='spotlight')b.classList.add('on')}
+function supportTheme(on){if(on&&!suppGet().on)return;const t=on?'spotlight':'stage';document.documentElement.dataset.theme=t;S.set('theme',t);
+ document.querySelectorAll('.th').forEach(x=>x.classList.toggle('on',x.dataset.th===t));TOURST.measure=true}
+function supportInit(){if(!supUrl())return;supportThemeBtn()}
+safe(supportInit,'support');
+if(typeof window!=='undefined')window.__gtdSupport={mile:supportMile,can:supportCan,open:supportOpen,init:supportInit,setUrl:u=>{SUPPORT_URL=u;supportInit()},setDelay:n=>{SUPP_DELAY=n},get:suppGet,set:suppSet};
 })();
 </script>
 </body>

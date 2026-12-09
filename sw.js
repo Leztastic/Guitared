@@ -3,7 +3,7 @@
    - HTML/navigation: network-first (updates show up right away), cache fallback offline.
    - Everything else: cache-first.
    Bump CACHE on release to drop old caches. */
-const CACHE = 'guitared-v2.8.0';
+const CACHE = 'guitared-v2.11.5';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', (e) => {
