@@ -1,0 +1,87 @@
+<section id="tabs" class="card c12">
+<div class="ch">
+<h2>🎼 Guitar Tabs <small id="tabcount">library · search · play along</small></h2>
+<div class="io">
+<button class="btn s p" id="tabPlay">▶ Play</button>
+<button class="btn s" id="tabStop">⏹ Stop</button>
+<button class="btn s" id="tabEdit" data-opt>✎ Custom tab</button>
+<button class="btn s" id="tabFloat" type="button" aria-pressed="false" title="Show this tab in a small window that stays above other windows" data-opt>🪟 Float tab window</button>
+</div>
+</div>
+<p class="rdwhy">A searchable library of educational riffs — each one teaches a concept from the lessons. Hit play to hear it with the synth, toggle the <b>synth band</b> for drums and bass, or load the original song and play along. Paste your own tab into the editor to hear anything you can write.</p>
+<div class="tabview" id="tabView">
+<div class="tabmeta">
+<span class="tabtitle" id="tabTitle">Pick a tab to begin</span>
+<span class="tabartist" id="tabArtist"></span>
+</div>
+<div class="tabdesc" id="tabDesc">Select a riff from the library below, or paste your own tab into the editor. Each tab plays back through the synth at the tempo you set — with or without the backing band.</div>
+<div class="tabfloatmsg" id="tabFloatMode" role="status" aria-live="polite"></div>
+<div class="tabprog"><i id="tabProg"></i></div>
+<div class="tabloopbar" id="tabLoopBar" title="Click to set A, click again to set B" style="position:relative;height:12px;background:var(--ln);border-radius:6px;margin:4px 0;cursor:pointer"><i id="tabLoopAmark" style="position:absolute;top:-2px;width:3px;height:16px;background:var(--br);display:none"></i><i id="tabLoopBmark" style="position:absolute;top:-2px;width:3px;height:16px;background:var(--br);display:none"></i></div>
+<div class="bandviz" id="bandViz">
+<span class="bvlbl">Band</span>
+<span class="bvdot kick" id="bvKick" title="Kick"></span>
+<span class="bvdot snare" id="bvSnare" title="Snare"></span>
+<span class="bvdot hat" id="bvHat" title="Hi-hat"></span>
+<span class="bvdot bass" id="bvBass" title="Bass"></span>
+<span class="sub" id="bandStat" style="margin-left:auto">synth band off</span>
+</div>
+<pre class="tabpre" id="tabPre">e|--------------------------------|
+B|--------------------------------|
+G|--------------------------------|
+D|--------------------------------|
+A|--------------------------------|
+E|--------------------------------|</pre>
+<div class="tabctl" data-opt>
+<label class="sw"><input type="checkbox" id="tabBand"><i></i>🥁 Synth band</label>
+<label class="sw"><input type="checkbox" id="tabLoop"><i></i>🔁 Loop</label>
+<label class="sw"><input type="checkbox" id="tabSwing"><i></i>↗ Swing</label>
+<label class="sw"><input type="checkbox" id="tabTriplet"><i></i>3 Triplet</label>
+<div class="tio" style="margin-top:4px"><span class="sub">A/B loop events:</span><input type="number" id="tabLoopA" min="0" value="0" style="width:48px"><span class="sub">to</span><input type="number" id="tabLoopB" min="0" value="0" style="width:48px"><label class="sw"><input type="checkbox" id="tabRamp"><i></i>+5 BPM ramp</label></div>
+<div class="tabtempo"><span>Guitar</span><input type="range" id="tabVol" min="0" max="100" value="90"><u id="tabVolV">90%</u></div>
+<div class="tabtempo"><span>Band</span><input type="range" id="tabBandVol" min="0" max="100" value="70"><u id="tabBandVolV">70%</u></div>
+</div>
+<div class="tabload" data-opt>
+<span class="btn s filebtn">📂 Load original song<input type="file" id="tabSong" accept="audio/*"></span>
+<audio id="tabAudio" controls preload="metadata"></audio>
+<button class="btn s" id="tabSongEject">✕ Eject</button>
+<span class="sub" id="tabSongStat">No song loaded — play with the synth or band.</span>
+</div>
+</div>
+<details id="tabLib" class="tablib" open>
+<summary class="btn s">📚 Library</summary>
+<div class="tabhead">
+<div class="tabsearch">
+<span>🔍</span>
+<input type="text" id="tabSearch" placeholder="Search tabs — title, tag, concept…" autocomplete="off">
+</div>
+<div class="tabtempo"><span>Tempo</span><input type="range" id="tabBpm" min="60" max="200" step="5" value="110"><u id="tabBpmV">110</u></div>
+</div>
+<div class="tabfilters" id="tabFilters">
+<button class="tabfilter on" data-f="all">All</button>
+<button class="tabfilter" data-f="power">Power chords</button>
+<button class="tabfilter" data-f="palm">Palm mute</button>
+<button class="tabfilter" data-f="pent">Pentatonic</button>
+<button class="tabfilter" data-f="slide">Slides</button>
+<button class="tabfilter" data-f="bend">Bends</button>
+<button class="tabfilter" data-f="mode">Modes</button>
+<button class="tabfilter" data-f="arp">Arpeggios</button>
+<button class="tabfilter" data-f="punk">Punk</button>
+<button class="tabfilter" data-f="rock">Rock</button>
+<button class="tabfilter" data-f="custom">📝 Custom</button>
+</div>
+<div class="tabgrid" id="tabGrid"></div>
+</details>
+<div id="tabEditorWrap" style="display:none">
+<div class="mh" style="margin:10px 0 6px">✎ Custom tab editor <span class="sub">paste or type standard 6-line tab (several systems OK) · bars between | lines are fitted to the time signature, so any spacing keeps even timing · press Play · or import MusicXML (.xml, .musicxml, .mxl)</span></div>
+<textarea class="tabeditor" id="tabEditor" spellcheck="false" placeholder="e|----------------|&#10;B|----------------|&#10;G|----------------|&#10;D|----------------|&#10;A|--0--0--3--3--5-|&#10;E|--0--0--3--3--5-|"></textarea>
+<div class="io" style="margin-top:8px;align-items:center;gap:10px;flex-wrap:wrap"><label class="sub" for="tabSig">Time signature <select id="tabSig"><option>4/4</option><option>3/4</option><option>5/4</option><option>6/8</option><option>7/8</option></select></label><label class="sub" for="tabFit">Bars <select id="tabFit"><option value="1">Fit to the bar (even timing)</option><option value="0">Raw spacing (3 characters = ⅛)</option></select></label><label class="sub" for="tabSnap">Snap <select id="tabSnap"><option value="">Off</option><option value="8">⅛ notes</option><option value="16">1/16 notes</option><option value="T">Triplets</option></select></label></div>
+<p class="sub" id="tabFitNote" aria-live="polite" style="margin:6px 0 0"></p>
+<p class="sub" id="tabImportMsg" role="status" aria-live="polite" style="margin:6px 0 0"></p>
+<div class="io" style="margin-top:8px">
+<button class="btn s p" id="tabEditorPlay">▶ Play this tab</button>
+<button class="btn s" id="tabEditorSave">💾 Save to library</button>
+<button class="btn s" id="tabEditorClear">✕ Clear</button>
+</div>
+</div>
+</section>

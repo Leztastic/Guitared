@@ -1,0 +1,62 @@
+<section id="startHere" class="card c12" aria-labelledby="shTitle" hidden>
+<div class="ch"><h2 id="shTitle">🚀 Your first steps</h2><span class="sub" id="shSub">5 short steps · about 15 minutes</span></div>
+<p class="fshint">Do the steps in order. Each step ticks off when you finish it.</p>
+<ol class="fwl fsteps" id="fSteps"></ol>
+<p class="fsdone" id="fsDone" hidden>🎉 All done. You tuned up, counted the beat, played your first notes and chord, and ran the Rhythm Highway. The full studio is below.</p>
+<p class="fstour"><button type="button" class="shlink" id="fTour">▶ Take the 60-second tour</button></p>
+<p class="sub fshw">Optional later: plug into an audio interface for the Amp tab, or use your device mic for an acoustic guitar.</p>
+<label class="sw shdont"><input type="checkbox" id="startHereDont"><i></i>Don't show again</label>
+</section>
+<section id="guide" class="card c12">
+<div class="conf" id="gconf"></div>
+<div class="ch">
+<h2>▶ Continue your session <small id="gsub">one next step, chosen from what you have done</small></h2>
+<div class="io"><button class="btn s p" data-a="tour">▶ 60-second tour</button><button class="btn s" id="gtog" data-a="guide-toggle">▾ Hide</button></div>
+</div>
+<div class="gbody">
+<p class="gline" id="gwelcome"></p>
+<div class="seg nuppaths" id="paths" role="group" aria-label="Practice path"><button data-p="new">🌱 New to guitar</button><button data-p="rock">🤘 Rock player</button><button data-p="punk">⚡ Punk fast-track</button></div>
+<button class="nupgo" id="nupGo" type="button" data-a="nup-go"><span class="nupk" id="nupKicker">NEXT STEP</span><b id="nupTitle">Tune up first</b><em id="nupMeta">≈3 min · Tap string 6 for a reference tone, or start the mic tuner.</em></button>
+<div class="nupalt">
+<button class="btn s" data-a="nup-daily">▶ 15-min review</button>
+<button class="btn s" data-a="nup-plan">🗓️ Plan</button>
+<button class="btn s" data-a="nup-recall">🔥 Riff Recall</button>
+<button class="btn s" id="nupToolsBtn" data-a="nup-tools" aria-expanded="false" aria-controls="nupTools">🧰 All tools</button>
+</div>
+<div id="nupTools" hidden><div class="rail" id="feats"></div></div>
+</div>
+</section>
+<section id="studio" class="card c7">
+<div class="ch"><h2>🎓 Lesson Studio <small id="lprog">0 / 30 mastered</small></h2><div class="io" id="stuio" hidden data-opt><button class="btn s" data-a="lesson-focus" id="focusTog">🔍 Focused</button><button class="btn s" data-a="stu-close">← Back</button></div></div>
+<div class="tracks" id="tracks">
+<button class="trk on" data-t="rock">🤘 Rock Lead &amp; Technique <u>6</u></button>
+<button class="trk" data-t="punk">⚡ Punk Rhythm &amp; Speed <u>6</u></button>
+<button class="trk" data-t="craft">🎼 Chords, Rhythm &amp; Ears <u>6</u></button>
+<button class="trk" data-t="mid">📈 Level Up: Intermediate <u>6</u></button>
+<button class="trk" data-t="adv">🏔️ Level Up: Advanced <u>6</u></button>
+</div>
+<div class="stu"><div class="llist" id="llist"></div><div class="stage" id="stage"></div></div>
+<div class="bossrow" id="bossRow" role="group" aria-label="Stage checks" data-opt></div>
+</section>
+<div class="c5" id="lower" data-opt><div class="col">
+<section id="plan" class="card">
+<div class="ch"><h2>🗓️ Practice Plan</h2><span class="sub">Fischer ch.18</span></div>
+<p class="sub" style="line-height:1.55">Understand in two-minute chunks, then repeat as long as you like. Set honest minutes, then run the plan — the clock advances block by block.</p>
+<div class="seg" id="ppre" style="margin-top:9px"><button data-pre="quick">⚡ 20 min</button><button data-pre="std" class="on">🎯 60 min</button><button data-pre="full">🏔️ 145 min</button></div>
+<div class="plan" id="pblocks"></div>
+<div class="ptot"><span>TOTAL FOCUSED TIME</span><b id="ptotal">60 min</b></div>
+<p class="gtip" id="plogLine"></p>
+<div class="heatrow">
+<div class="heat" id="plogHeat" role="img" aria-label="Practice over the last 12 weeks"></div>
+<div class="heatleg" aria-hidden="true"><span>less</span><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><span>more</span></div>
+</div>
+<div class="io" style="margin-top:10px"><button class="btn p" id="prun" style="flex:1">▶ Run the plan</button><button class="btn" id="preset">↺ Reset</button></div>
+<div id="runbox">
+<div class="mh" id="rstep">BLOCK 1 / 6</div>
+<div id="rname">Warm-ups</div>
+<div id="rclock">10:00</div>
+<div class="bar" style="margin:8px 0"><i id="rfill" style="width:0%"></i></div>
+<div class="io"><button class="btn s" id="rpause">⏸ Pause</button><button class="btn s" id="rskip">⏭ Next block</button><button class="btn s d" id="rstop">⏹ Stop</button></div>
+</div>
+</section>
+</div></div>

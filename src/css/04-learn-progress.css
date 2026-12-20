@@ -1,0 +1,68 @@
+/* 12-week practice heatmap: one square per day, weeks left to right, Sunday at the top. */
+.heatrow{display:flex;align-items:flex-end;gap:10px;margin:8px 0 0}
+.heat{display:grid;grid-template-columns:repeat(12,14px);grid-template-rows:repeat(7,14px);grid-auto-flow:column;gap:3px}
+.heat i,.heatleg i{display:block;width:14px;height:14px;border-radius:3px;background:var(--sf2)}
+.heat i.hd{background:transparent}
+.heat i.h1,.heatleg i.h1{background:var(--hm1)}
+.heat i.h2,.heatleg i.h2{background:var(--hm2)}
+.heat i.h3,.heatleg i.h3{background:var(--hm3)}
+.heat i.h4,.heatleg i.h4{background:var(--hm4)}
+.heatleg{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:8.5px;font-weight:900;letter-spacing:.4px;text-transform:uppercase;color:var(--mut)}
+@keyframes heatpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.65;transform:scale(1.08)}}
+.heatpulse{animation:heatpulse .6s ease-in-out infinite;display:inline-block}
+@keyframes lockpop{0%{transform:scale(1)}45%{transform:scale(1.22)}100%{transform:scale(1)}}
+.lockpop{animation:lockpop .32s ease-out}
+.gans{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:12px}
+.gans small{display:block;font-size:10.5px;color:var(--mut);font-weight:600}
+.gchk{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:12.5px;color:var(--mut)}
+.gmeter{height:12px;border-radius:7px;background:var(--sf2);border:1px solid var(--ln);overflow:hidden;margin-top:6px}
+.gbeat{display:flex;gap:12px;justify-content:center;margin:12px 0}
+.gbeat i{width:26px;height:26px;border-radius:50%;background:var(--sf2);border:2px solid var(--ln);transition:background .04s}
+.gbeat i.acc{width:32px;height:32px;margin-top:-3px;border-color:var(--br)}
+.gbeat i.on{background:var(--ink)}.gbeat i.acc.on{background:var(--br)}
+.rqlist{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.rqrow{display:flex;align-items:center;gap:9px;background:var(--sf2);border:1px solid var(--ln);border-radius:11px;padding:8px 10px;transition:.15s}
+.rqrow:hover{border-color:var(--br)}
+.rqrow.due{border-color:var(--br);box-shadow:0 0 0 1px var(--br)}
+.rqrow em{font-style:normal;font-size:16px;flex:none}
+.rqrow .rqn{flex:1;min-width:0}
+.rqrow .rqn b{display:block;font-size:12px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rqrow .rqn span{font-size:10.5px;font-weight:600;color:var(--mut)}
+.rqempty{font-size:12px;font-weight:600;color:var(--mut);line-height:1.55;background:var(--sf2);border:1px dashed var(--ln);border-radius:11px;padding:11px 13px;margin-top:10px}
+#rqSes{margin-top:11px;border:1px solid var(--br);border-radius:13px;padding:12px;background:var(--sf2)}
+#rqClock{font-family:var(--d);font-size:34px;color:var(--br);line-height:1.1}
+#rqNow{font-size:12.5px;font-weight:700;margin:6px 0 9px;min-height:18px;line-height:1.45}
+#rqNow b{font-weight:900}
+/* ── continue your session ── */
+.nuppaths{margin-top:2px;flex-wrap:wrap}
+.nuppaths button{flex:1 1 30%;white-space:normal;line-height:1.3}
+.nuppaths small{opacity:.6;font-weight:800;margin-left:3px}
+.nupgo{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin-top:10px;padding:14px 16px;cursor:pointer;border:1px solid transparent;border-radius:14px;background:linear-gradient(100deg,var(--br),var(--br2));color:var(--bink);text-align:left;font-family:inherit;box-shadow:0 8px 22px var(--glow);transition:.15s}
+.nupgo:hover{transform:translateY(-1px);box-shadow:0 12px 28px var(--glow)}
+.nupgo:active{transform:scale(.995)}
+/* Nothing shows until nupDraw() names the real step, so the first paint never flashes "Loading…". */
+.nupgo:not([data-k]){visibility:hidden}
+.fresh .nupgo:not([data-k]){visibility:visible}/* brand-new visitors: the static default is already the right first step */
+.nupgo .nupk{font-size:9.5px;font-weight:900;letter-spacing:1.3px;opacity:.75}
+.nupgo b{font-size:16.5px;font-weight:900;line-height:1.25}
+.nupgo em{font-style:normal;font-size:11.5px;font-weight:700;opacity:.85;line-height:1.4}
+.nupalt{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+#nupTools{margin-top:10px}
+/* ── advanced settings, revealed by ⚙️ ── */
+.gear{white-space:nowrap}
+.advbox{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:9px;padding:10px;border:1px dashed var(--ln);border-radius:11px;background:var(--sf2)}
+/* A settings box that wraps grid children: visible it dissolves into the grid, closed it vanishes. */
+.advbox.flow{display:contents}
+.advbox .ctl{flex:1;min-width:150px}
+.lhint{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.seg button.rdy{box-shadow:inset 0 0 0 1px var(--br);color:var(--ink)}
+/* A `transition` on the element animates the focus outline from 0px, so the global :focus-visible
+   ring never paints on buttons, chips and the Continue card. Switch transitions off on the focused
+   element and restate the ring at a specificity that beats `.seg button` and `.nupgo`. */
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{transition:none;outline:2px solid var(--br);outline-offset:2px}
+/* The skip link's own slide is worth keeping: it never animated its outline. */
+.skip:focus-visible{transition:top .15s}
+/* The quiz moves focus to its question text and result heading so the keyboard never falls back to
+   <body>; those are reading anchors, not controls, so they get no ring. */
+.qq:focus-visible,.res h3:focus-visible{outline:none}
+

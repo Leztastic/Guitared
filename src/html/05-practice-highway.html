@@ -1,0 +1,54 @@
+<section id="highway" class="card c12">
+<div class="conf" id="hwconf"></div>
+<div class="ch">
+<h2>🛣️ Rhythm Highway <small>notes fall toward the line — play them in time</small></h2>
+<div class="io"><button class="btn s p" id="hwStart" data-a="hw-start">▶ Start run</button><button class="btn s" id="hwReset" data-a="hw-reset">↺ Restart</button></div>
+</div>
+<div class="rdmeta">
+<span class="rdtag" id="hwTagSrc">Minor pentatonic riff</span>
+<span class="rdtag" id="hwTagKey">C · 100 BPM</span>
+<span class="rdtag" id="hwTagIn">⌨️ Keys 1–6 / click a lane</span>
+<span class="rdtag" id="hwTagLeft">32 notes</span>
+<span class="rdtag" id="bossLivesHUD" hidden>🎸 🎸 🎸</span>
+</div>
+<p class="rdwhy">Reading a scale is not playing it. The highway forces the one thing a diagram cannot: <b>time</b>. Notes arrive on the beat, you answer on the beat, and the gap between knowing and doing closes. Start slow with guide sound on, then turn it off and let your hands carry it.</p>
+<div class="rdctl">
+<div class="ctl" style="min-width:172px;flex:1"><label for="hwSrc">Pattern source</label>
+<select id="hwSrc">
+<option value="pent">Minor pentatonic riff</option>
+<option value="maj">Major scale run</option>
+<option value="power">Power-chord drive</option>
+<option value="chrom">Chromatic warm-up</option>
+<option value="neck">Whatever the neck shows</option>
+</select>
+</div>
+<button class="btn s gear" id="hwGear" type="button" data-a="adv" data-target="hwAdv" aria-expanded="false" aria-controls="hwAdv" data-opt>⚙️ Settings</button>
+<label class="sw"><input type="checkbox" id="hwGuide" checked><i></i>Guide sound</label>
+<label class="sw"><input type="checkbox" id="hwMic"><i></i>🎤 Real guitar</label>
+</div>
+<div class="advbox" id="hwAdv" hidden data-opt>
+<div class="rdspd"><span>Speed</span><input type="range" id="hwSpd" min="90" max="330" step="10" value="180"><u id="hwSpdv">180</u></div>
+<div class="rdspd"><span>Density</span><input type="range" id="hwDen" min="1" max="3" step="1" value="2"><u id="hwDenv">1/8</u></div>
+<div class="rdspd"><span>Notes</span><input type="range" id="hwLen" min="16" max="64" step="8" value="32"><u id="hwLenv">32</u></div>
+</div>
+<div class="hway" id="hway" tabindex="0" role="application" aria-label="Rhythm highway. Press number keys 1 to 6 to strike a lane.">
+<svg id="rdsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 186"></svg>
+</div>
+<div class="rdstats">
+<div class="rstats3" style="margin:0;flex:1;min-width:260px;grid-template-columns:repeat(4,1fr)">
+<div class="box"><b id="hwScore">0</b><span>Score</span></div>
+<div class="box"><b id="hwCombo">×0</b><span>Combo</span></div>
+<div class="box"><b id="hwAcc">—</b><span>Accuracy</span></div>
+<div class="box"><b id="hwBest">0</b><span>Best</span></div>
+</div>
+<div class="sub" id="hwMsg" style="flex:1;min-width:220px;line-height:1.5">Press <b>Start run</b>, then hit <kbd>1</kbd>–<kbd>6</kbd> (or click a lane) as each note crosses the amber line.</div>
+<button class="btn s" id="hwCopy" type="button">📋 Copy Score</button>
+</div>
+<div class="rdmp3" data-opt>
+<span class="btn s filebtn">📂 Load backing track<input type="file" id="hwFile" accept="audio/*" aria-label="Load an MP3 or audio backing track"></span>
+<audio id="hwAudio" controls preload="metadata"></audio>
+<label class="sw"><input type="checkbox" id="hwSync"><i></i>Run follows the track</label>
+<button class="btn s" data-a="hw-clear">✕ Eject</button>
+<span class="sub" id="hwTrack">No track loaded — the highway runs on its own clock.</span>
+</div>
+</section>

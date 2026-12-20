@@ -1,0 +1,23 @@
+<section id="amp" class="card c12">
+<div class="ch"><h2>🎸 Amp <small>play your real guitar through the app's tones</small></h2><span class="pill" id="ampStat">Stopped</span></div>
+<p class="sub" id="ampHint" style="line-height:1.5;margin-bottom:9px">🎧 Use headphones to avoid feedback. Plug your guitar into your audio interface, pick the input below, then press Start Amp.</p>
+<div class="amprow" style="display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:11px">
+<button class="btn p" id="ampStart" type="button">▶ Start Amp</button>
+<button class="btn" id="ampMute" type="button" disabled aria-pressed="false">🔇 Mute</button>
+<select id="ampDev" aria-label="Audio input device" style="min-width:190px;flex:1"><option value="">Default audio input</option></select>
+<button class="btn s" id="ampDevR" type="button">🔄 Refresh</button>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+<div class="ctl"><label for="ampTone">🎚️ Tone</label><select id="ampTone"></select></div>
+<div class="ctl" data-opt><label for="ampIn">Input gain</label><input type="range" id="ampIn" min="0" max="24" step="1" value="0"><u id="ampInV" style="text-decoration:none">0 dB</u></div>
+<div class="ctl"><label for="ampGain">Gain (drive)</label><input type="range" id="ampGain" min="-6" max="18" step="1" value="0"><u id="ampGainV" style="text-decoration:none">0 dB</u></div>
+<div class="ctl" data-opt><label for="ampLo">Low</label><input type="range" id="ampLo" min="-12" max="12" step="1" value="0"><u id="ampLoV" style="text-decoration:none">0 dB</u></div>
+<div class="ctl" data-opt><label for="ampMid">Mid</label><input type="range" id="ampMid" min="-12" max="12" step="1" value="0"><u id="ampMidV" style="text-decoration:none">0 dB</u></div>
+<div class="ctl" data-opt><label for="ampHi">High</label><input type="range" id="ampHi" min="-12" max="12" step="1" value="0"><u id="ampHiV" style="text-decoration:none">0 dB</u></div>
+<div class="ctl"><label for="ampOut">Output volume</label><input type="range" id="ampOut" min="0" max="100" step="1" value="70"><u id="ampOutV" style="text-decoration:none">70%</u></div>
+<div class="ctl" data-opt><span class="lb">Noise gate</span><label class="sw"><input type="checkbox" id="ampGateOn" checked><i></i>On</label></div>
+<div class="ctl" data-opt><label for="ampThr">Gate threshold</label><input type="range" id="ampThr" min="-70" max="-10" step="1" value="-50"><u id="ampThrV" style="text-decoration:none">-50 dB</u></div>
+</div>
+<div class="ctl" style="margin-top:11px"><span class="lb">Input level</span><div style="height:10px;border-radius:6px;background:var(--sf2);border:1px solid var(--ln);overflow:hidden" aria-hidden="true"><i id="ampMeter" style="display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--ok),var(--warn),var(--bad))"></i></div></div>
+<p class="sub" id="ampMsg" role="status" aria-live="polite" style="margin-top:9px;line-height:1.5"></p>
+</section>

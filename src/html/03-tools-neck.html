@@ -1,0 +1,26 @@
+<section id="board" class="card c8">
+<div class="ch">
+<h2>🎸 The Neck <small id="keylab">C major</small></h2>
+<div class="io"><button class="btn s p" id="playscale">▶ Play it</button><button class="btn s" id="rand" title="Random root + set" data-opt>🎲</button><button class="btn s" id="svg" title="Download this diagram" data-opt>⬇ SVG</button><button class="btn s" id="reset" title="Reset the neck" data-opt>↺</button><button class="btn s" id="mapBtn" title="Highlight every instance of a clicked note" data-opt>🗺 Map pitch</button><button class="btn s" id="conBtn" title="Random phrasing constraint" data-opt>🎲 Constraint</button><button class="btn s gear" id="nGear" type="button" data-a="adv" data-target="nAdv" aria-expanded="false" aria-controls="nAdv" data-opt>⚙️</button></div>
+</div>
+<fieldset id="bctl">
+<div class="ctl"><label for="key">🔑 Root</label><select id="key"></select></div>
+<div class="ctl"><label for="mode">🔦 Scale / chord set</label><select id="mode"></select></div>
+<div class="ctl"><span class="lb">🏷️ Labels</span><div class="seg" id="labs"><button data-l="notes" class="on">Notes</button><button data-l="deg">Degrees</button><button data-l="off">Off</button></div></div>
+<div class="ctl" data-opt><label for="frets">📏 Frets</label><div class="row"><input type="range" id="frets" min="12" max="24" value="15"><span class="v" id="fretsv">15</span></div></div>
+<div class="ctl" style="flex-basis:100%" data-opt><span class="lb">👻 Ghost chord tones</span><label class="sw"><input type="checkbox" id="ghostOn"><i></i>On</label><select id="ghostRoot" style="margin-left:6px"></select><select id="ghostQual" style="margin-left:4px"><option value="maj">maj</option><option value="min">min</option><option value="dom7">7</option><option value="maj7">maj7</option><option value="min7">m7</option><option value="dim">dim</option><option value="aug">aug</option><option value="sus4">sus4</option><option value="sus2">sus2</option></select></div>
+<div id="nAdv" class="advbox flow" hidden data-opt>
+<div class="ctl"><label for="tone">🎚️ Tone</label><select id="tone"><option value="ac">Warm acoustic</option><option value="el">Bright electric</option><option value="hi">High-gain</option><option value="sf">Soft felt</option><option value="britishCrunch">British Crunch</option><option value="tightRhythm">Tight Rhythm</option><option value="scoopedThrash">Scooped Thrash</option><option value="leadBoost">Lead Boost</option><option value="subDrop">Sub Drop</option><option value="extremeDistortion">Extreme Distortion</option><option value="tubeCrunch" disabled>🔒 Tube Crunch (Beat Boss 1 with 2+ guitars)</option><option value="chorus80s" disabled>🔒 80s Chorus (Beat Boss 2 with 2+ guitars)</option><option value="fuzzDoom" disabled>🔒 Fuzz Doom (Beat Boss 3 with 2+ guitars)</option><option value="shimmer12" disabled>🔒 12-String Shimmer (Beat Boss 4 with 2+ guitars)</option><option value="arcadeLead" disabled>🔒 Arcade Lead (Beat Boss 5 with 2+ guitars)</option></select></div>
+<div class="ctl"><label for="vol">🔉 Volume</label><div class="row"><input type="range" id="vol" min="0" max="100" value="80"><span class="v" id="volv">80%</span></div></div>
+<div class="ctl"><span class="lb">🪞 Flip</span><label class="sw"><input type="checkbox" id="lefty"><i></i>Left-handed</label></div>
+<div class="ctl"><span class="lb">✨ Decor</span><label class="sw"><input type="checkbox" id="inlays" checked><i></i>Inlays</label></div>
+</div>
+</fieldset>
+<div id="qban" role="status">
+<div class="qrow"><span id="qp"></span><span id="qh2"></span></div>
+<div class="qrow" style="margin-top:3px"><span id="qf"></span></div>
+<div class="tb"><i id="qtb1"></i></div>
+</div>
+<div class="bwrap" id="bwrap"><svg id="neck" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Guitar fretboard — use arrow keys to move between notes, Enter or Space to play"></svg></div>
+<div class="bfoot"><div id="legend"></div><div id="now" aria-live="polite">♪ Click any dot — every one is a real note</div></div>
+</section>

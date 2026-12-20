@@ -1,0 +1,43 @@
+<section id="gym" class="card c7">
+<div class="ch"><h2>🥁 Rhythm &amp; Ear Gym</h2><span class="sub">play in time · train your ears</span></div>
+<div class="seg" id="gtabs"><button data-g="rhy" class="on">🥁 Rhythm trainer</button><button data-g="ear">👂 Ear drills</button></div>
+<div id="gRhy">
+<div class="mgrid" style="margin-top:12px">
+<div class="ctl"><label for="gPat">Pattern</label><select id="gPat"></select></div>
+<div class="ctl" data-opt><label for="gBars">Length</label><select id="gBars"><option value="2">2 bars</option><option value="4" selected>4 bars</option><option value="8">8 bars</option></select></div>
+<div class="ctl"><span class="lb">Tempo · <b id="gBpmV">80 BPM</b></span><input type="range" id="gBpm" min="50" max="140" value="80" aria-label="Trainer tempo"></div>
+<div class="ctl" data-opt><span class="lb">Input</span><div class="seg" id="gIn"><button data-i="tap" class="on">🖱️ Tap</button><button data-i="mic">🎤 Mic (strum)</button></div></div>
+</div>
+<div class="tio" style="margin-top:2px" data-opt><button class="btn s gear" id="gGear" type="button" data-a="adv" data-target="gAdv" aria-expanded="false" aria-controls="gAdv">⚙️ Settings</button><span class="sub" id="gGearNow">latency 0 ms</span></div>
+<div class="advbox" id="gAdv" hidden data-opt>
+<div class="ctl"><span class="lb">Latency offset · <b id="gLatV">0 ms</b></span><input type="range" id="gLat" min="-120" max="120" step="5" value="0" aria-label="Latency offset"></div>
+<div class="ctl"><label for="gHpMode">Click sound</label><select id="gHpMode"><option value="auto" selected>Auto — detect headphones</option><option value="on">Audible — I’m on headphones</option><option value="off">Silent — visual click only</option></select></div>
+<div class="ctl"><span class="lb">Mic sensitivity · <b id="gSensV">5</b></span><input type="range" id="gSens" min="1" max="10" value="5" aria-label="Mic sensitivity"></div>
+<p class="gtip" id="gHpInfo" style="flex-basis:100%"></p>
+</div>
+<div id="gMicBox" hidden>
+<div class="mgrid"><div class="ctl"><span class="lb">Level</span><div class="gmeter"><i id="gMeterFill"></i></div></div></div>
+<div class="tio"><button class="btn" id="gTest">🎤 Test mic</button></div>
+<p class="gtip">Strum a chord and watch the pad flash. Raise sensitivity if strums are missed, lower it if one strum triggers twice. Tap and Space still work in mic mode.</p>
+</div>
+<p class="gtip" id="gTip"></p>
+<div class="gbeat" id="gBeat" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div id="gGrid"></div>
+<div class="tio" style="margin-top:10px"><button class="btn" id="gListen">👂 Listen (2 bars)</button><button class="btn w p" id="gStart">▶ Start</button></div>
+<button class="gpad" id="gPad" aria-label="Tap here in time">TAP <small>or press Space / F / J</small></button>
+<div class="gstat" id="gStat" aria-live="polite">Hit the pad (or Space, F, J — or strum in mic mode) on every ▼ ▲ slot. One bar of count-in first.</div>
+<div class="gtip" id="gBest"></div>
+</div>
+<div id="gEar" hidden>
+<div class="seg" id="gEType" style="margin-top:12px" data-opt><button data-t="int" class="on">🎵 Intervals</button><button data-t="chd">🎹 Chord quality</button><button data-t="prg">🔁 Progressions</button></div>
+<div class="mgrid" style="margin-top:12px">
+<div class="ctl" data-opt><span class="lb">Level <small id="gLvlNow"></small></span><div class="seg" id="gLvl"><button data-l="1" class="on" aria-label="Level 1">1</button><button data-l="2" aria-label="Level 2">2</button><button data-l="3" aria-label="Level 3">3</button></div></div>
+<div class="ctl" id="gModeBox" data-opt><span class="lb">Play as</span><div class="seg" id="gMode"><button data-m="mel" class="on">Melodic</button><button data-m="har">Harmonic</button></div></div>
+</div>
+<label class="gchk" id="gHintBox" data-opt><input type="checkbox" id="gHint"> Show anchor songs on the buttons</label>
+<div class="tio" style="margin-top:10px"><button class="btn" id="gPlay">🔊 Play / replay</button><button class="btn w p" id="gNext">▶ New interval</button><button class="btn s" id="gCR">🎤 Call & Response</button></div>
+<div class="gans" id="gAns"></div>
+<div class="fb" id="gFb" aria-live="polite"></div>
+<div class="gstat" id="gSc"></div>
+</div>
+</section>

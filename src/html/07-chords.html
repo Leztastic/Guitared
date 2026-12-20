@@ -1,0 +1,41 @@
+<section id="chords" class="card c12">
+<div class="ch">
+<h2>🎵 Chord Sheets <small>paste chords over lyrics · strum charts · transpose</small></h2>
+</div>
+<p class="rdwhy">Paste a chord sheet from any chord site: chord names above lyrics become a clean chord-over-lyric view, and lines with only chords become a strum chart with a 4-beat bar for each chord. Markers like [Verse], Chorus, Intro and Bridge become headings. Showing a sheet saves it on this device; a Title: line (or the first line above a section) becomes the sheet name.</p>
+<div class="csgrid">
+<div>
+<label class="sub" for="csInput">Chord sheet text</label>
+<textarea class="tabeditor csinput" id="csInput" spellcheck="false" maxlength="200000" placeholder="Title: My Song&#10;Artist: Someone&#10;Capo: 2&#10;&#10;[Verse]&#10;G        C        Am       F&#10;Lyrics go here under the chords&#10;&#10;G  C  Am  F"></textarea>
+<div class="io" style="margin-top:8px;flex-wrap:wrap">
+<button class="btn s p" id="csShow" type="button">Show chord sheet</button>
+<button class="btn s" id="csSave" type="button">💾 Save chord sheet</button>
+</div>
+</div>
+<div class="cssaved" data-opt>
+<label class="sub" for="csSaved">Saved chord sheets</label>
+<select id="csSaved" aria-label="Saved chord sheets"><option value="">— no saved sheets —</option></select>
+<div class="io"><button class="btn s" id="csDelete" type="button" disabled>🗑 Delete saved sheet</button></div>
+<p class="sub" id="csSavedNote" style="margin:6px 0 0">Saved sheets stay in this browser between visits.</p>
+</div>
+</div>
+<p class="sub" id="csMsg" role="status" aria-live="polite" style="margin:7px 0 0"></p>
+<div class="csview" id="csView">
+<div class="csviewhead">
+<div><b class="cstitle" id="csTitle">No chord sheet yet</b><span class="csmeta" id="csMeta"></span></div>
+<div class="csctrl" role="group" aria-label="Transpose">
+<button class="btn s" id="csMinus" type="button" title="Transpose down 1 semitone">−1</button>
+<button class="btn s" id="csPlus" type="button" title="Transpose up 1 semitone">+1</button>
+<button class="btn s" id="csOrig" type="button" title="Back to the original chords">Original</button>
+<span class="csstat" id="csShift" role="status" aria-live="polite"></span>
+</div>
+</div>
+<div class="csauto" role="group" aria-label="Auto-scroll">
+<button class="btn s" id="csAuto" type="button" aria-pressed="false" title="Scroll the chord sheet by itself so you can play hands-free (Space)">▶ Start auto-scroll</button>
+<select id="csAutoSpeed" aria-label="Auto-scroll speed" title="Auto-scroll speed (− / + keys)" data-opt><option value="slow">Slow</option><option value="medium" selected>Medium</option><option value="fast">Fast</option></select>
+<span class="csstat" id="csAutoNote" role="status" aria-live="polite">Auto-scroll off</span>
+<span class="cshint" id="csAutoHint" data-opt>Keys: Space start/stop · − / + speed</span>
+</div>
+<div id="csOut" class="csout"><div class="csempty">Paste a chord sheet above and press Show chord sheet.</div></div>
+</div>
+</section>

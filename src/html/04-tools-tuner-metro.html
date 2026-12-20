@@ -1,0 +1,34 @@
+<aside class="col rail2 c4">
+<section id="tuner" class="card">
+<div class="ch"><h2>🎛️ Chromatic Tuner</h2><span class="pill" id="tstat">Mic off</span></div>
+<svg id="gauge" viewBox="0 0 200 122" aria-hidden="true"></svg>
+<div class="tread"><div id="tnote"><span class="tidle">–</span></div><div class="tnums"><span id="tcents">0¢</span><span id="thz">— Hz</span></div></div>
+<div id="thint">Tap a string number for a reference tone</div>
+<div id="heatWrapTuner" style="display:none;margin:8px 0"><div id="heatTextTuner" style="font-size:12px;font-weight:700;margin-bottom:4px">Cold ❄️</div><div style="height:8px;background:var(--ln);border-radius:4px;overflow:hidden"><div id="heatBarTuner" style="height:100%;width:0%;background:#00d2ff;transition:width .12s,background .12s"></div></div></div>
+<div class="strs" id="strs"></div>
+<div class="tio"><select id="dev" aria-label="Microphone"><option value="">Default system mic</option></select><button class="btn s" id="devr" title="Refresh mic list">🔄</button></div>
+<button class="btn w p" id="ttog" style="margin-top:8px">🎙️ Start Tuner</button>
+<div id="terr"></div>
+<div class="hr"></div>
+<div class="ctl" data-opt><span class="lb">Noise gate · <b id="tGateV">0</b></span><input type="range" id="tGate" min="0" max="10" value="0" aria-label="Noise gate threshold"></div>
+<div class="ctl" data-opt><span class="lb">Input gain · <b id="tGainV">1.0×</b></span><input type="range" id="tGain" min="1" max="4" step="0.1" value="1" aria-label="Input gain"></div>
+<div class="ctl" data-opt><span class="lb">Latency · <b id="tLagV">0</b> ms</span><input type="range" id="tLag" min="-200" max="200" step="5" value="0" aria-label="Latency compensation in milliseconds"></div>
+<div class="tread" style="margin-top:4px"><div id="miclvl" style="height:6px;background:var(--ln);border-radius:3px;overflow:hidden"><i id="miclvlfill" style="display:block;height:100%;width:0%;background:var(--ok)"></i></div><span class="sub" id="micstab">stability —</span></div>
+<div class="hr"></div>
+<div class="mh">🎚️ Tuning presets</div>
+<div class="pres" id="pres"></div>
+<p id="pdesc"></p>
+</section>
+<section id="metro" class="card">
+<div class="ch"><h2>⏱️ Metronome</h2><span class="sub">audio-clock accurate</span></div>
+<div class="mtop"><button class="step" id="bminus" aria-label="Slower">−</button><div class="core"><i id="ring"></i><span id="bpm">100</span><small>BPM</small></div><button class="step" id="bplus" aria-label="Faster">+</button></div>
+<input type="range" id="bpmr" min="30" max="240" value="100" aria-label="Tempo">
+<div class="beats" id="beats"></div>
+<div class="mgrid">
+<div class="ctl" data-opt><span class="lb">Subdivision</span><div class="seg" id="subs"><button data-s="1" class="on">1/4</button><button data-s="2">1/8</button><button data-s="3">1/8T</button><button data-s="4">1/16</button></div></div>
+<div class="ctl" data-opt><label for="meter">Meter</label><select id="meter"><option value="2">2 / 4</option><option value="3">3 / 4</option><option value="4" selected>4 / 4</option><option value="5">5 / 4</option><option value="6">6 / 8 (BPM = dotted ¼)</option><option value="7">7 / 8 (2+2+3, BPM = quarter)</option></select></div>
+<div class="ctl" id="gapCtl" data-opt><span class="lb">Gap click</span><label class="sw"><input type="checkbox" id="gapOn"><i></i>Drop the click</label><div class="tio" style="margin-top:6px;align-items:center;gap:6px"><label class="sub" for="gapPlay">Play</label><select id="gapPlay" aria-label="Bars with the click"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>6</option><option>8</option></select><label class="sub" for="gapMute">then silent</label><select id="gapMute" aria-label="Silent bars"><option selected>1</option><option>2</option><option>3</option><option>4</option></select><span class="sub">bars</span></div><p class="sub" id="gapNote" aria-live="polite" style="margin:4px 0 0;min-height:1.2em"></p></div>
+</div>
+<div class="tio"><button class="btn w p" id="mtog">▶ Start</button><button class="btn w" id="tap" style="width:auto;padding-left:16px;padding-right:16px">👆 Tap</button></div>
+</section>
+</aside>

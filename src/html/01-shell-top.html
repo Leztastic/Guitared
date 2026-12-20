@@ -1,0 +1,64 @@
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="lights" aria-hidden="true"><i class="l1"></i><i class="l2"></i></div>
+<nav id="nav"><div class="navin">
+<a class="brand" href="#guide" data-a="tab-go" data-tab="learn"><span class="ic">🎸</span><span><b>Guitared</b></span><em>v2.13.12</em></a>
+<div class="nlinks" id="nlinks" role="tablist" aria-label="Sections">
+<button type="button" role="tab" id="tab-learn" data-tab="learn" aria-selected="true" aria-controls="panel-learn" class="on" title="Lessons, today's review and your plan">🎓 Learn</button>
+<button type="button" role="tab" id="tab-practice" data-tab="practice" aria-selected="false" aria-controls="panel-practice" tabindex="-1" title="Highway, recall and the gym">🛣 Practice</button>
+<button type="button" role="tab" id="tab-play" data-tab="play" aria-selected="false" aria-controls="panel-play" tabindex="-1" title="Tabs, songs and backing tracks">🎼 Play</button>
+<button type="button" role="tab" id="tab-chords" data-tab="chords" aria-selected="false" aria-controls="panel-chords" tabindex="-1" title="Chord sheets, strum charts and transpose">🎵 Chords</button>
+<button type="button" role="tab" id="tab-tools" data-tab="tools" aria-selected="false" aria-controls="panel-tools" tabindex="-1" title="Neck, tuner, metronome and reference">🧰 Tools</button>
+<button type="button" role="tab" id="tab-amp" data-tab="amp" aria-selected="false" aria-controls="panel-amp" tabindex="-1" title="Play your real guitar through the tones">🎸 Amp</button>
+</div>
+<div class="ntools">
+<button class="navquick" id="miniTuneBtn" type="button" data-a="mini" data-m="tune" aria-controls="qk" aria-expanded="false" title="Quick tuner and metronome">🎛 Tuner</button>
+<button class="navquick" id="miniMetroBtn" type="button" data-a="mini" data-m="metro" aria-controls="qk" aria-expanded="false" title="Quick tuner and metronome">⏱ <span id="miniBpm">100</span> BPM</button>
+<div class="themes" role="group" aria-label="Theme">
+<button class="th" data-th="stage" title="Stage">🎛️</button>
+<button class="th" data-th="amp" title="Amp">🔥</button>
+<button class="th" data-th="zine" title="Zine">📄</button>
+<button class="th" data-th="vinyl" title="Vinyl">💿</button>
+<button class="th" data-th="tube" title="Tube">🕯️</button>
+</div>
+<select id="themeSwitcher" aria-label="UI theme" style="margin-left:6px"><option value="default">🎨 Default</option></select>
+<button id="mute" aria-pressed="true">🔊 <span>Sound</span></button>
+<div class="xpchip">⭐ Lv <span id="lvl">1</span> · <span id="xp">0</span> XP <i class="rank" id="rank"></i></div>
+</div>
+</div></nav>
+<div id="qk" hidden role="dialog" aria-label="Quick tools">
+<div class="qkbar">
+<div class="qktabs" role="tablist" aria-label="Quick tools">
+<button type="button" role="tab" id="qkTuneTab" data-m="tune" aria-selected="true" aria-controls="qkTune" class="on">🎛 Tuner</button>
+<button type="button" role="tab" id="qkMetroTab" data-m="metro" aria-selected="false" aria-controls="qkMetro" tabindex="-1">⏱ Metronome</button>
+</div>
+<button class="tx" id="qkClose" type="button" aria-label="Close quick tools">✕</button>
+</div>
+<div id="qkTune" role="tabpanel" aria-labelledby="qkTuneTab">
+<div class="qknote"><span id="mNote">–</span><em id="mCents">0¢</em></div>
+<div class="qkmeter" aria-hidden="true"><i id="mNeedle"></i></div>
+<div class="tio"><select id="mPres" aria-label="Tuning preset"></select><button class="btn s p" id="mMic" type="button">🎙 Start</button></div>
+<p class="sub" id="mHint" style="margin-top:7px;line-height:1.45">Tuning preset retunes the whole app. Start the mic to watch the needle.</p>
+</div>
+<div id="qkMetro" role="tabpanel" aria-labelledby="qkMetroTab" hidden>
+<div class="qkbpm"><button class="step" id="mBpmMinus" type="button" aria-label="Slower">−</button><b id="mBpm">100</b><small>BPM</small><button class="step" id="mBpmPlus" type="button" aria-label="Faster">+</button></div>
+<div class="io"><button class="btn w p" id="mMet" type="button">▶ Start</button><button class="btn" id="mTap" type="button">👆 Tap</button></div>
+</div>
+</div>
+<div class="wrap">
+<header class="hero">
+<div>
+<h1>Two tracks. <i>One studio.</i> Thirty lessons you play.</h1>
+<p><b>12 lessons</b> from <b>Rock Lead &amp; Technique</b> and <b>Punk Rhythm &amp; Speed</b>, plus <b>18 original lessons</b> on chords, rhythm, ear training, and intermediate and advanced playing — 30 in all, and every one runs the same way: the rule, why it matters, a demo you can hear, a quiz that makes you prove it — then the Rhythm Highway (a scrolling note lane) and the mic make you play it.</p>
+</div>
+<div class="chips">
+<button type="button" class="chip act" id="gchip" data-a="guide-open">🧭 Continue</button>
+<button type="button" class="chip" id="nchip" data-a="next-step">🧭 What next?</button>
+<div class="chip" id="mchip">🎓 0/30 mastered</div>
+<div class="chip" id="schip">🔥 0-day streak</div>
+</div>
+</header>
+<main class="grid" id="main" tabindex="-1">
+<div id="browserCheck" class="bcheck" role="status" aria-live="polite" hidden></div>

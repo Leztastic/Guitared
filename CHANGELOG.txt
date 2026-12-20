@@ -1,0 +1,314 @@
+GUITARED — CHANGELOG
+====================
+
+WHAT'S NEW IN 2.13.12
+=====================
+- One "Your first steps" card replaces the Start here card, the First 3 wins checklist and the top of the
+  Continue your session card for new players. It gives five short steps in order: 1. Tune up (reference tones,
+  no mic or cable needed), 2. Count the beat, 3. First notes (Lesson 1), 4. First chord (Power chords),
+  5. Slow Rhythm Highway run. Each step ticks off when you finish it, and the card gives +10 XP when all five
+  are done. While the card is shown, the Continue your session card stays hidden, so there is one clear
+  starting point.
+- Tuning is step 1. The audio interface and Amp tab are no longer a step; one short note says they are optional.
+- A "Take the 60-second tour" link sits in the first steps card. The footer link "Show the start again" opens
+  the card at any time, and "Don't show again" hides it as before.
+- Hero wording: the Rhythm Highway is named "a scrolling note lane" on first mention. README wording for the
+  sound engine is plainer.
+- Tests: smoke checks cover the 5-step card, the tick order, the tour link, hiding and reopening the card,
+  the all-done state and the hero wording.
+- Service-worker cache bumped to guitared-v2.13.12.
+
+WHAT'S NEW IN 2.13.11
+=====================
+- Source split: the editable files now live in small files under src/, one per tab or feature:
+  HTML blocks, CSS groups and JavaScript blocks. The app still ships as one offline index.html.
+- New tools/build.py joins src/ in a fixed order: head.html, css/, html/, js/, then foot.html.
+  Files in each folder build in name order. The script uses only the Python standard library and
+  adds no extra text, so the built page looks and works the same. Run "python tools/build.py"
+  after an edit, or "python tools/build.py --check" to check the built file.
+- index.html still works from double-click, itch.io and GitHub Pages, with no external files needed.
+- Tests and release-check run on the built file. Release-check also checks that index.html matches src/.
+  The release zip now includes src/ and tools/build.py.
+- Service-worker cache bumped to guitared-v2.13.11.
+
+WHAT'S NEW IN 2.13.10
+=====================
+- New browser check on load. One short line says what this browser can do, for example
+  "Mic works here. Floating window needs Chrome or Edge."
+- Buttons that cannot work in this browser are dimmed and turned off. On Firefox and Safari the
+  Float tab window button is disabled and its tooltip says it needs Chrome or Edge.
+- When the page opens from file://, one short message gives the exact step (Windows: double-click
+  serve.bat; macOS/Linux: run sh serve.sh in this folder) and says that browsers block the mic on
+  file:// pages. The message sits below the top nav, so the tabs stay usable.
+- Tests: smoke checks cover the browser check line on load, the softened floating window button on
+  Firefox, and the short file:// message with the exact serve step, reason and clear nav position.
+- Service-worker cache bumped to guitared-v2.13.10.
+
+WHAT'S NEW IN 2.13.9
+====================
+- New Start here card on the Learn tab, shown on first open. It gives 3 short steps: pick a lesson, try the tuner,
+  and plug in the guitar for the Amp tab.
+- Tick the "Don't show again" box to hide the card. The choice is saved in localStorage, so the card stays hidden
+  on later visits. Untick it to let the card show on first open again.
+- A small "Start here" link in the footer opens the card again at any time.
+- Tests: smoke checks cover the first-open card and its 3 steps, the "Don't show again" box and localStorage save,
+  the card staying hidden after a reload, the footer link opening the card again, and unticking the box.
+- Service-worker cache bumped to guitared-v2.13.9.
+
+WHAT'S NEW IN 2.13.8
+====================
+- Simple / Full switch on every tab (Learn, Practice, Play, Chords, Tools, Amp). Every tab starts in Simple mode,
+  which shows the main controls and puts the advanced knobs, toggles and sub-modes behind a "More options" button.
+  Full mode shows every control at once. The choice is saved per tab in localStorage, so each tab remembers its own
+  Simple or Full state between visits.
+- No control is removed or changed. Advanced controls stay in the page and only hide until you open More options or
+  switch that tab to Full.
+- Tests: smoke checks cover the default Simple state on all six tabs, main controls visible, advanced controls hidden,
+  More options open/close, Full mode, per-tab memory across a reload, and that no advanced control is removed.
+- Service-worker cache bumped to guitared-v2.13.8.
+
+WHAT'S NEW IN 2.13.7
+====================
+- Chords tab auto-scroll keyboard shortcuts: press Space to start or stop auto-scroll, and press − or + to step the speed
+  down or up (Slow, Medium, Fast). The speed box and the status line update with the key. Shortcuts work on the Chords tab
+  only, and they stay quiet while you type in a box, press a button, or when a dialog is open. Space no longer toggles the
+  metronome on the Chords tab.
+- Auto-scroll row now shows a short key hint.
+- Tests: smoke checks cover Space start/stop, −/+ speed steps and limits, typing in the chord box, and the metronome staying off.
+- Service-worker cache bumped to guitared-v2.13.7.
+
+WHAT'S NEW IN 2.13.6
+====================
+- Chords tab auto-scroll: a Start/Stop button scrolls the chord sheet by itself so you can play hands-free.
+  Pick Slow, Medium or Fast. A status line shows Scrolling, Paused while you hover, or Reached the end.
+  Auto-scroll pauses while the pointer is over the sheet and resumes when the pointer leaves. It stops at
+  the end of the page, when you show, load or transpose a sheet, and when you switch to another tab.
+- Tests: smoke checks cover the Start/Stop button and the three speeds, scrolling while started, stopping,
+  Slow slower than Fast, pausing while hovering and resuming, stopping on sheet change and tab switch, and
+  stopping at the end.
+- Service-worker cache bumped to guitared-v2.13.6.
+
+WHAT'S NEW IN 2.13.5
+====================
+- Chords tab: inline bracketed chords like [G]Hello [Em]world are cleaned up and placed above the next word or syllable, the same way as chords on the line above. [Verse] alone stays a section heading, other section markers stay headings, and only bracket text that is a clear chord name becomes a chord.
+- Chords tab: strum bars now follow the sheet time signature. A Time:, Time Signature: or Meter: metadata line, or 3/4 or 6/8 on a line at the top of the sheet, gives 3 beats for 3/4 or 6 beats for 6/8; the default stays 4/4. The chosen time signature is saved with the chord sheet and kept after reload.
+- Tests: smoke checks cover inline chords over the right words, [Verse] headings, 3/4 and 6/8 strum beats and saved time signatures after reload.
+- Service-worker cache bumped to guitared-v2.13.5.
+
+WHAT'S NEW IN 2.13.4
+====================
+- New Chords tab with a chord sheet reader: paste chord names over lyrics and press "Show chord sheet". Chords sit bold in the accent colour above the word or syllable under them; chord-only lines become strum blocks with a large chord name and an empty 4-beat strum bar.
+- Section markers like [Verse], [Chorus], Intro and Bridge become headings, blank lines separate sections, and top metadata such as Title, Artist, Capo, Tuning, Key and Tempo is shown plainly. Title and Capo are kept in the sheet header.
+- Transpose buttons (−1, +1, Original) change every chord consistently (sharps by default, flats when the sheet uses flats) and show the new key or capo note. Unknown or odd chord names stay as plain text and are left unchanged.
+- Pasted sheets save automatically as custom chord sheets in localStorage; pick a saved sheet from the list or delete it. A Title: line or the first header line becomes the sheet name.
+- Tests: smoke checks cover chords over lyrics, chord-only strum blocks, sections and metadata, transpose and original reset, saving between visits, picking and deleting, odd chord names and bad input; fuzz feeds hostile chord sheet text and hostile saved-sheet data.
+- Service-worker cache bumped to guitared-v2.13.4.
+
+WHAT'S NEW IN 2.13.3
+====================
+- MusicXML import in the Custom tab editor: press "Import MusicXML" (or drop a file on the tab box) to import .xml, .musicxml and .mxl files from Guitar Pro, MuseScore, Songsterr and other notation programs. The parser is built in with no libraries: DOMParser for XML, and a small ZIP reader using the browser's DecompressionStream('deflate-raw') for .mxl files. If DecompressionStream is missing, the app asks for an uncompressed .xml file.
+- Guitar part choice: parts with string/fret notes are preferred, parts named guitar or tab score higher, and the app says which part it picked and when it chose the best of several parts. Tuning is read from staff-tuning (for example Drop D); otherwise standard E A D G B e is used.
+- The imported tab keeps its real timing: bars are bar-fitted to the time signature, chords are stacked, rests stay silent, ties are not played twice, hammer-ons and pull-offs are shown, backward repeat signs are expanded (up to 8 times), and the main voice is chosen when a measure has several voices. Notes from pitch-only guitar parts are placed on the best string and fret.
+- Imported tabs are saved as custom tabs (named from the MusicXML work title and part name) and open in the normal tab view with playback, the floating tab window and its current-bar highlight, and the skeleton hint line. Bad files, files with no guitar part, more than 6 strings or frets above 24 show one clear message instead of breaking the app.
+- Tests: smoke checks cover .xml and .mxl import, Drop D and standard tuning, rests, bars, chords, ties, hammer-ons, repeats, custom-tab persistence, skeleton/floating support, the missing DecompressionStream message and bad-file messages; fuzz feeds hostile MusicXML text.
+- Service-worker cache bumped to guitared-v2.13.3.
+
+WHAT'S NEW IN 2.13.2
+====================
+- New guitar sound engine: Karplus-Strong plucked-string model with a per-tone amp and speaker
+  cabinet, plus a master limiter. Every main-app tone now uses it, including the six extra metal tones: British Crunch, Tight Rhythm, Scooped Thrash, Lead Boost, Sub Drop
+  and Extreme Distortion.
+- New Amp tab: play your real guitar through the app's tones. It has an input device picker, Input
+  gain, Gain (drive), Low/Mid/High EQ, Output volume, noise gate with threshold, input level meter,
+  mute, headphones warning, Start/Stop, tuner conflict handling and presets saved between visits.
+  Gain and EQ are saved per tone. The Amp tab works from the start and shares toneChain() with the
+  tone picker. It needs an audio interface and Chrome or Edge with microphone permission.
+- Reward tones stay locked behind their stages and unlock the same way. The six extra metal tones are
+  available in the tone picker from the start.
+- Tests: smoke checks cover the new engine, the Amp tab, the presets, the new tones and the reward
+  unlock rule. Backup validation now covers the Amp settings.
+- Service-worker cache bumped to guitared-v2.13.2.
+
+WHAT'S NEW IN 2.13.1
+====================
+- Floating tab window: new "Float tab window" button next to the tab controls. In Chrome or Edge
+  with Document Picture-in-Picture, on an http(s) address such as the one serve.bat opens, the
+  current tab opens in a small window that stays above other windows. Browsers without it get a
+  plain pop-up window instead. One line under the tab header says which mode is used. Clicking the
+  button again closes the floating window.
+- The floating window keeps the app theme (the app styles are copied into it) and shows the tab
+  title, a tab picker, the same tab lines with the current bar highlighted as playback moves, and
+  the harmonic skeleton hint line when the tab has one. A strip holds Play/Stop, tempo -/+ with the
+  BPM readout, Loop bar (loops the current bar) and the bar number (Bar X / N). Tempo, loop,
+  current bar and tab changes stay in sync both ways. Closing the floating window stops tab
+  playback and returns control to the main window.
+- Tests: smoke checks cover the button, the pop-up fallback when Document Picture-in-Picture is
+  missing, the floating document's lines/highlight/hint/styles, the strip and its big buttons,
+  two-way tempo, loop, bar and tab sync, theme changes, closing from the main button, and (when
+  the headless browser can open one) the Document Picture-in-Picture window and closing it by its X.
+- Service-worker cache bumped to guitared-v2.13.1.
+
+BUG FIXES (unreleased)
+----------------------
+- Teacher report minutes now show real practice time: summed from the practice log (guitared_plog) covering the whole report period.
+- Teacher assignments now keep a custom tab through the cleaner (shape check and 20,000-character limit), so students can load it.
+- Fixed the storage key migration (slice(9) instead of slice(10)) and added a one-time boot cleanup for the junk keys already created.
+- Shared score cards now use plain digits, and score verification accepts any thousands separator in the score line.
+- Failed saves are reported once per session with a banner and an Export progress button, and S.set() now returns true or false.
+- Imported backups check each known value's shape before writing. Invalid values are skipped, applied values are whole, and the player sees how many keys were skipped and which ones.
+- Assignment links now ask the player first. The confirm box shows the note, target BPM, lesson count and whether a tab is included. Nothing is saved until accepted, and the hash is cleared afterwards.
+- Shared score cards now include the plain app address only, without any hash or state part.
+- New "Play along with a song" block on the Play tab: load a local audio file (MP3, M4A, WAV, OGG, FLAC), play/pause, restart, time readout, speed 50-120% with pitch kept, A-B loop with optional bar snap from tap tempo, one-bar count-in, separate song volume and mute. It remembers speed, volume, loop, count-in and the last file name only; the audio never leaves the device.
+
+WHAT'S NEW IN 2.13.0
+--------------------
+- Two-chord switch ladder (Song Mode). Pick two chords (default G and C) and a tempo (50-100 BPM, default 60) and press Build ladder.
+  You get four stages: change every 4 beats, then every 2, then every beat, then play it as a song at 4 beats a chord. A line above the
+  chart shows which stage you are in and what is next. The last stage can have a backing track (kick and snare, hats, a bass root and a
+  chord strum built from the chord names); turn it off with the checkbox. The ladder shows its key and I-IV style numerals like any song,
+  remembers your chords and tempo, and appears in the song picker.
+- It works with the keep-moving score: the score is broken down by stage ("by stage: 1 -> 100%, 2 -> 94%, 3 -> 71%, 4 -> 100%") so you
+  can see which step breaks, with a nudge (slow down 5 BPM / try 5 BPM faster). Chord cleanliness still stays your own self-check.
+- While the keep-moving score is on and headphones are not known, the backing track is silent just like the click, so the mic cannot
+  count it as a strum.
+
+WHAT'S NEW IN 2.12.0
+--------------------
+- Harmonic skeleton above every chart. Song Mode now always shows the key, the progression as Roman numerals (computed from the key, so
+  it always matches the chords), the idea behind the progression, and one thing to focus on. Every library tab shows its key, numerals
+  where they make sense (power-chord riffs, Am7-D, G-D-Em-C) and a focus line, so Play turns into applied theory. Custom tabs show none.
+- Count the beat (Practice tab): a four-stage pulse trainer for people who do not yet know what 4/4 means. 1) what 4/4 is, 2) count
+  1 2 3 4 with the click and tap along (it tells you how early or late you are), 3) add the "&" so the bar is 1 & 2 & 3 & 4 &, 4) strum
+  it: down on the numbers, up on the "&", hand swinging like a pendulum. Finishing it earns a one-off 10 XP.
+- Keep-moving score (Song Mode, mic): scores steady strumming, not clean chords. Strum along on every beat (or every half beat for
+  down-up); you are never penalised for a muted or open string while you switch, only for stopping. After each pass it shows the
+  steady percentage, your longest unbroken run, how many times you froze (two missed slots in a row) and whether you drift early or
+  late, then asks separately "were the changes clean?" (your own answer, kept apart from the score). Dots under the chart show each
+  slot as it happens. The first bar is a count-in. Your best per song is kept. The click goes silent unless headphones are known so the
+  mic cannot count it as a strum. It is off while a song follows a loaded audio file.
+- Under the hood: the strum detector now lets a second feature listen (Rhythm Gym works exactly as before).
+
+WHAT'S NEW IN 2.11.6
+--------------------
+- Gap click (Metronome): the click drops out for a set number of bars (play 3, silent 1 by default) so you have to hold the tempo
+  yourself. Beat lights stay dark during silent bars and a note says so. Settings are remembered.
+- Your progress is safer. Once you have something worth keeping, the app asks the browser for durable storage (so it is not cleared when
+  space is tight or, in Safari, after about a week away). The settings menu has a new "Your data" row: Back up now, and a line showing
+  the last backup and whether storage is protected. If you have progress and no backup for 14 days, a gentle banner offers one (Later
+  snoozes it 14 days, Don't remind me turns it off; it never interrupts a Highway run, the tuner or an open dialog).
+- Daily reminder without notifications: the "Your data" row can download a repeating calendar event (.ics) for any time you pick, with an
+  optional link back to the app. The app never sees your calendar.
+- Tests: gap click really drops the sound, the reminder file is valid, the backup nudge rules, and the app still loads and works with the
+  network off once it has been opened.
+
+WHAT'S NEW IN 2.11.5
+--------------------
+- Detection log (diagnostics) for drills that miss notes you play correctly. A small 🔧 button on the drill panel opens it. Opt-in and
+  local: it records only while you press Start recording, keeps just the last 15 seconds in memory, writes nothing to storage and sends
+  nothing anywhere. "Save last 10 s" downloads a .json (exactly what the pitch detector was given, one log row per reading, and the drill's
+  own events); "Save as WAV" lets you listen; "What does it hear?" explains the take in plain words (no pitch, clipping, octave flips,
+  steadiest run vs the 380 ms the drill needs). The button shows 🔴 while recording.
+- tools/replay-capture.py replays a saved capture through the app's real detector (Playwright) and prints a diagnosis and timeline. A test
+  proves a capture is faithful: replaying it reproduces every live reading exactly.
+- README.txt rewritten (quick start, what is in it, privacy, troubleshooting).
+
+WHAT'S NEW IN 2.11.4
+--------------------
+- First step, instantly: the "Continue your session" button no longer ships as "NEXT UP / Loading..."; its default text is the real first
+  step for a brand-new player (Tune up first). Brand-new visitors see it at first paint; returning players still get their own step
+  once it is worked out. A test keeps the default and the app's real first step from drifting apart.
+- Pasted tabs keep even timing. The tab parser used to count raw characters (6 per beat) and throw away the bar lines, so a bar written
+  with 2 or 4 characters per eighth, or bars of different widths (typical when copying from Ultimate Guitar), drifted. Custom tabs now
+  fit every bar between | lines to the time signature. New controls in the editor: time signature (4/4, 3/4, 5/4, 6/8, 7/8), Bars
+  (Fit to the bar / Raw spacing) and Snap (off, 1/8, 1/16, triplets). A line under them says what it did, e.g. "Fitted 2 bars
+  (17-25 characters wide) to 4/4". Saved custom tabs remember their settings; older saved custom tabs default to fit + 4/4.
+- Library tabs are untouched (a test compares all of them with v2.11.3). Tabs with no bar lines keep the raw grid.
+- The drum band follows the time signature; swing only applies to notes that sit on whole columns.
+
+WHAT'S NEW IN 2.11.3
+--------------------
+- Security hardening for saved data and backups. A hand-edited backup or tampered saved data could previously break out of an
+  attribute in two places (the review-queue item type and the unlocked theme/tone lists) and run script. Both now escape at the
+  point of use AND reject unknown values when loading. esc() now also escapes > and '.
+- Fixed: the reward-portrait image fallback never ran (its handler was not reachable from the inline onerror), so a missing portrait
+  showed a broken image. NOTE: the reward portrait PNGs are not part of this zip.
+- The Supporter theme is now called "Spotlight" (the app already had an unlockable "Vintage Sunburst").
+- New tools: tools/innerhtml-audit.js (lists every place HTML is built from strings with an un-escaped dynamic part; needs
+  `npm i acorn`) and tests/fuzz.py (feeds hostile data to every entry point; takes a few minutes, not part of smoke.py).
+
+WHAT'S NEW IN 2.11.2
+--------------------
+- Release hygiene: the page title and description no longer carry a version number (the version still shows in the app header
+  and footer), the manifest has a stable "id" that keeps existing installs intact, and tools/release-check.py checks version
+  consistency, the manifest, the service worker shell and a live URL before you ship.
+- README.txt is now timeless; the history lives here.
+
+WHAT'S NEW IN 2.11 (2.11.1: copy says "no subscriptions", permanent tip-jar row removed)
+------------------
+- Support dialog, milestone banner and an honor-system Supporter theme. ALL of it stays hidden until you set your tip link:
+  open index.html, search for  let SUPPORT_URL=''  and paste your Ko-fi / Buy Me a Coffee / GitHub Sponsors link (https only).
+- Goal text lives in SUPPORT_GOAL right below it ($50 -> 20 new Metalcore, Hardcore, Alt-Rock and odd-meter tabs plus real
+  recorded guitar samples). Edit the text per release; it is static on purpose (no network calls).
+- Banner: appears only after a milestone (5th lesson mastered, Monthly Riff Recall cleared, 7-day streak), never
+  during a Highway run, tuner or open dialog, once per milestone, at most once every 14 days. "Not now" snoozes 30 days,
+  "Don't ask again" stops it, and opening the tip link snoozes it 90 days.
+- There is deliberately NO permanent tip-jar button anywhere: the dialog opens only from the milestone banner.
+- Supporter theme (Vintage Sunburst): the "I tipped" button unlocks it on the honor system. Cosmetic only, nothing is locked.
+- Not included: gold fretwire/inlay on the fretboard, and any "record your session" feature.
+
+WHAT'S NEW IN 2.10
+------------------
+- "Today's 5 min": one lesson + one Rhythm Highway run, shown at the top of Continue (after the First 3 wins checklist is done
+  or hidden). The lesson is the next unmastered one on your path; once the path is finished it rotates through the library.
+  Passing any lesson quiz and finishing any Highway run today (4+ notes judged) both count, in any order.
+- Finishing both: +10 XP (once a day), confetti, and a "One more Highway run" button.
+- One streak everywhere: the daily session and Riff Recall now share the same streak, and one missed day per rolling week is
+  forgiven (a grace day). The streak badge now shows 0 once it has really lapsed instead of a stale number.
+- No notifications (a single HTML file cannot push when closed) - the daily box is the reminder.
+- tests/smoke.py covers the daily state, the shared streak, the grace day and the daily XP cap.
+
+WHAT'S NEW IN 2.9
+-----------------
+- Input-delay calibration for Rhythm Highway. What the Highway "hears" arrives late (capture + pitch window + hold), and the
+  delay differs between a microphone and an audio interface. A 15-second play-along test (play any note on each of 8 clicks)
+  measures it through the same detection path the Highway uses, and the Highway now compensates for it.
+- First run: calibration is required right after the welcome screen (Esc cannot dismiss it). The only way out is
+  "I can't use an input right now", which appears if the mic/input cannot be opened.
+- The delay is saved per input device: switching between a mic and an interface recalls the right value, and a new
+  input prompts you to recalibrate. Highway shows the current delay (or an "uncalibrated" warning) when "Real guitar" is on.
+- First 3 wins: if you have not calibrated yet, win 3 reads "Calibrate & start" and takes you to the Highway afterwards.
+- Existing users are not interrupted; they see the uncalibrated prompt on the Highway and can calibrate any time.
+- tests/smoke.py now also covers the calibration maths, per-device storage, Highway compensation, and a full end-to-end run
+  against a fake microphone playing a looping pluck.
+
+WHAT'S NEW IN 2.8
+-----------------
+- "First 3 wins" checklist for brand-new players: tune up, learn your first notes, run the slow highway. Auto-ticks as you go,
+  has a "Tuned by ear" skip for no-mic setups, and pays +10 XP once when all three are done. It stays visible in Focus mode.
+  Existing users never see it.
+- Top bar slimmed down: level, theme and screen-awake now live in one "Lv N ⚙️" menu (Esc or outside click closes it).
+- tests/smoke.py: headless check of the whole new-user flow (pip install playwright; playwright install chromium; python3 tests/smoke.py).
+
+WHAT'S NEW IN 2.7
+-----------------
+- Beginner mode: choosing "New to guitar" + Focused layout hides Riff Recall, Song Mode, the Ear Gym and Studio Mode,
+  and starts the metronome at 70 BPM and the highway at slow speed with quarter notes. Controls stay adjustable.
+  Tools unlock after 3 mastered lessons, or any time with "Show all tools".
+- 3-card beginner primer (strings, reading tab, finger numbers) opens after that pick; reopen it with "Beginner primer".
+- The intro header collapses once you pick a path or master a lesson ("Show intro" brings it back).
+- If the mic is blocked or missing, the highway switches to keyboard mode with a clear message; the file:// banner says so too.
+
+WHAT'S NEW IN 2.6
+-----------------
+- Update banner: when a new version installs you get a "Reload" prompt.
+- Stay awake: screen stays on while the metronome, a tab, the highway or the mic runs (toggle beside Sound).
+- Latency calibration: Tuner > Latency > "Calibrate by tapping" (sound on first; fine-tune with the slider).
+- First-run welcome: pick a path + Focused layout (only shown when you have no progress).
+- Tab import: import a .txt/.tab file, or drop/paste into the tab editor; lyrics/chords are stripped and string labels fixed.
+- Security: imported assignments/reports are sanitised; backups carry a schema version.
+
+NOTES
+-----
+- No account, no install, no network calls: one self-contained page (index.html) plus a service worker so it works offline once loaded.
+- Clearing site data / localStorage wipes your practice log and day totals.
+- Audio is only used for the tuner/metronome; nothing is recorded or uploaded.

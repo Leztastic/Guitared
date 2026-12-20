@@ -1,0 +1,23 @@
+</main>
+</div>
+<footer>
+<span>🎸 Guitared v2.13.12 · Rock Lead &amp; Technique + Punk Rhythm &amp; Speed + 18 original lessons · 30 lessons in one practice loop</span>
+<span><kbd>Space</kbd> metronome · <kbd>1</kbd>–<kbd>6</kbd> highway lanes · <kbd>←</kbd><kbd>→</kbd> tour · 🔊 mutes everything</span>
+<button type="button" id="startHereLink" class="shlink">Show the start again</button>
+<div class="fio"><button class="btn s" id="pExport" type="button">⬇ Export progress</button><button class="btn s" id="pImport" type="button">⬆ Import progress</button><button class="btn s" id="pReset" type="button" title="Clear this browser's saved progress">↺ Start over</button><button class="btn s" id="studioModeBtn" type="button">🎓 Studio Mode</button><input type="file" id="pFile" accept="application/json,.json" hidden></div>
+<div id="studioModal" hidden style="position:fixed;inset:0;z-index:470;display:flex;align-items:center;justify-content:center;background:var(--scrim);padding:16px"><div style="width:min(560px,100%);max-height:80vh;overflow:auto;background:var(--sf);border:1px solid var(--br);border-radius:15px;padding:16px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:16px">🎓 Studio Mode (Teacher / Student)</b><button class="tx" id="studioClose">✕</button></div><div class="seg" id="studioTabs" style="margin-bottom:10px"><button data-t="student" class="on">Student View</button><button data-t="teacher">Teacher View</button></div><div id="studioStudent"></div><div id="studioTeacher" hidden></div></div></div>
+</footer>
+<div id="tour" hidden><div id="thole"></div><div id="tcard" role="dialog" aria-labelledby="ttl">
+<div class="ttop"><span id="tnum"></span><button class="tx" data-a="tour-close" aria-label="Skip tour">✕</button></div>
+<h3 id="ttl"></h3><p id="txt"></p><div id="tact"></div>
+<div class="tnav"><button class="btn s" id="tback" data-a="tour-back">← Back</button><div class="tdots" id="tdots"></div><button class="btn s p" id="tnext" data-a="tour-next">Next →</button></div>
+</div></div>
+<div id="boss" hidden><div id="bossCard" role="dialog" aria-modal="true" aria-labelledby="bossTtl">
+<div class="ttop"><span id="bossKick">⚔ STAGE CHECK</span><button class="tx" data-a="boss-close" aria-label="Close the stage check">✕</button></div>
+<div id="bossPortrait"></div>
+<h3 id="bossTtl"></h3><p id="bossTxt"></p><div id="bossPips"></div><div id="bossAct"></div>
+<button class="btn s" id="bossCopy" type="button" style="margin-top:8px">📋 Copy Score</button>
+</div></div>
+<div id="toasts" aria-live="polite"></div>
+<noscript><p style="padding:90px 20px;text-align:center;font-weight:900">Guitared needs JavaScript to make sound. 🎸</p></noscript>
+<script>

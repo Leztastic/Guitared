@@ -1,0 +1,72 @@
+/* ── v2.13.1: floating tab window (Picture-in-Picture / pop-up) ── */
+.tabfloatmsg{margin:0 0 6px;font-size:12px;line-height:1.45;color:var(--mut)}
+.tabfloatmsg:empty{display:none}
+/* ── v2.13.5: chord sheet reader ── */
+#chords{border-color:var(--br)}
+.csgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:12px;align-items:start}
+@media(max-width:760px){.csgrid{grid-template-columns:1fr}}
+.csinput{min-height:150px;font-family:var(--m);font-size:12px;line-height:1.5}
+.cssaved{background:var(--sf2);border:1px solid var(--ln);border-radius:11px;padding:10px}
+.cssaved select{width:100%;margin-top:4px}
+.cssaved .io{margin-top:8px}
+.csview{background:var(--tab);border:1px solid var(--tabln);border-radius:13px;padding:14px;margin-top:11px;overflow:hidden}
+.csviewhead{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:9px}
+.cstitle{font-family:var(--d);font-size:20px;color:var(--br);display:block;line-height:1.2;overflow-wrap:anywhere}
+.csmeta{display:block;font-size:11px;font-weight:700;color:var(--mut);margin-top:2px;line-height:1.5;overflow-wrap:anywhere}
+.csctrl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.csauto{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 9px}
+.csauto select{min-width:92px}
+.csauto .csstat{margin-left:0}
+.cshint{margin-left:auto;font-size:11px;color:var(--mut);white-space:nowrap}
+.csstat{font-size:11px;font-weight:800;color:var(--br);background:var(--sf2);border:1px solid var(--ln);border-radius:9px;padding:5px 8px;line-height:1.35;max-width:100%;overflow-wrap:anywhere}
+.csout{padding:2px 0 2px}
+.csempty{font-size:12px;font-weight:600;color:var(--mut);padding:10px 2px}
+.cs-block+.cs-block{margin-top:14px;padding-top:11px;border-top:1px dashed var(--ln)}
+.cs-sec{font-family:var(--d);font-size:13px;letter-spacing:.9px;text-transform:uppercase;color:var(--br);margin:0 0 8px;line-height:1.25;overflow-wrap:anywhere}
+.cs-lyricline{display:flex;flex-wrap:wrap;align-items:flex-end;margin:1px 0 7px;line-height:1.4;font-size:15px;color:var(--tabink)}
+.cs-word{display:inline-flex;align-items:flex-end;flex-wrap:nowrap;max-width:100%}
+.cs-chunk{display:inline-flex;flex-direction:column;align-items:flex-start;min-width:0;max-width:100%}
+.cs-chordslot{min-height:1.35em;line-height:1.1;font-size:12.5px;font-weight:800;color:var(--br);letter-spacing:.1px;white-space:nowrap;padding-right:.28em;overflow-wrap:normal}
+.cs-chordslot .cs-chord{font-weight:900;color:var(--br)}
+.cs-chordslot .cs-odd{color:var(--mut);font-weight:600}
+.cs-ly{white-space:pre-wrap;overflow-wrap:anywhere}
+.cs-strumrow{display:flex;flex-wrap:wrap;gap:8px;margin:3px 0 10px}
+.cs-strum{flex:1 1 118px;min-width:104px;max-width:210px;background:var(--sf2);border:1px solid var(--ln);border-radius:11px;padding:8px 9px 9px}
+.cs-bigchord{display:block;font-family:var(--d);font-size:25px;line-height:1.15;color:var(--br);font-weight:900;margin-bottom:7px;overflow-wrap:anywhere}
+.cs-bigchord.cs-odd{color:var(--mut);font-size:17px;font-weight:700;padding-top:6px;margin-bottom:10px}
+.cs-beats{display:grid;grid-template-columns:repeat(var(--csbeats,4),minmax(0,1fr));gap:4px}
+.cs-beats i{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:36px;border:1px solid var(--ln);border-radius:6px;background:var(--sf);font-style:normal}
+.cs-beats u{text-decoration:none;font-size:9px;line-height:1;font-weight:800;color:var(--mut)}
+.cs-beats span{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--br);opacity:.6;display:block}
+.cs-plain{font-size:14.5px;line-height:1.55;color:var(--tabink);margin:2px 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.cs-note{font-size:12px;color:var(--mut);font-style:italic}
+.csbad{color:var(--bad)!important;font-weight:800}
+.csok{color:var(--ok)!important;font-weight:800}
+.cswarn{color:var(--warn)!important;font-weight:800}
+@media(max-width:470px){.csview{padding:11px}.cstitle{font-size:18px}.cs-lyricline{font-size:14px}.cs-chordslot{font-size:11.5px}.cs-bigchord{font-size:22px}.cs-strum{min-width:92px}}
+
+/* ── v2.13.8: per-tab Simple / Full view switch ── */
+.viewbar{grid-column:span 12;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);position:relative;z-index:2}
+.viewbar .vbl{font-size:11px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:var(--mut)}
+.viewbar .vseg{display:inline-flex;background:var(--sf2);border:1px solid var(--ln);border-radius:9px;padding:2px;gap:2px}
+.viewbar .vseg button{border:none;background:transparent;color:var(--mut);font:inherit;font-size:12px;font-weight:800;padding:5px 11px;border-radius:7px;cursor:pointer}
+.viewbar .vseg button.on{background:linear-gradient(100deg,var(--br),var(--br2));color:var(--bink)}
+.viewbar .vmore{margin-left:auto}
+.panel.view-simple:not(.more-open) [data-opt]{display:none!important}
+/* ── v2.13.9: Start here card · v2.13.12: merged Your first steps card ── */
+#startHere{border-color:var(--br)}
+#panel-learn.lesson-focus > #startHere{display:block!important;grid-column:span 12}/* focused mode still shows the first steps card, like the old checklist */
+.shsteps{margin:8px 0 10px;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.5}
+.shsteps b{color:var(--br)}
+.fshint{margin:0 0 2px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.fsteps{margin:8px 0 10px;font-size:13.5px}
+.fsteps .fwt small{color:var(--mut);font-weight:600}
+.fsdone{margin:8px 0 4px;font-size:13px;font-weight:800;color:var(--ok);line-height:1.45}
+.fstour{margin:6px 0 2px}
+.fshw{margin:2px 0 8px;line-height:1.45}
+.shdont{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--mut);cursor:pointer}
+.shlink{border:none;background:none;color:var(--br);font:inherit;font-size:12px;font-weight:800;text-decoration:underline;cursor:pointer;padding:2px 4px}
+/* ── v2.13.10: browser check line and softened buttons ── */
+.bcheck{grid-column:span 12;margin:0;padding:8px 12px;border:1px solid var(--ln);border-radius:11px;background:var(--sf);color:var(--mut);font-size:12.5px;font-weight:700;line-height:1.45}
+.bcheck.ok{color:var(--ink);border-color:var(--br)}
+.btn.soft{opacity:.45;cursor:not-allowed}
