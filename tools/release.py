@@ -11,6 +11,10 @@ Steps: bump the version in the source files and sw.js, rebuild index.html,
 run smoke.py, fuzz.py and release-check.py, then write the zip next to the
 folder (Guitared-vX_Y_Z.zip) and check the zip with release-check.py.
 
+The folder must be a git repository with a clean tree before the zip is
+built. If the bump changes files, commit them and run the same command again
+to build the zip. The zip is removed again when the release check fails.
+
 Add the WHAT'S NEW IN X.Y.Z entry at the top of CHANGELOG.txt before you run
 this. Standard library only.
 """
@@ -104,6 +108,23 @@ def bump(new):
     print('Bumped version %s -> %s' % (old, new), flush=True)
 
 
+def check_git_clean():
+    try:
+        inside = subprocess.run(['git', 'rev-parse', '--is-inside-work-tree'],
+                                cwd=ROOT, capture_output=True, text=True)
+        status = subprocess.run(['git', 'status', '--porcelain'],
+                                cwd=ROOT, capture_output=True, text=True)
+    except OSError:
+        raise SystemExit('Cannot run git. The zip is only built from a git repository with a clean tree.')
+    if inside.returncode != 0 or inside.stdout.strip() != 'true':
+        raise SystemExit('This folder is not a git repository. The zip is only built from a git repository with a clean tree.')
+    if status.returncode != 0:
+        raise SystemExit('git status failed: ' + (status.stderr or status.stdout).strip())
+    dirty = [line for line in status.stdout.splitlines() if line.strip()]
+    if dirty:
+        raise SystemExit('The git working tree is not clean. Commit or stash these changes first:\n  ' + '\n  '.join(dirty))
+
+
 def release_files():
     files = list(ZIP_FIRST)
     for base, dirs, names in os.walk(os.path.join(ROOT, 'src')):
@@ -117,6 +138,7 @@ def release_files():
 
 
 def make_zip(path):
+    check_git_clean()
     files = release_files()
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as z:
@@ -145,9 +167,13 @@ def main():
 
     if not VERSION_RE.match(args.version):
         raise SystemExit('Version must look like X.Y.Z, for example 2.13.12')
+    check_git_clean()
     current_version()
     check_changelog(args.version)
+    old = current_version()
     bump(args.version)
+    if args.version != old:
+        raise SystemExit('Version bumped to %s. Commit the changed files, then run the same command again to build and check the zip.' % args.version)
 
     zip_path = os.path.abspath(args.zip) if args.zip else os.path.abspath(os.path.join(
         os.path.dirname(ROOT), 'Guitared-v' + args.version.replace('.', '_') + '.zip'))
@@ -157,7 +183,13 @@ def main():
     if not args.no_fuzz:
         run('Fuzz tests', ['tests/fuzz.py'])
     make_zip(zip_path)
-    run('Release check (with zip)', ['tools/release-check.py', '--zip', zip_path])
+    try:
+        run('Release check (with zip)', ['tools/release-check.py', '--zip', zip_path])
+    except SystemExit:
+        if os.path.exists(zip_path):
+            os.remove(zip_path)
+            print('Removed %s because the release check failed.' % zip_path, flush=True)
+        raise
 
     print('\nRelease %s is ready: %s' % (args.version, zip_path), flush=True)
     return 0
