@@ -9,7 +9,7 @@ const SG={on:false,song:null,idx:0,next:0,t:null,step:0,audio:null,follow:false,
 function songFill(){$('sgSong').innerHTML=SONGS.map(s=>'<option value="'+s.id+'">'+s.t+' — '+s.key+'</option>').join('')}
 function songOpen(id){SG.song=SONGS.find(s=>s.id===id)||SONGS[0];SG.idx=0;SG.step=0;
 $('sgTagTitle').textContent=SG.song.t;$('sgTagBpm').textContent=SG.song.bpm+' BPM';$('sgTagKey').textContent=SG.song.key;$('sgTagProg').textContent=SG.song.prog.length+' chords';
-$('sgBpm').value=SG.song.bpm;$('sgBpmv').textContent=SG.song.bpm;MT.bpm=SG.song.bpm;
+$('sgBpm').value=SG.song.bpm;$('sgBpmv').textContent=SG.song.bpm;if(typeof setBpm==='function')setBpm(SG.song.bpm);else MT.bpm=SG.song.bpm;
 songDraw();try{sgSkelDraw();ladderStage()}catch(e){}}
 function sgLabel(c){if(SG.view==='nashville')return toNashville(c,SG.song.key);if(SG.view==='roman')return toRoman(c,SG.song.key);return c}
 const NOTEP={C:0,'C#':1,Db:1,D:2,'D#':3,Eb:3,E:4,F:5,'F#':6,Gb:6,G:7,'G#':8,Ab:8,A:9,'A#':10,Bb:10,B:11};

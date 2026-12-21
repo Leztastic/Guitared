@@ -3,6 +3,21 @@ GUITARED — CHANGELOG
 
 WHAT'S NEW IN 2.13.12
 =====================
+- Amp tab tuner: a small tuner sits under the input level meter. While the Amp is live it shows the note,
+  cents, the closest string and "In tune", "Tune up" or "Tune down". It uses its own pitch reading, so you can
+  tune without stopping the amp.
+- Amp tab effects: Reverb mix, Echo time, Echo feedback and Echo mix sliders sit behind More options (or Full).
+  The reverb uses a short built-in impulse and the echo is a feedback delay; both start at zero mix, so the dry
+  tone is unchanged until you turn them up. All four values are saved with the Amp settings.
+- Amp tab Play along: a Click button starts or stops the metronome with a BPM box and a Click volume slider, so
+  you can hear the click with your amp. A Play song button plays or pauses the song loaded on the Play tab and
+  shows whether it is playing or paused.
+- Chords tab chord shapes: a Chord shapes strip shows a small fingering diagram for each chord in the shown
+  sheet. Common chords use open shapes; other roots use a movable barre shape and show the start fret. The
+  shapes follow transposition, and odd text or chords without a known shape are left out.
+- Tests: smoke checks cover the Amp tuner with a fake 110 Hz input, the reverb and echo controls and saved
+  values, the Amp click and song buttons, and the chord diagrams with open shapes, barre fallback and transposed
+  names.
 - One "Your first steps" card replaces the Start here card, the First 3 wins checklist and the top of the
   Continue your session card for new players. It gives five short steps in order: 1. Tune up (reference tones,
   no mic or cable needed), 2. Count the beat, 3. First notes (Lesson 1), 4. First chord (Power chords),

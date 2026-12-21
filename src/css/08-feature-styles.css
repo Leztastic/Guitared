@@ -70,3 +70,20 @@
 .bcheck{grid-column:span 12;margin:0;padding:8px 12px;border:1px solid var(--ln);border-radius:11px;background:var(--sf);color:var(--mut);font-size:12.5px;font-weight:700;line-height:1.45}
 .bcheck.ok{color:var(--ink);border-color:var(--br)}
 .btn.soft{opacity:.45;cursor:not-allowed}
+.cs-diagrams{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;max-width:100%;box-sizing:border-box;margin:0 0 12px;padding:8px 10px;border:1px solid var(--ln);border-radius:10px;background:var(--sf2)}
+.cs-dglabel{flex-basis:100%;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--mut)}
+.cs-diagram{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:58px}
+.cs-dgname{font-size:13px;font-weight:900;color:var(--br);line-height:1.1}
+.cs-dgsvg{width:58px;height:64px;display:block;overflow:visible}
+.cs-dgsvg .dg-s{stroke:var(--mut);stroke-width:1.1}
+.cs-dgsvg .dg-f{stroke:var(--mut);stroke-width:1;opacity:.75}
+.cs-dgsvg .dg-nut{stroke:var(--tabink);stroke-width:3;opacity:1}
+.cs-dgsvg .dg-dot{fill:var(--br);stroke:none}
+.cs-dgsvg .dg-o,.cs-dgsvg .dg-x{fill:var(--tabink);font-size:11px;font-weight:700;text-anchor:middle}
+.cs-dgsvg .dg-fr{fill:var(--mut);font-size:9px;font-weight:700}
+.amptune,.ampalong{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:11px;padding:9px 10px;border:1px solid var(--ln);border-radius:10px;background:var(--sf2)}
+.amptune b{font-family:var(--d);font-size:22px;line-height:1.1;color:var(--br);min-width:34px;text-align:center}
+.amptune .amtune-cents{min-width:58px;font-weight:700;color:var(--tabink)}
+.amptune .amtune-str{color:var(--mut);font-size:12.5px}
+.ampalong input[type=number]{width:62px;padding:5px 6px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--tabink);font:inherit}
+.ampalong input[type=range]{max-width:110px}

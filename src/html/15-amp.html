@@ -17,7 +17,29 @@
 <div class="ctl"><label for="ampOut">Output volume</label><input type="range" id="ampOut" min="0" max="100" step="1" value="70"><u id="ampOutV" style="text-decoration:none">70%</u></div>
 <div class="ctl" data-opt><span class="lb">Noise gate</span><label class="sw"><input type="checkbox" id="ampGateOn" checked><i></i>On</label></div>
 <div class="ctl" data-opt><label for="ampThr">Gate threshold</label><input type="range" id="ampThr" min="-70" max="-10" step="1" value="-50"><u id="ampThrV" style="text-decoration:none">-50 dB</u></div>
+<div class="ctl" data-opt style="grid-column:1/-1;margin-bottom:-6px"><span class="lb">✨ Reverb &amp; echo</span></div>
+<div class="ctl" data-opt><label for="ampRev">Reverb mix</label><input type="range" id="ampRev" min="0" max="100" step="1" value="0"><u id="ampRevV" style="text-decoration:none">0%</u></div>
+<div class="ctl" data-opt><label for="ampDly">Echo time</label><input type="range" id="ampDly" min="60" max="600" step="10" value="300"><u id="ampDlyV" style="text-decoration:none">300 ms</u></div>
+<div class="ctl" data-opt><label for="ampFb">Echo feedback</label><input type="range" id="ampFb" min="0" max="70" step="1" value="30"><u id="ampFbV" style="text-decoration:none">30%</u></div>
+<div class="ctl" data-opt><label for="ampDlyMix">Echo mix</label><input type="range" id="ampDlyMix" min="0" max="100" step="1" value="0"><u id="ampDlyMixV" style="text-decoration:none">0%</u></div>
 </div>
 <div class="ctl" style="margin-top:11px"><span class="lb">Input level</span><div style="height:10px;border-radius:6px;background:var(--sf2);border:1px solid var(--ln);overflow:hidden" aria-hidden="true"><i id="ampMeter" style="display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--ok),var(--warn),var(--bad))"></i></div></div>
+<div class="amptune" id="ampTune" role="group" aria-label="Tuner">
+<span class="lb">🎯 Tuner</span>
+<b class="amtune-note" id="ampTuneNote">–</b>
+<span class="amtune-cents" id="ampTuneCents">0¢</span>
+<span class="amtune-str" id="ampTuneStr"></span>
+<span class="pill" id="ampTuneStat">—</span>
+</div>
+<p class="sub" id="ampTuneHint" style="margin:6px 0 0;line-height:1.5">The tuner listens while the Amp is live, so you can tune without stopping the amp.</p>
+<div class="ampalong" id="ampAlong" role="group" aria-label="Play along">
+<span class="lb">🥁 Play along</span>
+<button class="btn s" id="ampClick" type="button" aria-pressed="false" title="Start or stop the metronome while you play">▶ Click</button>
+<label class="sub" for="ampClickBpm">BPM</label><input type="number" id="ampClickBpm" min="30" max="240" step="1" value="100" aria-label="Click tempo">
+<label class="sub" for="ampClickVol">Click volume</label><input type="range" id="ampClickVol" min="0" max="100" step="1" value="85" aria-label="Click volume"><u id="ampClickVolV" style="text-decoration:none">85%</u>
+<button class="btn s" id="ampSong" type="button" aria-pressed="false" title="Play or pause the song loaded on the Play tab">▶ Play song</button>
+<span class="sub" id="ampSongStat" role="status" aria-live="polite">No song loaded — load one on the Play tab.</span>
+</div>
+<p class="sub" id="ampAlongNote" style="margin:6px 0 0;line-height:1.5">Click uses the metronome tempo and plays with your guitar. Song speed and song volume stay on the Play tab.</p>
 <p class="sub" id="ampMsg" role="status" aria-live="polite" style="margin-top:9px;line-height:1.5"></p>
 </section>

@@ -107,9 +107,9 @@ let T=at;for(let l=mL+1;l<mX;l++)if(c[l]>=.85*best&&c[l]>=c[l-1]&&c[l]>=c[l+1]){
 MIC.conf=cl(best,0,1);
 const p=c[T-1]||0,q=c[T],w=T<mX?c[T+1]:q,A=(p+w-2*q)/2,B=(w-p)/2;if(A)T=T-B/(2*A);
 return T}
-function acf(b,sr){const N=b.length;let r=0,pk=0;for(let i=0;i<N;i++){const v=b[i];r+=v*v;const av=Math.abs(v);if(av>pk)pk=av}r=Math.sqrt(r/N);MIC.rms=r;MIC.peak=pk;MIC.conf=0;
-if(r<MIC.noise)MIC.noise=Math.max(r,.0005);else MIC.noise+=(r-MIC.noise)*.0002;
-MIC.level=cl(r*5,0,1);if(MIC.gate>0&&r<MIC.gate*.0015)return-1;if(r<.008)return-1;
+function acf(b,sr,st){const M=st||MIC;const N=b.length;let r=0,pk=0;for(let i=0;i<N;i++){const v=b[i];r+=v*v;const av=Math.abs(v);if(av>pk)pk=av}r=Math.sqrt(r/N);M.rms=r;M.peak=pk;M.conf=0;
+if(r<M.noise)M.noise=Math.max(r,.0005);else M.noise+=(r-M.noise)*.0002;
+M.level=cl(r*5,0,1);if(M.gate>0&&r<M.gate*.0015)return-1;if(r<.008)return-1;
 /* Pitch by normalized autocorrelation over a fixed window: every lag compares the same number of
    samples, so a quiet note is not outvoted by the long lags of its own noise (the old raw sum was,
    and read E2 as F#/G at normal playing volume). The mean is removed first, so DC offset does not

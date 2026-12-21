@@ -64,7 +64,7 @@ function csRender(){
  if(metaEl)metaEl.textContent=mp.join(' · ');
  if(shiftEl)shiftEl.textContent=csStatusText(p,CS.shift,CS.accStyle);
  const shift=CS.shift,style=CS.accStyle,beats=csBeatCount(p.time);
- let html='';
+ let html=csDiagramsHtml(p,shift,style);
  p.blocks.forEach(b=>{
   html+='<div class="cs-block">';
   if(b.heading)html+='<h3 class="cs-sec">'+esc(b.heading)+'</h3>';
@@ -145,6 +145,6 @@ function csInit(){
 }
 csInit();
 if(typeof window!=='undefined'){
- window.__gtdChords={parse:parseChordSheet,transposeChord:csTransposeChord,status:function(){return CS.parsed?csStatusText(CS.parsed,CS.shift,CS.accStyle):''},state:CS,show:function(txt,save){const s=String(txt==null?'':txt);if($('csInput'))$('csInput').value=s;return csShowText(s,save!==false)},load:csLoadSheet,del:chordSheetDelete,list:chordSheetList,render:csRender,transpose:csTranspose,statusText:csStatusText,timeSig:csTimeSig,beatCount:csBeatCount,auto:function(){return {on:CSA.on,hover:CSA.hover,paused:CSA.paused,speed:CSA.speed,speeds:CS_AUTO_SPEEDS,order:CS_AUTO_ORDER}}};
+ window.__gtdChords={parse:parseChordSheet,transposeChord:csTransposeChord,status:function(){return CS.parsed?csStatusText(CS.parsed,CS.shift,CS.accStyle):''},state:CS,show:function(txt,save){const s=String(txt==null?'':txt);if($('csInput'))$('csInput').value=s;return csShowText(s,save!==false)},load:csLoadSheet,del:chordSheetDelete,list:chordSheetList,render:csRender,transpose:csTranspose,statusText:csStatusText,timeSig:csTimeSig,beatCount:csBeatCount,shape:csChordShape,sheetChords:csSheetChords,auto:function(){return {on:CSA.on,hover:CSA.hover,paused:CSA.paused,speed:CSA.speed,speeds:CS_AUTO_SPEEDS,order:CS_AUTO_ORDER}}};
 }
 })();
