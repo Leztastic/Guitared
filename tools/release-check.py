@@ -5,7 +5,7 @@
   python3 tools/release-check.py --zip out.zip      also verify a zip matches the folder
   python3 tools/release-check.py --live URL         also fetch the deployed site and compare
 Exit code is non-zero if any FAIL. WARN lines are advisory."""
-import argparse, hashlib, json, os, re, struct, subprocess, sys, urllib.request, zipfile
+import argparse, hashlib, importlib.util, json, os, re, struct, subprocess, sys, urllib.request, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FAILS = []; WARNS = []
@@ -132,25 +132,40 @@ def local():
     elif not m.group(1).startswith('https://'): fail('SUPPORT_URL must be https')
     else: ok('SUPPORT_URL set')
 
+def expected_zip_files():
+    # Use the same file list that tools/release.py packs into the zip.
+    old = sys.dont_write_bytecode
+    sys.dont_write_bytecode = True
+    try:
+        spec = importlib.util.spec_from_file_location('gtd_release', os.path.join(ROOT, 'tools', 'release.py'))
+        mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+        return set(mod.release_files())
+    finally:
+        sys.dont_write_bytecode = old
+
 def zipcheck(path):
     print('Zip')
-    z = zipfile.ZipFile(path); names = set(z.namelist())
+    z = zipfile.ZipFile(path); names = set(n for n in z.namelist() if not n.endswith('/'))
     for f in ('index.html', 'sw.js', 'manifest.json', 'README.txt', 'CHANGELOG.txt'):
         (ok if f in names else fail)('contains ' + f)
-    for f in ('index.html', 'sw.js', 'manifest.json'):
-        if f in names:
-            same = hashlib.sha256(z.read(f)).digest() == hashlib.sha256(open(os.path.join(ROOT, f), 'rb').read()).digest()
-            (ok if same else fail)('%s matches the folder' % f)
     for f in ('tests/smoke.py', 'tests/fuzz.py', 'test.bat', 'test.sh', 'tools/release-check.py', 'tools/build.py', 'src/head.html', 'src/js/00-core.js', 'src/foot.html'):
         (ok if f in names else fail)('contains ' + f)
-    src_files = []
-    for base, dirs, files in os.walk(os.path.join(ROOT, 'src')):
-        dirs.sort()
-        for n in sorted(files):
-            if n.endswith(('.css', '.html', '.js')):
-                src_files.append(os.path.relpath(os.path.join(base, n), ROOT).replace(os.sep, '/'))
-    missing_parts = [p for p in src_files if p not in names]
-    (ok if src_files and not missing_parts else fail)('zip has all %d source files' % len(src_files) if src_files and not missing_parts else 'zip is missing source files: ' + ', '.join(missing_parts))
+    # Every file in the zip must exist in the folder and have the same bytes.
+    absent = [f for f in sorted(names) if not os.path.isfile(os.path.join(ROOT, f))]
+    (ok if not absent else fail)('every zip file exists in the folder' if not absent else 'zip has files not in the folder: ' + ', '.join(absent))
+    differ = []
+    for f in sorted(names):
+        p = os.path.join(ROOT, f)
+        if os.path.isfile(p) and hashlib.sha256(z.read(f)).digest() != hashlib.sha256(open(p, 'rb').read()).digest():
+            differ.append(f)
+    (ok if not differ else fail)('all %d zip files match the folder' % len(names) if not differ else 'zip files differ from the folder: ' + ', '.join(differ))
+    # Every file that tools/release.py would pack must be in the zip.
+    try:
+        want = expected_zip_files()
+    except BaseException as e:
+        fail('could not get the file list from tools/release.py (%s)' % e); want = set()
+    not_in_zip = sorted(want - names)
+    (ok if want and not not_in_zip else fail)('zip has all %d release files' % len(want) if want and not not_in_zip else 'zip is missing release files: ' + ', '.join(not_in_zip))
     for bad in ('.venv/', '__pycache__', 'src/parts_order.txt'):
         (ok if not any(bad in n for n in names) else fail)('zip has no ' + bad)
     extra = [n for n in names if '/' in n and not (n.startswith('tests/') or n.startswith('tools/') or n.startswith('src/'))]
