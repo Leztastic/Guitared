@@ -12,7 +12,7 @@
 <meta name="description" content="30 guitar lessons, tabs, a tuner and a practice studio in one free offline app. No ads, no accounts, no subscriptions.">
 <title>Guitared — free offline guitar lessons, tabs &amp; practice studio</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎸</text></svg>">
-<script>try{var KF='guitared_junkfix1';if(localStorage.getItem(KF)===null){var KNOWN={active_assignment:1,amp:1,ampTones:1,beg:1,bkNever:1,bkSnooze:1,boss:1,chordSheets:1,customTabs:1,daily:1,drills:1,fileWarnDismissed:1,fileWarnVer:1,firstSeen:1,fwhide:1,fwon:1,fwpaid:1,gapclick:1,ghid:1,gpaid:1,graceAt:1,guideVer:1,gymbest:1,gymlat:1,gymstat:1,heroMin:1,hwcalno:1,hwlastkey:1,hwlat:1,hwstat:1,ladder:1,lastBackup:1,learnExpanded:1,lessonFocus:1,mastered:1,mic:1,missed:1,neck:1,onboard:1,path:1,pday:1,persistAsked:1,persisted:1,plan:1,plog:1,primer:1,prof:1,pulseBpm:1,pulseDone:1,pulseStage:1,refview:1,review:1,schema:1,seen:1,sgbest:1,sgview:1,startHere:1,sound:1,steps:1,supp:1,tab:1,theme:1,uiTheme:1,unlockedThemes:1,unlockedTones:1,wake:1,watched:1,xpday:1};var all=Object.keys(localStorage);all.forEach(function(k){if(k.indexOf('guitared_')!==0)return;var s=k.slice(9);if(KNOWN[s])return;if(all.some(function(p){return p!==k&&p.indexOf('guitared_')===0&&p.slice(10)===s})){try{localStorage.removeItem(k)}catch(e){}}});try{localStorage.setItem(KF,'1')}catch(e){}}Object.keys(localStorage).forEach(function(k){var nk=null;if(k.indexOf('rgs_')===0)nk='guitared_'+k.slice(4);else if(k.indexOf('guitared_')===0)nk='guitared_'+k.slice(9);if(nk&&nk!==k&&localStorage.getItem(nk)===null)localStorage.setItem(nk,localStorage.getItem(k))});if(localStorage.getItem('guitared_schema')===null)localStorage.setItem('guitared_schema','2');var t=JSON.parse(localStorage.getItem('guitared_theme')||localStorage.getItem('rgs_theme'));var sp={};try{sp=JSON.parse(localStorage.getItem('guitared_supp'))||{}}catch(e){}try{if(localStorage.getItem('guitared_onboard')===null)document.documentElement.classList.add('fresh')}catch(e){}document.documentElement.dataset.theme=['stage','amp','zine','vinyl','tube'].concat(sp.on?['spotlight']:[]).indexOf(t)>-1?t:'stage'}catch(e){}</script>
+<script>try{var KF='guitared_junkfix1';if(localStorage.getItem(KF)===null){var KNOWN={active_assignment:1,amp:1,ampRigs:1,ampTones:1,beg:1,bkNever:1,bkSnooze:1,boss:1,chordSheets:1,customTabs:1,daily:1,drills:1,fileWarnDismissed:1,fileWarnVer:1,firstSeen:1,fwhide:1,fwon:1,fwpaid:1,gapclick:1,ghid:1,gpaid:1,graceAt:1,guideVer:1,gymbest:1,gymlat:1,gymstat:1,heroMin:1,hwcalno:1,hwlastkey:1,hwlat:1,hwstat:1,ladder:1,lastBackup:1,learnExpanded:1,lessonFocus:1,mastered:1,mic:1,missed:1,neck:1,onboard:1,path:1,pday:1,persistAsked:1,persisted:1,plan:1,plog:1,primer:1,prof:1,pulseBpm:1,pulseDone:1,pulseStage:1,refview:1,review:1,schema:1,seen:1,sgbest:1,sgview:1,startHere:1,sound:1,steps:1,supp:1,tab:1,theme:1,uiTheme:1,unlockedThemes:1,unlockedTones:1,wake:1,watched:1,xpday:1};var all=Object.keys(localStorage);all.forEach(function(k){if(k.indexOf('guitared_')!==0)return;var s=k.slice(9);if(KNOWN[s])return;if(all.some(function(p){return p!==k&&p.indexOf('guitared_')===0&&p.slice(10)===s})){try{localStorage.removeItem(k)}catch(e){}}});try{localStorage.setItem(KF,'1')}catch(e){}}Object.keys(localStorage).forEach(function(k){var nk=null;if(k.indexOf('rgs_')===0)nk='guitared_'+k.slice(4);else if(k.indexOf('guitared_')===0)nk='guitared_'+k.slice(9);if(nk&&nk!==k&&localStorage.getItem(nk)===null)localStorage.setItem(nk,localStorage.getItem(k))});if(localStorage.getItem('guitared_schema')===null)localStorage.setItem('guitared_schema','2');var t=JSON.parse(localStorage.getItem('guitared_theme')||localStorage.getItem('rgs_theme'));var sp={};try{sp=JSON.parse(localStorage.getItem('guitared_supp'))||{}}catch(e){}try{if(localStorage.getItem('guitared_onboard')===null)document.documentElement.classList.add('fresh')}catch(e){}document.documentElement.dataset.theme=['stage','amp','zine','vinyl','tube'].concat(sp.on?['spotlight']:[]).indexOf(t)>-1?t:'stage'}catch(e){}</script>
 <style>
 /* Embedded webfonts - licensing
 
@@ -1095,6 +1095,10 @@ body.hero-min .hero{display:none}
 .amptune .amtune-str{color:var(--mut);font-size:12.5px}
 .ampalong input[type=number]{width:62px;padding:5px 6px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--tabink);font:inherit}
 .ampalong input[type=range]{max-width:110px}
+.ampalong input[type=text]{min-width:120px;flex:1 1 120px;max-width:200px;padding:5px 8px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--tabink);font:inherit}
+.ampalong select{max-width:100%;min-width:150px}
+.amprigs #ampRig{flex:1 1 170px}
+.amprigs #ampRigMsg{min-height:1em}
 </style>
 </head>
 <body>
@@ -1660,6 +1664,8 @@ E|--------------------------------|</pre>
 <div class="ctl" data-opt><label for="ampFb">Echo feedback</label><input type="range" id="ampFb" min="0" max="70" step="1" value="30"><u id="ampFbV" style="text-decoration:none">30%</u></div>
 <div class="ctl" data-opt><label for="ampDlyMix">Echo mix</label><input type="range" id="ampDlyMix" min="0" max="100" step="1" value="0"><u id="ampDlyMixV" style="text-decoration:none">0%</u></div>
 </div>
+<div class="ampalong amprigs" id="ampRigBox" role="group" aria-label="Saved rigs" style="margin-top:11px"><span class="lb">💾 Saved rigs</span><input type="text" id="ampRigName" maxlength="40" placeholder="Rig name" aria-label="Rig name"><button class="btn s" id="ampRigSave" type="button" title="Save the current tone setup as a rig">💾 Save rig</button><select id="ampRig" aria-label="Saved rigs"><option value="">— no saved rigs —</option></select><button class="btn s" id="ampRigLoad" type="button" disabled>Load</button><button class="btn s" id="ampRigDel" type="button" disabled>🗑 Delete</button><span class="sub" id="ampRigMsg" role="status" aria-live="polite"></span></div>
+<p class="sub" id="ampRigNote" style="margin:6px 0 0;line-height:1.5">Saved rigs stay in this browser. Type a name and press Save rig.</p>
 <div class="ctl" style="margin-top:11px"><span class="lb">Input level</span><div style="height:10px;border-radius:6px;background:var(--sf2);border:1px solid var(--ln);overflow:hidden" aria-hidden="true"><i id="ampMeter" style="display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--ok),var(--warn),var(--bad))"></i></div></div>
 <div class="amptune" id="ampTune" role="group" aria-label="Tuner">
 <span class="lb">🎯 Tuner</span>
@@ -1821,7 +1827,8 @@ const progTabList=v=>Array.isArray(v)&&v.every(t=>isPlainObj(t)&&typeof t.t==='s
 const progChordSheets=v=>Array.isArray(v)&&v.length<=60&&v.every(s=>isPlainObj(s)&&typeof s.id==='string'&&s.id.length<=80&&typeof s.title==='string'&&s.title.length<=120&&typeof s.text==='string'&&s.text.length<=200000&&(s.time===undefined||s.time==='4/4'||s.time==='3/4'||s.time==='6/8')&&(s.at===undefined||isNumVal(s.at)));
 const progAmp=v=>isPlainObj(v)&&isNumVal(v.in)&&v.in>=0&&v.in<=24&&isNumVal(v.out)&&v.out>=0&&v.out<=100&&isNumVal(v.thr)&&v.thr>=-70&&v.thr<=-10&&typeof v.gate==='boolean'&&(v.rev===undefined||(isNumVal(v.rev)&&v.rev>=0&&v.rev<=100))&&(v.dly===undefined||(isNumVal(v.dly)&&v.dly>=60&&v.dly<=600))&&(v.fb===undefined||(isNumVal(v.fb)&&v.fb>=0&&v.fb<=70))&&(v.dlyMix===undefined||(isNumVal(v.dlyMix)&&v.dlyMix>=0&&v.dlyMix<=100))&&(v.clickVol===undefined||(isNumVal(v.clickVol)&&v.clickVol>=0&&v.clickVol<=100));
 const progAmpTones=v=>isPlainObj(v)&&Object.keys(v).every(k=>/^[A-Za-z0-9]+$/.test(k)&&isPlainObj(v[k])&&Object.keys(v[k]).every(n=>['gain','low','mid','high'].indexOf(n)>=0&&isNumVal(v[k][n])));
-const PROG_SHAPE={amp:progAmp,ampTones:progAmpTones,active_assignment:v=>v===null||(isPlainObj(v)&&v.type==='rgs-assignment'),beg:v=>typeof v==='boolean',bkNever:v=>typeof v==='boolean',bkSnooze:isNumVal,boss:isPlainObj,chordSheets:progChordSheets,customTabs:progTabList,tabs:progTabList,daily:isPlainObj,drills:isStrList,fileWarnDismissed:v=>typeof v==='boolean',fileWarnVer:isNumVal,firstSeen:isNumVal,fwhide:v=>typeof v==='boolean',fwon:v=>typeof v==='boolean',fwpaid:v=>typeof v==='boolean',gapclick:v=>isPlainObj(v)&&typeof v.on==='boolean'&&isNumVal(v.play)&&isNumVal(v.mute),ghid:v=>typeof v==='boolean',gpaid:v=>typeof v==='boolean',graceAt:isNumVal,guideVer:isNumVal,gymbest:v=>isPlainObj(v)&&Object.keys(v).every(k=>isNumVal(v[k])),gymlat:isNumVal,gymstat:v=>isPlainObj(v)&&Object.keys(v).every(k=>isPlainObj(v[k])),heroMin:v=>typeof v==='boolean',hwcalno:v=>typeof v==='boolean',hwlastkey:v=>typeof v==='string',hwlat:v=>isPlainObj(v)&&Object.keys(v).every(k=>isPlainObj(v[k])&&isNumVal(v[k].ms)),hwstat:isPlainObj,ladder:v=>isPlainObj(v)&&typeof v.a==='string'&&typeof v.b==='string'&&isNumVal(v.bpm),lastBackup:isNumVal,learnExpanded:v=>typeof v==='boolean',lessonFocus:v=>typeof v==='boolean',mastered:isStrList,mic:isPlainObj,missed:isStrList,neck:isPlainObj,onboard:v=>typeof v==='boolean',path:v=>typeof v==='string',pday:v=>isPlainObj(v)&&Object.keys(v).every(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&isNumVal(v[k])),persistAsked:v=>typeof v==='boolean',persisted:v=>typeof v==='boolean',plan:v=>Array.isArray(v)&&v.length===6&&v.every(isNumVal),plog:v=>Array.isArray(v)&&v.every(e=>isPlainObj(e)&&typeof e.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&isNumVal(e.minutes)),primer:v=>typeof v==='boolean',prof:isPlainObj,pulseBpm:isNumVal,pulseDone:v=>typeof v==='boolean',pulseStage:isNumVal,refview:v=>typeof v==='string',review:v=>isPlainObj(v)&&Object.keys(v).every(k=>isPlainObj(v[k])&&typeof v[k].kind==='string'),schema:v=>isNumVal(v)||(typeof v==='string'&&/^\d+$/.test(v)),seen:v=>typeof v==='boolean',sgbest:v=>isPlainObj(v)&&Object.keys(v).every(k=>isPlainObj(v[k])&&isNumVal(v[k].pct)),sgview:v=>typeof v==='string',startHere:v=>typeof v==='boolean',sound:v=>typeof v==='boolean',steps:isStrList,supp:isPlainObj,tab:v=>typeof v==='string',theme:v=>typeof v==='string',uiTheme:v=>typeof v==='string',unlockedThemes:isStrList,unlockedTones:isStrList,wake:v=>typeof v==='boolean',watched:isStrList,xpday:isPlainObj};
+const progAmpRigs=v=>Array.isArray(v)&&v.length<=20&&v.every(r=>isPlainObj(r)&&typeof r.name==='string'&&r.name.trim().length>0&&r.name.length<=40&&typeof r.tone==='string'&&/^[A-Za-z0-9]+$/.test(r.tone)&&typeof r.gate==='boolean'&&isNumVal(r.in)&&r.in>=0&&r.in<=24&&isNumVal(r.out)&&r.out>=0&&r.out<=100&&isNumVal(r.gain)&&r.gain>=-6&&r.gain<=18&&isNumVal(r.low)&&r.low>=-12&&r.low<=12&&isNumVal(r.mid)&&r.mid>=-12&&r.mid<=12&&isNumVal(r.high)&&r.high>=-12&&r.high<=12&&isNumVal(r.thr)&&r.thr>=-70&&r.thr<=-10&&isNumVal(r.rev)&&r.rev>=0&&r.rev<=100&&isNumVal(r.dly)&&r.dly>=60&&r.dly<=600&&isNumVal(r.fb)&&r.fb>=0&&r.fb<=70&&isNumVal(r.dlyMix)&&r.dlyMix>=0&&r.dlyMix<=100&&(r.at===undefined||isNumVal(r.at)));
+const PROG_SHAPE={amp:progAmp,ampRigs:progAmpRigs,ampTones:progAmpTones,active_assignment:v=>v===null||(isPlainObj(v)&&v.type==='rgs-assignment'),beg:v=>typeof v==='boolean',bkNever:v=>typeof v==='boolean',bkSnooze:isNumVal,boss:isPlainObj,chordSheets:progChordSheets,customTabs:progTabList,tabs:progTabList,daily:isPlainObj,drills:isStrList,fileWarnDismissed:v=>typeof v==='boolean',fileWarnVer:isNumVal,firstSeen:isNumVal,fwhide:v=>typeof v==='boolean',fwon:v=>typeof v==='boolean',fwpaid:v=>typeof v==='boolean',gapclick:v=>isPlainObj(v)&&typeof v.on==='boolean'&&isNumVal(v.play)&&isNumVal(v.mute),ghid:v=>typeof v==='boolean',gpaid:v=>typeof v==='boolean',graceAt:isNumVal,guideVer:isNumVal,gymbest:v=>isPlainObj(v)&&Object.keys(v).every(k=>isNumVal(v[k])),gymlat:isNumVal,gymstat:v=>isPlainObj(v)&&Object.keys(v).every(k=>isPlainObj(v[k])),heroMin:v=>typeof v==='boolean',hwcalno:v=>typeof v==='boolean',hwlastkey:v=>typeof v==='string',hwlat:v=>isPlainObj(v)&&Object.keys(v).every(k=>isPlainObj(v[k])&&isNumVal(v[k].ms)),hwstat:isPlainObj,ladder:v=>isPlainObj(v)&&typeof v.a==='string'&&typeof v.b==='string'&&isNumVal(v.bpm),lastBackup:isNumVal,learnExpanded:v=>typeof v==='boolean',lessonFocus:v=>typeof v==='boolean',mastered:isStrList,mic:isPlainObj,missed:isStrList,neck:isPlainObj,onboard:v=>typeof v==='boolean',path:v=>typeof v==='string',pday:v=>isPlainObj(v)&&Object.keys(v).every(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&isNumVal(v[k])),persistAsked:v=>typeof v==='boolean',persisted:v=>typeof v==='boolean',plan:v=>Array.isArray(v)&&v.length===6&&v.every(isNumVal),plog:v=>Array.isArray(v)&&v.every(e=>isPlainObj(e)&&typeof e.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&isNumVal(e.minutes)),primer:v=>typeof v==='boolean',prof:isPlainObj,pulseBpm:isNumVal,pulseDone:v=>typeof v==='boolean',pulseStage:isNumVal,refview:v=>typeof v==='string',review:v=>isPlainObj(v)&&Object.keys(v).every(k=>isPlainObj(v[k])&&typeof v[k].kind==='string'),schema:v=>isNumVal(v)||(typeof v==='string'&&/^\d+$/.test(v)),seen:v=>typeof v==='boolean',sgbest:v=>isPlainObj(v)&&Object.keys(v).every(k=>isPlainObj(v[k])&&isNumVal(v[k].pct)),sgview:v=>typeof v==='string',startHere:v=>typeof v==='boolean',sound:v=>typeof v==='boolean',steps:isStrList,supp:isPlainObj,tab:v=>typeof v==='string',theme:v=>typeof v==='string',uiTheme:v=>typeof v==='string',unlockedThemes:isStrList,unlockedTones:isStrList,wake:v=>typeof v==='boolean',watched:isStrList,xpday:isPlainObj};
 function progParse(txt){let o;try{o=JSON.parse(txt)}catch(e){return null}
 if(!o||(+o.v||1)>2||(o.app!=='Guitared'&&o.app!=='RockGuitarSecrets')||!o.data||typeof o.data!=='object'||Array.isArray(o.data))return null;
 const all=Object.keys(o.data).filter(k=>k.indexOf(BK)===0||OLDS.some(p=>k.indexOf(p)===0));if(!all.length)return null;const keys=[],skipped=[];all.forEach(k=>{const name=k.indexOf(BK)===0?k.slice(BK.length):k.slice(4);const ok=Object.prototype.hasOwnProperty.call(PROG_SHAPE,name)?PROG_SHAPE[name](o.data[k]):true;if(ok)keys.push(k);else skipped.push(k)});return {o,keys,skipped}}
@@ -7860,6 +7867,63 @@ function ampToneInit(){const sel=$('ampTone');if(!sel||sel.options.length)return
  if(src&&src.options.length)[...src.options].forEach(o=>{const n=document.createElement('option');n.value=o.value;n.textContent=o.textContent;n.disabled=o.disabled;sel.appendChild(n)});
  sel.value=st.tone}
 function ampSyncTone(id){if(TONE_NAMES[id]&&!isToneUnlocked(id))return;const sel=$('ampTone');if(sel&&TONES[id]){sel.value=id;ampSetToneVals(id)}ampLabels();if(AMP.on){ampSetTone(id);ampUpdate()}}
+/* Saved rigs: named Amp setups in guitared_ampRigs (tone, drive, EQ, input, output, noise gate, reverb and echo). */
+const AMP_RIG_MAX=20,AMP_RIG_KNOBS=[['ampIn','in',0,24],['ampOut','out',0,100],['ampGain','gain',-6,18],['ampLo','low',-12,12],['ampMid','mid',-12,12],['ampHi','high',-12,12],['ampThr','thr',-70,-10],['ampRev','rev',0,100],['ampDly','dly',60,600],['ampFb','fb',0,70],['ampDlyMix','dlyMix',0,100]];
+let AMP_RIGS=[];
+const ampIsTone=id=>typeof id==='string'&&Object.prototype.hasOwnProperty.call(TONES,id);
+function ampRigsLoad(){let raw;try{raw=S.get('ampRigs',[])}catch(e){raw=[]}
+ const out=[];if(!Array.isArray(raw))return out;
+ raw.slice(0,AMP_RIG_MAX).forEach(r=>{if(!r||typeof r!=='object'||Array.isArray(r))return;
+  if(typeof r.name!=='string'||!ampIsTone(r.tone))return;
+  const o={name:r.name.trim().slice(0,40),tone:r.tone};if(!o.name)return;
+  for(const b of AMP_RIG_KNOBS){const v=ampInt(r[b[1]],b[2],b[3]);if(v===null)return;o[b[1]]=v}
+  if(typeof r.gate!=='boolean')return;o.gate=r.gate;o.at=typeof r.at==='number'&&isFinite(r.at)?r.at:0;
+  if(out.some(x=>x.name===o.name))return;out.push(o)});
+ return out}
+function ampRigToneLabel(id){const sel=$('ampTone');const op=sel?sel.querySelector('option[value="'+id+'"]'):null;return op?op.textContent.replace(/^🔒 /,''):(TONE_NAMES[id]||id)}
+function ampRigMsg(t,cls){const e=$('ampRigMsg');if(!e)return;e.textContent=t||'';e.style.color=cls==='bad'?'var(--bad)':cls==='ok'?'var(--ok)':cls==='warn'?'var(--warn)':'var(--mut)'}
+function ampRigDraw(pick){
+ const s=$('ampRig');if(!s)return;
+ while(s.firstChild)s.removeChild(s.firstChild);
+ const o0=document.createElement('option');o0.value='';o0.textContent=AMP_RIGS.length?'— pick a saved rig ('+AMP_RIGS.length+') —':'— no saved rigs —';s.appendChild(o0);
+ AMP_RIGS.forEach(r=>{const o=document.createElement('option');o.value=r.name;o.textContent=r.name+' · '+ampRigToneLabel(r.tone);s.appendChild(o)});
+ s.value=pick&&AMP_RIGS.some(r=>r.name===pick)?pick:'';
+ const l=$('ampRigLoad'),d=$('ampRigDel');if(l)l.disabled=!s.value;if(d)d.disabled=!s.value;
+ const note=$('ampRigNote');if(note)note.textContent=AMP_RIGS.length?AMP_RIGS.length+' saved in this browser (up to '+AMP_RIG_MAX+'). Pick one and press Load.':'Saved rigs stay in this browser. Type a name and press Save rig.'}
+function ampRigSave(){
+ const inp=$('ampRigName'),name=inp?inp.value.trim().slice(0,40):'';
+ if(!name){ampRigMsg('Type a name for the rig first.','warn');if(inp)inp.focus();return false}
+ const tone=ampToneId();if(!ampIsTone(tone)){ampRigMsg('Pick a tone before you save a rig.','warn');return false}
+ const rec={name:name,tone:tone};
+ for(const b of AMP_RIG_KNOBS){const e=$(b[0]),v=ampInt(e?e.value:0,b[2],b[3]);rec[b[1]]=v===null?0:v}
+ const g=$('ampGateOn');rec.gate=g?!!g.checked:true;rec.at=Date.now();
+ const prev=AMP_RIGS.slice();
+ AMP_RIGS=[rec].concat(AMP_RIGS.filter(r=>r.name!==name)).slice(0,AMP_RIG_MAX);
+ const ok=S.set('ampRigs',AMP_RIGS);
+ if(!ok){AMP_RIGS=prev;ampRigMsg('Could not save the rig — browser storage is full or blocked.','bad');return false}
+ if(inp)inp.value='';
+ ampRigDraw(name);
+ ampRigMsg('Saved rig “'+name+'” ('+ampRigToneLabel(tone)+').','ok');
+ return true}
+function ampRigApply(r){
+ if(!r||!ampIsTone(r.tone))return false;
+ if(TONE_NAMES[r.tone]&&!isToneUnlocked(r.tone)){ampRigMsg('That rig uses '+(TONE_NAMES[r.tone]||r.tone)+', which is still locked. Unlock it first.','warn');return false}
+ for(const b of AMP_RIG_KNOBS){const e=$(b[0]),v=ampInt(r[b[1]],b[2],b[3]);if(e&&v!==null)e.value=v}
+ const g=$('ampGateOn');if(g)g.checked=!!r.gate;
+ const sel=$('ampTone');if(sel)sel.value=r.tone;
+ ampLabels();
+ if(AMP.on){ampSetTone(r.tone);ampUpdate()}
+ ampSaveGlobal();ampSaveTone(r.tone);
+ return true}
+function ampRigLoad(name){
+ const r=AMP_RIGS.find(x=>x.name===name);if(!r){ampRigMsg('Pick a saved rig to load.','warn');return false}
+ if(!ampRigApply(r))return false;
+ ampRigDraw(r.name);ampRigMsg('Loaded rig “'+r.name+'”.','ok');return true}
+function ampRigDelete(name){
+ const i=AMP_RIGS.findIndex(x=>x.name===name);if(i<0)return false;
+ const r=AMP_RIGS[i];AMP_RIGS.splice(i,1);S.set('ampRigs',AMP_RIGS);
+ ampRigDraw('');ampRigMsg('Deleted saved rig “'+r.name+'”.','');try{toast('🗑 Deleted rig: '+r.name,'ok')}catch(e){}
+ return true}
 async function ampDevices(){const sel=$('ampDev');if(!sel)return;
  if(!navigator.mediaDevices||!navigator.mediaDevices.enumerateDevices){ampMsg('This browser cannot list audio input devices.','warn');return}
  let list=[];try{list=await navigator.mediaDevices.enumerateDevices()}catch(e){list=[]}
@@ -8021,11 +8085,17 @@ function ampInit(){ampToneInit();ampLoad();ampLabels();ampDraw();ampTuneIdle();
  const ab=$('ampClickBpm');if(ab)ab.onchange=()=>{const bpm=cl(Math.round(+ab.value)||MT.bpm,30,240);ab.value=bpm;if(typeof setBpm==='function')setBpm(bpm);else if(typeof MT!=='undefined')MT.bpm=bpm;ampClickDraw()};
  const cv=$('ampClickVol');if(cv){cv.value=AMP.clickVol;cv.oninput=()=>{AMP.clickVol=cl(Math.round(+cv.value),0,100);ampClickDraw();ampSaveGlobal()}}
  const sb=$('ampSong');if(sb)sb.onclick=ampSongToggle;
+ AMP_RIGS=ampRigsLoad();ampRigDraw('');
+ const rn=$('ampRigName');if(rn)rn.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ampRigSave()}};
+ const rs=$('ampRigSave');if(rs)rs.onclick=ampRigSave;
+ const rsel=$('ampRig');if(rsel)rsel.onchange=()=>{const id=rsel.value,l=$('ampRigLoad'),d=$('ampRigDel');if(l)l.disabled=!id;if(d)d.disabled=!id};
+ const rl=$('ampRigLoad');if(rl)rl.onclick=()=>ampRigLoad(rsel?rsel.value:'');
+ const rd=$('ampRigDel');if(rd)rd.onclick=()=>ampRigDelete(rsel?rsel.value:'');
  ampClickDraw();ampSongDraw();
  setInterval(()=>{if(typeof CURTAB==='undefined'||CURTAB!=='amp')return;ampSongDraw();ampClickDraw()},350);
  ampDevices()}
 ampInit();
-if(typeof window!=='undefined')window.__gtdAmp={on:()=>AMP.on,muted:()=>AMP.muted,chainReady:()=>!!AMP.chain,tone:()=>AMP.tone,cfg:ampCfg,meter:()=>$('ampMeter')?$('ampMeter').style.width:'',start:ampStart,stop:ampStop,tune:()=>({note:$('ampTuneNote')?$('ampTuneNote').textContent:'',cents:$('ampTuneCents')?$('ampTuneCents').textContent:'',stat:$('ampTuneStat')?$('ampTuneStat').textContent:'',str:$('ampTuneStr')?$('ampTuneStr').textContent:'',hz:AMPT.hz}),fx:()=>({in:!!AMP.fxIn,conv:!!(AMP.fxConv&&AMP.fxConv.buffer),rev:AMP.fxRev?+AMP.fxRev.gain.value:null,mix:AMP.fxDlyWet?+AMP.fxDlyWet.gain.value:null,fb:AMP.fxFb?+AMP.fxFb.gain.value:null,dly:AMP.fxDly?+AMP.fxDly.delayTime.value:null}),click:()=>({on:typeof MT!=='undefined'&&MT.on,bpm:typeof MT!=='undefined'?MT.bpm:0,vol:AMP.clickVol,mb:typeof MB!=='undefined'&&MB?+MB.gain.value:null})};
+if(typeof window!=='undefined')window.__gtdAmp={on:()=>AMP.on,muted:()=>AMP.muted,chainReady:()=>!!AMP.chain,tone:()=>AMP.tone,cfg:ampCfg,meter:()=>$('ampMeter')?$('ampMeter').style.width:'',start:ampStart,stop:ampStop,tune:()=>({note:$('ampTuneNote')?$('ampTuneNote').textContent:'',cents:$('ampTuneCents')?$('ampTuneCents').textContent:'',stat:$('ampTuneStat')?$('ampTuneStat').textContent:'',str:$('ampTuneStr')?$('ampTuneStr').textContent:'',hz:AMPT.hz}),fx:()=>({in:!!AMP.fxIn,conv:!!(AMP.fxConv&&AMP.fxConv.buffer),rev:AMP.fxRev?+AMP.fxRev.gain.value:null,mix:AMP.fxDlyWet?+AMP.fxDlyWet.gain.value:null,fb:AMP.fxFb?+AMP.fxFb.gain.value:null,dly:AMP.fxDly?+AMP.fxDly.delayTime.value:null}),click:()=>({on:typeof MT!=='undefined'&&MT.on,bpm:typeof MT!=='undefined'?MT.bpm:0,vol:AMP.clickVol,mb:typeof MB!=='undefined'&&MB?+MB.gain.value:null}),rigs:()=>AMP_RIGS.map(r=>Object.assign({},r)),saveRig:ampRigSave,loadRig:ampRigLoad,delRig:ampRigDelete};
 if(typeof window!=='undefined')window.__gtdTab={parse:(t,o)=>parseTab(t,o),all:()=>allTabs(),TAB:TAB};
 if(typeof window!=='undefined')window.__gtdDaily={get:dailyGet,hook:dailyHook,bump:streakBump,now:streakNow,P:P,S:S};
 /* ── v2.11: support dialog, milestone banner, honor-system Supporter theme ──

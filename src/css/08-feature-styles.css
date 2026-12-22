@@ -87,3 +87,7 @@
 .amptune .amtune-str{color:var(--mut);font-size:12.5px}
 .ampalong input[type=number]{width:62px;padding:5px 6px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--tabink);font:inherit}
 .ampalong input[type=range]{max-width:110px}
+.ampalong input[type=text]{min-width:120px;flex:1 1 120px;max-width:200px;padding:5px 8px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--tabink);font:inherit}
+.ampalong select{max-width:100%;min-width:150px}
+.amprigs #ampRig{flex:1 1 170px}
+.amprigs #ampRigMsg{min-height:1em}

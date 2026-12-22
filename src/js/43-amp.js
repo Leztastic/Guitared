@@ -46,6 +46,63 @@ function ampToneInit(){const sel=$('ampTone');if(!sel||sel.options.length)return
  if(src&&src.options.length)[...src.options].forEach(o=>{const n=document.createElement('option');n.value=o.value;n.textContent=o.textContent;n.disabled=o.disabled;sel.appendChild(n)});
  sel.value=st.tone}
 function ampSyncTone(id){if(TONE_NAMES[id]&&!isToneUnlocked(id))return;const sel=$('ampTone');if(sel&&TONES[id]){sel.value=id;ampSetToneVals(id)}ampLabels();if(AMP.on){ampSetTone(id);ampUpdate()}}
+/* Saved rigs: named Amp setups in guitared_ampRigs (tone, drive, EQ, input, output, noise gate, reverb and echo). */
+const AMP_RIG_MAX=20,AMP_RIG_KNOBS=[['ampIn','in',0,24],['ampOut','out',0,100],['ampGain','gain',-6,18],['ampLo','low',-12,12],['ampMid','mid',-12,12],['ampHi','high',-12,12],['ampThr','thr',-70,-10],['ampRev','rev',0,100],['ampDly','dly',60,600],['ampFb','fb',0,70],['ampDlyMix','dlyMix',0,100]];
+let AMP_RIGS=[];
+const ampIsTone=id=>typeof id==='string'&&Object.prototype.hasOwnProperty.call(TONES,id);
+function ampRigsLoad(){let raw;try{raw=S.get('ampRigs',[])}catch(e){raw=[]}
+ const out=[];if(!Array.isArray(raw))return out;
+ raw.slice(0,AMP_RIG_MAX).forEach(r=>{if(!r||typeof r!=='object'||Array.isArray(r))return;
+  if(typeof r.name!=='string'||!ampIsTone(r.tone))return;
+  const o={name:r.name.trim().slice(0,40),tone:r.tone};if(!o.name)return;
+  for(const b of AMP_RIG_KNOBS){const v=ampInt(r[b[1]],b[2],b[3]);if(v===null)return;o[b[1]]=v}
+  if(typeof r.gate!=='boolean')return;o.gate=r.gate;o.at=typeof r.at==='number'&&isFinite(r.at)?r.at:0;
+  if(out.some(x=>x.name===o.name))return;out.push(o)});
+ return out}
+function ampRigToneLabel(id){const sel=$('ampTone');const op=sel?sel.querySelector('option[value="'+id+'"]'):null;return op?op.textContent.replace(/^🔒 /,''):(TONE_NAMES[id]||id)}
+function ampRigMsg(t,cls){const e=$('ampRigMsg');if(!e)return;e.textContent=t||'';e.style.color=cls==='bad'?'var(--bad)':cls==='ok'?'var(--ok)':cls==='warn'?'var(--warn)':'var(--mut)'}
+function ampRigDraw(pick){
+ const s=$('ampRig');if(!s)return;
+ while(s.firstChild)s.removeChild(s.firstChild);
+ const o0=document.createElement('option');o0.value='';o0.textContent=AMP_RIGS.length?'— pick a saved rig ('+AMP_RIGS.length+') —':'— no saved rigs —';s.appendChild(o0);
+ AMP_RIGS.forEach(r=>{const o=document.createElement('option');o.value=r.name;o.textContent=r.name+' · '+ampRigToneLabel(r.tone);s.appendChild(o)});
+ s.value=pick&&AMP_RIGS.some(r=>r.name===pick)?pick:'';
+ const l=$('ampRigLoad'),d=$('ampRigDel');if(l)l.disabled=!s.value;if(d)d.disabled=!s.value;
+ const note=$('ampRigNote');if(note)note.textContent=AMP_RIGS.length?AMP_RIGS.length+' saved in this browser (up to '+AMP_RIG_MAX+'). Pick one and press Load.':'Saved rigs stay in this browser. Type a name and press Save rig.'}
+function ampRigSave(){
+ const inp=$('ampRigName'),name=inp?inp.value.trim().slice(0,40):'';
+ if(!name){ampRigMsg('Type a name for the rig first.','warn');if(inp)inp.focus();return false}
+ const tone=ampToneId();if(!ampIsTone(tone)){ampRigMsg('Pick a tone before you save a rig.','warn');return false}
+ const rec={name:name,tone:tone};
+ for(const b of AMP_RIG_KNOBS){const e=$(b[0]),v=ampInt(e?e.value:0,b[2],b[3]);rec[b[1]]=v===null?0:v}
+ const g=$('ampGateOn');rec.gate=g?!!g.checked:true;rec.at=Date.now();
+ const prev=AMP_RIGS.slice();
+ AMP_RIGS=[rec].concat(AMP_RIGS.filter(r=>r.name!==name)).slice(0,AMP_RIG_MAX);
+ const ok=S.set('ampRigs',AMP_RIGS);
+ if(!ok){AMP_RIGS=prev;ampRigMsg('Could not save the rig — browser storage is full or blocked.','bad');return false}
+ if(inp)inp.value='';
+ ampRigDraw(name);
+ ampRigMsg('Saved rig “'+name+'” ('+ampRigToneLabel(tone)+').','ok');
+ return true}
+function ampRigApply(r){
+ if(!r||!ampIsTone(r.tone))return false;
+ if(TONE_NAMES[r.tone]&&!isToneUnlocked(r.tone)){ampRigMsg('That rig uses '+(TONE_NAMES[r.tone]||r.tone)+', which is still locked. Unlock it first.','warn');return false}
+ for(const b of AMP_RIG_KNOBS){const e=$(b[0]),v=ampInt(r[b[1]],b[2],b[3]);if(e&&v!==null)e.value=v}
+ const g=$('ampGateOn');if(g)g.checked=!!r.gate;
+ const sel=$('ampTone');if(sel)sel.value=r.tone;
+ ampLabels();
+ if(AMP.on){ampSetTone(r.tone);ampUpdate()}
+ ampSaveGlobal();ampSaveTone(r.tone);
+ return true}
+function ampRigLoad(name){
+ const r=AMP_RIGS.find(x=>x.name===name);if(!r){ampRigMsg('Pick a saved rig to load.','warn');return false}
+ if(!ampRigApply(r))return false;
+ ampRigDraw(r.name);ampRigMsg('Loaded rig “'+r.name+'”.','ok');return true}
+function ampRigDelete(name){
+ const i=AMP_RIGS.findIndex(x=>x.name===name);if(i<0)return false;
+ const r=AMP_RIGS[i];AMP_RIGS.splice(i,1);S.set('ampRigs',AMP_RIGS);
+ ampRigDraw('');ampRigMsg('Deleted saved rig “'+r.name+'”.','');try{toast('🗑 Deleted rig: '+r.name,'ok')}catch(e){}
+ return true}
 async function ampDevices(){const sel=$('ampDev');if(!sel)return;
  if(!navigator.mediaDevices||!navigator.mediaDevices.enumerateDevices){ampMsg('This browser cannot list audio input devices.','warn');return}
  let list=[];try{list=await navigator.mediaDevices.enumerateDevices()}catch(e){list=[]}
@@ -207,10 +264,16 @@ function ampInit(){ampToneInit();ampLoad();ampLabels();ampDraw();ampTuneIdle();
  const ab=$('ampClickBpm');if(ab)ab.onchange=()=>{const bpm=cl(Math.round(+ab.value)||MT.bpm,30,240);ab.value=bpm;if(typeof setBpm==='function')setBpm(bpm);else if(typeof MT!=='undefined')MT.bpm=bpm;ampClickDraw()};
  const cv=$('ampClickVol');if(cv){cv.value=AMP.clickVol;cv.oninput=()=>{AMP.clickVol=cl(Math.round(+cv.value),0,100);ampClickDraw();ampSaveGlobal()}}
  const sb=$('ampSong');if(sb)sb.onclick=ampSongToggle;
+ AMP_RIGS=ampRigsLoad();ampRigDraw('');
+ const rn=$('ampRigName');if(rn)rn.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ampRigSave()}};
+ const rs=$('ampRigSave');if(rs)rs.onclick=ampRigSave;
+ const rsel=$('ampRig');if(rsel)rsel.onchange=()=>{const id=rsel.value,l=$('ampRigLoad'),d=$('ampRigDel');if(l)l.disabled=!id;if(d)d.disabled=!id};
+ const rl=$('ampRigLoad');if(rl)rl.onclick=()=>ampRigLoad(rsel?rsel.value:'');
+ const rd=$('ampRigDel');if(rd)rd.onclick=()=>ampRigDelete(rsel?rsel.value:'');
  ampClickDraw();ampSongDraw();
  setInterval(()=>{if(typeof CURTAB==='undefined'||CURTAB!=='amp')return;ampSongDraw();ampClickDraw()},350);
  ampDevices()}
 ampInit();
-if(typeof window!=='undefined')window.__gtdAmp={on:()=>AMP.on,muted:()=>AMP.muted,chainReady:()=>!!AMP.chain,tone:()=>AMP.tone,cfg:ampCfg,meter:()=>$('ampMeter')?$('ampMeter').style.width:'',start:ampStart,stop:ampStop,tune:()=>({note:$('ampTuneNote')?$('ampTuneNote').textContent:'',cents:$('ampTuneCents')?$('ampTuneCents').textContent:'',stat:$('ampTuneStat')?$('ampTuneStat').textContent:'',str:$('ampTuneStr')?$('ampTuneStr').textContent:'',hz:AMPT.hz}),fx:()=>({in:!!AMP.fxIn,conv:!!(AMP.fxConv&&AMP.fxConv.buffer),rev:AMP.fxRev?+AMP.fxRev.gain.value:null,mix:AMP.fxDlyWet?+AMP.fxDlyWet.gain.value:null,fb:AMP.fxFb?+AMP.fxFb.gain.value:null,dly:AMP.fxDly?+AMP.fxDly.delayTime.value:null}),click:()=>({on:typeof MT!=='undefined'&&MT.on,bpm:typeof MT!=='undefined'?MT.bpm:0,vol:AMP.clickVol,mb:typeof MB!=='undefined'&&MB?+MB.gain.value:null})};
+if(typeof window!=='undefined')window.__gtdAmp={on:()=>AMP.on,muted:()=>AMP.muted,chainReady:()=>!!AMP.chain,tone:()=>AMP.tone,cfg:ampCfg,meter:()=>$('ampMeter')?$('ampMeter').style.width:'',start:ampStart,stop:ampStop,tune:()=>({note:$('ampTuneNote')?$('ampTuneNote').textContent:'',cents:$('ampTuneCents')?$('ampTuneCents').textContent:'',stat:$('ampTuneStat')?$('ampTuneStat').textContent:'',str:$('ampTuneStr')?$('ampTuneStr').textContent:'',hz:AMPT.hz}),fx:()=>({in:!!AMP.fxIn,conv:!!(AMP.fxConv&&AMP.fxConv.buffer),rev:AMP.fxRev?+AMP.fxRev.gain.value:null,mix:AMP.fxDlyWet?+AMP.fxDlyWet.gain.value:null,fb:AMP.fxFb?+AMP.fxFb.gain.value:null,dly:AMP.fxDly?+AMP.fxDly.delayTime.value:null}),click:()=>({on:typeof MT!=='undefined'&&MT.on,bpm:typeof MT!=='undefined'?MT.bpm:0,vol:AMP.clickVol,mb:typeof MB!=='undefined'&&MB?+MB.gain.value:null}),rigs:()=>AMP_RIGS.map(r=>Object.assign({},r)),saveRig:ampRigSave,loadRig:ampRigLoad,delRig:ampRigDelete};
 if(typeof window!=='undefined')window.__gtdTab={parse:(t,o)=>parseTab(t,o),all:()=>allTabs(),TAB:TAB};
 if(typeof window!=='undefined')window.__gtdDaily={get:dailyGet,hook:dailyHook,bump:streakBump,now:streakNow,P:P,S:S};

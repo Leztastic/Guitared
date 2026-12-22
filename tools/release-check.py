@@ -15,7 +15,7 @@ def warn(m): WARNS.append(m); print('  warn  ' + m)
 def read(name): return open(os.path.join(ROOT, name), encoding='utf-8', newline='').read()
 
 # markers that prove a given feature is really in the file that is being served
-MARKERS = ['hwCalOpen', 'dailyDraw', 'supportOpen', 'SUPPORT_URL', 'streakBump', 'ksSynth', 'toneChain', 'ampStart', 'britishCrunch', 'extremeDistortion', 'parseMusicXMLText', 'importMusicXMLFile', 'xmlImp', 'mxZipRead', 'tabImportXml', 'parseChordSheet', 'csBuildWords', 'csTransposeChord', 'chordSaveSheet', 'tab-chords', 'chordSheets', 'csInlineLine', 'csTimeSig', 'csBeatCount', 'csAutoStart', 'csAutoKey', 'csAutoSpeedStep', 'viewApply', 'setViewMode', '__gtdView', 'More options', 'startHereInit', '__gtdStartHere', 'startHereDont', 'browserCheck', 'browserInit', '__gtdBrowser', 'Floating window needs Chrome or Edge.']
+MARKERS = ['hwCalOpen', 'dailyDraw', 'supportOpen', 'SUPPORT_URL', 'streakBump', 'ksSynth', 'toneChain', 'ampStart', 'ampRigSave', 'britishCrunch', 'extremeDistortion', 'parseMusicXMLText', 'importMusicXMLFile', 'xmlImp', 'mxZipRead', 'tabImportXml', 'parseChordSheet', 'csBuildWords', 'csTransposeChord', 'chordSaveSheet', 'tab-chords', 'chordSheets', 'csInlineLine', 'csTimeSig', 'csBeatCount', 'csAutoStart', 'csAutoKey', 'csAutoSpeedStep', 'viewApply', 'setViewMode', '__gtdView', 'More options', 'startHereInit', '__gtdStartHere', 'startHereDont', 'browserCheck', 'browserInit', '__gtdBrowser', 'Floating window needs Chrome or Edge.']
 
 def versions(html, sw):
     out = {}

@@ -12,6 +12,11 @@ WHAT'S NEW IN 2.13.12
 - Amp tab Play along: a Click button starts or stops the metronome with a BPM box and a Click volume slider, so
   you can hear the click with your amp. A Play song button plays or pauses the song loaded on the Play tab and
   shows whether it is playing or paused.
+- Amp tab saved rigs: type a name and press Save rig to store the current tone, drive, EQ, input gain, output
+  volume, noise gate and reverb/echo settings. Pick a rig and press Load to put it back; Delete removes it.
+  Rigs stay in this browser (up to 20) and work while the Amp is live. They are kept in backups too.
+- Tests: smoke checks cover saving rigs, the empty-name message, loading every setting back into the knobs,
+  the rig list after a reload, deleting a rig and the backup shape for saved rigs.
 - Chords tab chord shapes: a Chord shapes strip shows a small fingering diagram for each chord in the shown
   sheet. Common chords use open shapes; other roots use a movable barre shape and show the start fret. The
   shapes follow transposition, and odd text or chords without a known shape are left out.

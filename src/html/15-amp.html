@@ -23,6 +23,8 @@
 <div class="ctl" data-opt><label for="ampFb">Echo feedback</label><input type="range" id="ampFb" min="0" max="70" step="1" value="30"><u id="ampFbV" style="text-decoration:none">30%</u></div>
 <div class="ctl" data-opt><label for="ampDlyMix">Echo mix</label><input type="range" id="ampDlyMix" min="0" max="100" step="1" value="0"><u id="ampDlyMixV" style="text-decoration:none">0%</u></div>
 </div>
+<div class="ampalong amprigs" id="ampRigBox" role="group" aria-label="Saved rigs" style="margin-top:11px"><span class="lb">💾 Saved rigs</span><input type="text" id="ampRigName" maxlength="40" placeholder="Rig name" aria-label="Rig name"><button class="btn s" id="ampRigSave" type="button" title="Save the current tone setup as a rig">💾 Save rig</button><select id="ampRig" aria-label="Saved rigs"><option value="">— no saved rigs —</option></select><button class="btn s" id="ampRigLoad" type="button" disabled>Load</button><button class="btn s" id="ampRigDel" type="button" disabled>🗑 Delete</button><span class="sub" id="ampRigMsg" role="status" aria-live="polite"></span></div>
+<p class="sub" id="ampRigNote" style="margin:6px 0 0;line-height:1.5">Saved rigs stay in this browser. Type a name and press Save rig.</p>
 <div class="ctl" style="margin-top:11px"><span class="lb">Input level</span><div style="height:10px;border-radius:6px;background:var(--sf2);border:1px solid var(--ln);overflow:hidden" aria-hidden="true"><i id="ampMeter" style="display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--ok),var(--warn),var(--bad))"></i></div></div>
 <div class="amptune" id="ampTune" role="group" aria-label="Tuner">
 <span class="lb">🎯 Tuner</span>
