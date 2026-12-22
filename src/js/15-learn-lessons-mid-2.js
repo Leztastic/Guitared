@@ -135,6 +135,7 @@
 "t": "Suspended & Add9 Chords",
 "src": "Level Up · Intermediate · lesson 5",
 "gym": "chd",
+"chords": ["Dsus2", "D", "Dsus4"],
 "rule": "Replace the 3rd to get a <span class=\"k\">sus</span> chord: sus2 = 1 2 5, sus4 = 1 4 5. Keep the 3rd and add the 2nd an octave up for <span class=\"k\">add9 = 1 3 5 9</span>.",
 "why": "With no 3rd a sus chord is neither major nor minor, so it hangs in the air and wants to move — a sus4 typically resolves down to the major 3rd. Add9 keeps the major sound and adds sparkle without the tension of a 7th.",
 "pts": [

@@ -1082,6 +1082,10 @@ body.hero-min .hero{display:none}
 .cs-dglabel{flex-basis:100%;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--mut)}
 .cs-diagram{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:58px}
 .cs-dgname{font-size:13px;font-weight:900;color:var(--br);line-height:1.1}
+#sgDiagrams{margin-top:10px}
+#sgDiagrams .cs-diagrams{margin-bottom:0}
+#sgDiagrams:empty{display:none}
+#lessonShapes .cs-diagrams{margin-bottom:12px}
 .cs-dgsvg{width:58px;height:64px;display:block;overflow:visible}
 .cs-dgsvg .dg-s{stroke:var(--mut);stroke-width:1.1}
 .cs-dgsvg .dg-f{stroke:var(--mut);stroke-width:1;opacity:.75}
@@ -1621,6 +1625,7 @@ E|--------------------------------|</pre>
 <div class="seg" id="sgView" style="max-width:300px" data-opt><button data-v="chords" class="on">Chords</button><button data-v="nashville"># Nashville</button><button data-v="roman">Roman</button></div>
 </div>
 <div class="sgchart" id="sgChart"></div>
+<div id="sgDiagrams"></div>
 <div class="rdmp3 advbox" id="sgAdv" hidden data-opt>
 <span class="btn s filebtn">📂 Load backing track<input type="file" id="sgFile" accept="audio/*" aria-label="Load a backing track for this song"></span>
 <audio id="sgAudio" controls preload="metadata"></audio>
@@ -3309,7 +3314,7 @@ quiz:[{t:'mc',q:"Dorian's characteristic note is…",o:['the major 6','the b2','
 {t:'click',q:'Click the b2 of A — the phrygian colour note.',iv:1,cfg:{key:9},w:'Bb, one semitone above A. The Spanish/surf menace.'},
 {t:'ear',q:'🎧 Same tonic, one note different. Which mode?',play:9,set:'aeolian',o:['A aeolian — b6 makes it dark','A dorian — major 6 makes it funky'],a:0,w:'You heard F natural, not F#.'}],
 drills:[{id:'r5a',n:'A dorian',b:'Find the major 6 (F#) and lean on it.',notes:[57,59,60,62,64,66,67,69]}]},
-{id:'r6',e:'🧀',t:'7th Arpeggios & Substitution',src:'Rock Lead & Technique · ch.11',theory:'c5',
+{id:'r6',e:'🧀',t:'7th Arpeggios & Substitution',src:'Rock Lead & Technique · ch.11',theory:'c5',chords:['Cmaj7','Em7','G7'],
 rule:'The major scale yields four 7th types: <span class="k">maj7 · m7 · dom7 · m7b5</span>. Play a familiar arpeggio over the chord to get its extensions free: <b>Em7 over Cmaj7 = Cmaj9</b>.',
 why:'Memorising separate 9th, 11th and 13th shapes never ends. Substitution is arithmetic: play a four-note arpeggio you already know whose notes sit on top of the chord you hear. Same fingerings, richer colour.',
 pts:[['4️⃣ Four types','maj7, m7, dom7, m7b5 — five positions each.'],['🧮 Substitution','Em7/Cmaj7 = Cmaj9 · Bm7b5/G7 = G9 · Dm7/G7 = G11.'],['🎯 Resolve','Land on a chord tone when the chord changes.']],
@@ -3323,7 +3328,7 @@ quiz:[{t:'mc',q:'Em7 over Cmaj7 produces…',o:['Cmaj9','Cm7','C7#11'],a:0,w:'C 
 drills:[{id:'r6a',n:'Cmaj7 arpeggio',b:'Four chord tones, any octave.',notes:[60,64,67,71]}]}
 ];
 const PUNK=[
-{id:'p1',e:'⚡',t:'Power Chords & Fragments',src:'Punk Rhythm & Speed · p.9',theory:'c1',
+{id:'p1',e:'⚡',t:'Power Chords & Fragments',src:'Punk Rhythm & Speed · p.9',theory:'c1',chords:['E5','A5','D5'],
 rule:'A punk chord is a fragment: <span class="k">root + 5th</span>. A5 = A+E, E5 = E+B. Most punk lives in A and E because the open strings supply the roots.',
 why:'Two notes with no 3rd are neither major nor minor, so they stay articulate under extreme distortion where full triads turn to mud. It is also one shape moved anywhere — which is why someone can play a whole set on day one.',
 pts:[['5️⃣ Root + 5','Seven semitones apart. No 3rd means no major/minor verdict.'],['🎸 Home keys','A and E: the open 6th and 5th strings do the work.'],['🧱 One shape','Move the same fragment to any fret on any string pair.']],
@@ -3397,7 +3402,7 @@ quiz:[{t:'mc',q:'E5 acts as which degree of A?',o:['V (the dominant)','IV','bVII
 drills:[{id:'p6a',n:'Pivot then lift',oct:true,b:'E5 as V, then land on A5.',notes:[40,47,45,52]}]}
 ];
 const CRAFT=[
-{id:'c1',e:'🎸',t:'Open Chords & Triads',src:'Chords, Rhythm & Ears · lesson 1',gym:'chd',
+{id:'c1',e:'🎸',t:'Open Chords & Triads',src:'Chords, Rhythm & Ears · lesson 1',gym:'chd',chords:['E','A','D','G','C','Em','Am'],
 rule:'A major chord is <span class="k">1 3 5</span>; a minor chord is <span class="k">1 b3 5</span>. One note — the 3rd — decides major or minor. Learn five open major shapes (E, A, D, G, C) and two minor (Em, Am).',
 why:'Every chord shape is the same three notes — root, 3rd, 5th — repeated across the strings. Once you know which note is the 3rd, you can turn a major shape into a minor one by lowering a single note, and you will hear happy versus sad instead of guessing.',
 pts:[['🎯 Fret close to the wire','Fingertips arched, thumb behind the neck, just behind the fret wire so every string rings without buzz.'],['🔍 Pick-through check','Play each string one at a time. Fix any buzz or muted string before you strum.'],['🔁 Major to minor','E to Em: lift one finger (G# becomes G). A to Am: move one finger down a fret (C# becomes C).']],
@@ -3411,7 +3416,7 @@ quiz:[{t:'mc',q:'Which note decides whether a triad is major or minor?',o:['the 
 {t:'ear',q:'🎧 Major or minor?',play:9,set:'triMin',o:['minor — the 3rd is flat (darker)','major — the 3rd is natural (brighter)'],a:0,w:'You heard C, not C#: the flat 3rd of A minor.'}],
 drills:[{id:'c1a',n:'Em arpeggio',oct:true,b:'Open Em, one string at a time, low to high. Let each note ring.',notes:[40,47,52,55,59,64]},
 {id:'c1b',n:'C arpeggio',oct:true,b:'x32010 — start on the 5th string and go up.',notes:[48,52,55,60,64]}]},
-{id:'c2',e:'🧱',t:'Barre Chords: Two Movable Shapes',src:'Chords, Rhythm & Ears · lesson 2',
+{id:'c2',e:'🧱',t:'Barre Chords: Two Movable Shapes',src:'Chords, Rhythm & Ears · lesson 2',chords:[{name:'F',movable:true},{name:'G',movable:true},{name:'A',movable:true},{name:'Bb',movable:true},{name:'C',movable:true}],
 rule:'Barre chords have no open strings, so the shape slides anywhere. <span class="k">E-shape</span>: root on the 6th string. <span class="k">A-shape</span>: root on the 5th. The fret number names the root — an E-shape at fret 5 is <span class="k">A major</span>.',
 why:'Your index finger becomes the nut, so the open shape moves up the neck unchanged. Two shapes and the note names on the 6th and 5th strings give you all 24 major and minor chords.',
 pts:[['☝️ Roll the index finger','Use the bony side of the finger, slightly rolled, just behind the fret wire. Squeeze with the thumb, not the whole hand.'],['🧭 Name it from the root','E-shape at fret 1 is F, at fret 3 is G, at fret 5 is A. A-shape at fret 1 is Bb, at fret 3 is C.'],['⬇️ Minor swap','E-shape minor: let the G-string note drop back under the barre (the 3rd goes from major to flat).']],
@@ -3452,7 +3457,7 @@ quiz:[{t:'ear',q:'🎧 A is the root — which interval is the note above it?',p
 {t:'mc',q:'On the neck, the same fret on the next string up is a perfect 4th — except…',o:['between the G and B strings, where it is a major 3rd','between the E and A strings','never; it is always a 4th'],a:0,w:'The G to B gap is four semitones instead of five.'},
 {t:'click',q:'Click the perfect 5th above A.',iv:7,cfg:{key:9},w:'E: seven semitones above A. Find it at 6th/0, 5th/7, 4th/2, 3rd/9, 2nd/5 and 1st/0.'}],
 drills:[{id:'c4a',n:'5th then 4th from A',oct:true,b:'A up to E, back to A, up to D. Sing each interval first.',notes:[57,64,57,62]}]},
-{id:'c5',e:'🎼',t:'Diatonic Chords & Roman Numerals',src:'Chords, Rhythm & Ears · lesson 5',gym:'prg',
+{id:'c5',e:'🎼',t:'Diatonic Chords & Roman Numerals',src:'Chords, Rhythm & Ears · lesson 5',gym:'prg',chords:['C','Dm','Em','F','G','Am'],
 rule:'Stack thirds on every note of a major scale and you get seven chords: <span class="k">I ii iii IV V vi vii°</span> — major, minor, minor, major, major, minor, diminished. Capital numerals are major, lowercase are minor.',
 why:'Roman numerals describe a progression without naming the key. I–V–vi–IV is G–D–Em–C in G and C–G–Am–F in C. Learn the pattern once and you can play it in any key.',
 pts:[['🔢 The quality pattern','Major: I IV V. Minor: ii iii vi. Diminished: vii°.'],['🏠 Home and tension','I is home. V pulls back toward I. IV is a gentle step away.'],['🔁 Common loops','I–V–vi–IV, I–vi–IV–V and ii–V–I show up in thousands of songs.']],
@@ -3466,7 +3471,7 @@ quiz:[{t:'mc',q:'What quality is the vi chord in a major key?',o:['minor','major
 {t:'click',q:'Click the V of G.',iv:7,cfg:{key:7},w:'D: seven semitones above G, and D major is the V chord.'}],
 drills:[{id:'c5a',n:'I–IV–V–I roots in G',oct:true,b:'Play just the roots: G, C, D, G.',notes:[43,48,50,43]},
 {id:'c5b',n:'I–V–vi–IV roots in C',oct:true,b:'C, G, A, F — root notes only.',notes:[48,55,57,53]}]},
-{id:'c6',e:'🪝',t:'Capo & Transposing',src:'Chords, Rhythm & Ears · lesson 6',
+{id:'c6',e:'🪝',t:'Capo & Transposing',src:'Chords, Rhythm & Ears · lesson 6',chords:['G','C','D'],
 rule:'A capo raises every open string one semitone per fret, so a shape’s sounding name goes up by the same amount: <span class="k">shape + capo fret</span>. G shape with capo 2 sounds as A.',
 why:'You keep the easy open shapes and still change the key to suit a singer or a song. The fingers do not change; only the pitch does.',
 pts:[['🧮 The math','C shape + capo 4 = E. D shape + capo 5 = G. G shape + capo 2 = A.'],['📍 Place it right','Just behind the fret wire, squared up, so no string buzzes or goes sharp.'],['🎤 Match the singer','Slide the capo up or down until the key fits the vocal range.']],
@@ -4065,6 +4070,7 @@ const MID=[
 "t": "Suspended & Add9 Chords",
 "src": "Level Up · Intermediate · lesson 5",
 "gym": "chd",
+"chords": ["Dsus2", "D", "Dsus4"],
 "rule": "Replace the 3rd to get a <span class=\"k\">sus</span> chord: sus2 = 1 2 5, sus4 = 1 4 5. Keep the 3rd and add the 2nd an octave up for <span class=\"k\">add9 = 1 3 5 9</span>.",
 "why": "With no 3rd a sus chord is neither major nor minor, so it hangs in the air and wants to move — a sus4 typically resolves down to the major 3rd. Add9 keeps the major sound and adds sparkle without the tension of a 7th.",
 "pts": [
@@ -4613,6 +4619,7 @@ const ADV=[
 "src": "Level Up · Advanced · lesson 3",
 "gym": "prg",
 "pre": "c5",
+"chords": ["Dm7", "G7", "Cmaj7"],
 "rule": "The <span class=\"k\">3rd and 7th</span> define a chord. Connect them smoothly: in a ii–V–I, the 7th of one chord falls a half step to the 3rd of the next.",
 "why": "Following guide tones makes lines sound intentional, because each chord change is a half step or no movement at all. It is the quickest way to make improvised lines outline the harmony.",
 "pts": [
@@ -5248,10 +5255,12 @@ h+='</div>';return h}
 /* Rebuild only the deep-dive block after a tuning or left-handed change, so the reference neck
    matches the live neck without resetting the lesson or the phase. */
 function refreshDeep(){if(!LID)return;const w=$('pLearn')&&$('pLearn').querySelector('.deep');if(w)w.outerHTML=renderDeep(byId(LID))}
+/* Chord shape strip for lessons that teach chords; lessons with no chords show none. */
+function lessonShapes(l){if(!l||!l.chords||!l.chords.length||!CS_READY||typeof csShapesFor!=='function')return '';return csShapesFor(l.chords,'lessonShapes','Chord shapes for this lesson')}
 function renderLearn(){const b=$('pLearn');if(!b||!LID)return;const l=byId(LID);
 b.innerHTML='<div class="rule"><h4>📏 The rule</h4><p>'+l.rule+'</p></div><div class="why"><h4>💡 Why it matters</h4><p>'+l.why+'</p></div>'+
 '<div class="pts">'+l.pts.map(p=>'<div class="pt"><b>'+p[0]+'</b><p>'+p[1]+'</p></div>').join('')+'</div>'+
-renderDeep(l)+
+lessonShapes(l)+renderDeep(l)+
 '<div class="foot"><button class="btn p" data-a="phase" data-p="watch">▶ Watch the live demo →</button><span class="sub">Condensed from '+esc(l.src)+'.</span></div>'}
 function dcfg(s){const l=byId(LID),c=Object.assign({key:0,mode:'major',labs:'notes',frets:15,tune:'std',inlays:true,lefty:st.lefty},l.demo.cfg||{});
 if(s.key!==undefined)c.key=s.key;if(s.mode)c.mode=s.mode;return c}
@@ -6329,8 +6338,14 @@ function sgGhostUpdate(){
  const pc=parseChord(p.c);if(!pc)return;
  GHOST.on=true;GHOST.root=pc.root;GHOST.qual=pc.qual;
  if(typeof drawNeck==='function')drawNeck()}
-function songDraw(){const s=SG.song;if(!s){$('sgChart').innerHTML='';return}
-$('sgChart').innerHTML=s.prog.map((p,i)=>'<div class="sgc'+(i===SG.idx&&SG.on?' now':'')+(i<SG.idx?' done':'')+'"><b>'+sgLabel(p.c)+'</b><span>'+p.b+' beats'+(SG.view!=='chords'?' · '+p.c:'')+'</span></div>').join('')}
+/* Chord shapes under the chart: chords view only, one diagram per chord in the song. */
+function sgShapes(){const e=$('sgDiagrams');if(!e)return;
+ if(SG.view!=='chords'||!SG.song||!CS_READY||typeof csShapesFor!=='function'){e.innerHTML='';e.dataset.key='';return}
+ const names=[];(SG.song.prog||[]).forEach(p=>{if(p&&p.c&&names.indexOf(p.c)<0)names.push(p.c)});
+ const key=names.join(',');if(e.dataset.key===key)return;e.dataset.key=key;
+ e.innerHTML=csShapesFor(names,'sgShapesBox','Chord shapes')}
+function songDraw(){const s=SG.song;if(!s){$('sgChart').innerHTML='';sgShapes();return}
+$('sgChart').innerHTML=s.prog.map((p,i)=>'<div class="sgc'+(i===SG.idx&&SG.on?' now':'')+(i<SG.idx?' done':'')+'"><b>'+sgLabel(p.c)+'</b><span>'+p.b+' beats'+(SG.view!=='chords'?' · '+p.c:'')+'</span></div>').join('');sgShapes()}
 function sgSched(){const c=AC;const now=(SG.follow&&SG.audio)?($('sgAudio').currentTime):c.currentTime;if(SG.next<now-.06){SG.next=now+.05;SG.step=0}
 const bpm=+($('sgBpm').value)||SG.song.bpm;
 while(SG.next<now+.12){
@@ -8707,6 +8722,8 @@ function csAutoKey(e){
  }
 }
 /* ═════ CHORD SHAPES: small fingering diagrams for the chords in a chord sheet ═════ */
+/* CS_READY is false until the shape tables below are initialized, so Song Mode can call sgShapes() safely. */
+var CS_READY=false;
 /* Open shapes first (the shapes players know), then a movable barre shape for other roots.
    Frets are low E to high e; -1 is a muted string; 0 is an open string. */
 const CS_OPEN_SHAPES={
@@ -8737,12 +8754,12 @@ function csShapeQuality(suf){
  if(/^(5|no3)$/i.test(s))return '5';
  if(/^(add9|add2|2)$/i.test(s))return 'add9';
  return null}
-function csChordShape(name){
+function csChordShape(name,forceMovable){
  const p=csSplitChord(name);if(!p||p.nc)return null;
  const pc=csRootPc(p.root);if(pc===null)return null;
  const q=csShapeQuality(p.suffix);if(!q)return null;
  let frets=null,barre=null,base=0;
- const open=CS_OPEN_SHAPES[q]&&CS_OPEN_SHAPES[q][pc];
+ const open=!forceMovable&&CS_OPEN_SHAPES[q]&&CS_OPEN_SHAPES[q][pc];
  if(open)frets=open.slice();
  else{
   const cands=[];
@@ -8789,13 +8806,24 @@ function csSheetChords(p,shift,style){
  }));
  return out;
 }
-function csDiagramsHtml(p,shift,style){
- const names=csSheetChords(p,shift,style),boxes=[];
- names.forEach(n=>{const sh=csChordShape(n);if(!sh)return;boxes.push('<div class="cs-diagram" data-chord="'+esc(n)+'">'+csChordSvg(sh)+'<b class="cs-dgname">'+esc(n)+'</b></div>')});
+function csShapesFor(list,id,label){
+ const seen={},boxes=[];
+ (list||[]).forEach(it=>{
+  const name=typeof it==='string'?it:(it&&it.name),mv=!!(it&&it.movable);
+  if(!name||seen[name])return;seen[name]=1;
+  const sh=csChordShape(name,mv);if(!sh)return;
+  boxes.push('<div class="cs-diagram" data-chord="'+esc(name)+'"'+(mv?' data-movable="1"':'')+'>'+csChordSvg(sh)+'<b class="cs-dgname">'+esc(name)+'</b></div>');
+ });
  if(!boxes.length)return '';
- return '<div class="cs-diagrams" id="csDiagrams" role="group" aria-label="Chord shapes"><span class="cs-dglabel">Chord shapes</span>'+boxes.join('')+'</div>';
+ const lb=label||'Chord shapes';
+ return '<div class="cs-diagrams" id="'+esc(id)+'" role="group" aria-label="'+esc(lb)+'"><span class="cs-dglabel">'+esc(lb)+'</span>'+boxes.join('')+'</div>';
 }
-if(typeof window!=='undefined')window.__gtdChordShapes={shape:csChordShape,svg:csChordSvg,names:csSheetChords,html:csDiagramsHtml};
+function csDiagramsHtml(p,shift,style){return csShapesFor(csSheetChords(p,shift,style),'csDiagrams','Chord shapes')}
+if(typeof window!=='undefined')window.__gtdChordShapes={shape:csChordShape,svg:csChordSvg,names:csSheetChords,html:csDiagramsHtml,shapesFor:csShapesFor};
+/* Song Mode and deep-linked lessons can run before this file, so draw their strips now that the shapes exist. */
+CS_READY=true;
+if(typeof sgShapes==='function'){try{sgShapes()}catch(e){}}
+if(typeof LID!=='undefined'&&LID&&typeof renderLearn==='function'){try{renderLearn()}catch(e){}}
 function csSheetsLoad(){
  let raw;try{raw=S.get('chordSheets',[])}catch(e){raw=[]}
  if(!Array.isArray(raw))return [];

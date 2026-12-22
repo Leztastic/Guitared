@@ -258,6 +258,7 @@ const ADV=[
 "src": "Level Up · Advanced · lesson 3",
 "gym": "prg",
 "pre": "c5",
+"chords": ["Dm7", "G7", "Cmaj7"],
 "rule": "The <span class=\"k\">3rd and 7th</span> define a chord. Connect them smoothly: in a ii–V–I, the 7th of one chord falls a half step to the 3rd of the next.",
 "why": "Following guide tones makes lines sound intentional, because each chord change is a half step or no movement at all. It is the quickest way to make improvised lines outline the harmony.",
 "pts": [

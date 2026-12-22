@@ -63,7 +63,7 @@ quiz:[{t:'mc',q:"Dorian's characteristic note is…",o:['the major 6','the b2','
 {t:'click',q:'Click the b2 of A — the phrygian colour note.',iv:1,cfg:{key:9},w:'Bb, one semitone above A. The Spanish/surf menace.'},
 {t:'ear',q:'🎧 Same tonic, one note different. Which mode?',play:9,set:'aeolian',o:['A aeolian — b6 makes it dark','A dorian — major 6 makes it funky'],a:0,w:'You heard F natural, not F#.'}],
 drills:[{id:'r5a',n:'A dorian',b:'Find the major 6 (F#) and lean on it.',notes:[57,59,60,62,64,66,67,69]}]},
-{id:'r6',e:'🧀',t:'7th Arpeggios & Substitution',src:'Rock Lead & Technique · ch.11',theory:'c5',
+{id:'r6',e:'🧀',t:'7th Arpeggios & Substitution',src:'Rock Lead & Technique · ch.11',theory:'c5',chords:['Cmaj7','Em7','G7'],
 rule:'The major scale yields four 7th types: <span class="k">maj7 · m7 · dom7 · m7b5</span>. Play a familiar arpeggio over the chord to get its extensions free: <b>Em7 over Cmaj7 = Cmaj9</b>.',
 why:'Memorising separate 9th, 11th and 13th shapes never ends. Substitution is arithmetic: play a four-note arpeggio you already know whose notes sit on top of the chord you hear. Same fingerings, richer colour.',
 pts:[['4️⃣ Four types','maj7, m7, dom7, m7b5 — five positions each.'],['🧮 Substitution','Em7/Cmaj7 = Cmaj9 · Bm7b5/G7 = G9 · Dm7/G7 = G11.'],['🎯 Resolve','Land on a chord tone when the chord changes.']],

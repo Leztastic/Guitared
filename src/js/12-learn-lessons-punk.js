@@ -1,5 +1,5 @@
 const PUNK=[
-{id:'p1',e:'⚡',t:'Power Chords & Fragments',src:'Punk Rhythm & Speed · p.9',theory:'c1',
+{id:'p1',e:'⚡',t:'Power Chords & Fragments',src:'Punk Rhythm & Speed · p.9',theory:'c1',chords:['E5','A5','D5'],
 rule:'A punk chord is a fragment: <span class="k">root + 5th</span>. A5 = A+E, E5 = E+B. Most punk lives in A and E because the open strings supply the roots.',
 why:'Two notes with no 3rd are neither major nor minor, so they stay articulate under extreme distortion where full triads turn to mud. It is also one shape moved anywhere — which is why someone can play a whole set on day one.',
 pts:[['5️⃣ Root + 5','Seven semitones apart. No 3rd means no major/minor verdict.'],['🎸 Home keys','A and E: the open 6th and 5th strings do the work.'],['🧱 One shape','Move the same fragment to any fret on any string pair.']],

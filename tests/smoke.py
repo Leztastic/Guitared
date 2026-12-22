@@ -364,6 +364,18 @@ def group_p5(p, b):
     ok('stage line follows the chord you are on',p5.evaluate("""(()=>{const g=__gtdSong,o=[];[0,3,4,11,12,19,20,23].forEach(i=>{g.SG.idx=i;g.stage();o.push(document.getElementById('sgStage').textContent.slice(0,10))});g.SG.idx=0;g.stage();return o.join('|')==='Stage 1 of|Stage 1 of|Stage 2 of|Stage 2 of|Stage 3 of|Stage 3 of|Stage 4 of|Stage 4 of'})()"""))
     ok('two different chords are required',p5.evaluate("""(()=>{const q=id=>document.getElementById(id);q('ldB').value='G';q('ldA').value='G';const before=__gtdSong.SG.song.prog.length;q('ldGo').click();const same=__gtdSong.SG.song.prog.length===before;q('ldB').value='C';return same})()"""))
     ok('chord voicing for the backing track is right (Am, G7, F, root in the bass octave)',p5.evaluate("""(()=>{const f=__gtdSong.chordNotes,a=f('Am'),g=f('G7'),F=f('F');return JSON.stringify([a,g,F])===JSON.stringify([{bass:45,notes:[57,60,64]},{bass:43,notes:[55,59,62,65]},{bass:41,notes:[53,57,60]}])&&f('nope')===null})()"""))
+    # v2.13.12: chord shape diagrams in Song Mode
+    sd=p5.evaluate("""(()=>{const g=__gtdSong,q=id=>document.getElementById(id),view=v=>q('sgView').querySelector('[data-v='+v+']').click(),names=()=>[...document.querySelectorAll('#sgDiagrams .cs-diagram')].map(x=>x.dataset.chord),out={};
+      g.open('s1');out.s1=names();out.label=(q('sgDiagrams').querySelector('.cs-dglabel')||{}).textContent;out.svg=q('sgDiagrams').querySelectorAll('svg.cs-dgsvg').length;
+      view('nashville');out.nash=names().length;out.nashTxt=q('sgDiagrams').innerHTML.length;
+      view('roman');out.roman=names().length;
+      view('chords');out.back=names();
+      g.open('s4');out.s4=names();
+      g.build('G','C',60);g.open('ladder');out.ladder=names();
+      return out})()""")
+    ok('Song Mode shows a chord shape diagram for each chord in the song',sd['s1']==['E','A','B7','C#m'] and sd['label']=='Chord shapes' and sd['svg']==4 and sd['s4']==['Dm','Bb','F','C','Gm','A7'],sd)
+    ok('Song Mode chord shapes show in Chords view only and return when switched back',sd['nash']==0 and sd['nashTxt']==0 and sd['roman']==0 and sd['back']==['E','A','B7','C#m'],sd)
+    ok('Song Mode chord shapes follow the chosen song and ladder songs show their two chords',sd['ladder']==['G','C'],sd)
     p5.evaluate("""()=>{if(!window.__gainPatched){window.__gainPatched=true;const g=AudioContext.prototype.createGain;AudioContext.prototype.createGain=function(){window.__osc++;return g.apply(this,arguments)}}}""")
     def bk(prog_bk,checked,scoring):
         return p5.evaluate("""([pbk,chk,sc])=>{const g=__gtdSong;document.getElementById('ldBk').checked=chk;g.SGS.on=sc;g.SGS.fake=false;window.__osc=0;const t=AC_T();g.backing(t,{c:'G',b:4,st:4,bk:pbk},0,100);g.SGS.on=false;return window.__osc}""".replace("AC_T()","g.now()+0.05"),[prog_bk,checked,scoring])
@@ -812,7 +824,7 @@ G  Cxyz  Am"""
     ok('Chords: layout fits and wraps in a small window',fit['sw']<=fit['vw']+2 and fit['lw'] and fit['rw'],fit)
     p13.set_viewport_size({'width':1100,'height':850});p13.wait_for_timeout(100)
     p13.click('#csPlus');p13.wait_for_timeout(150)
-    tr=p13.evaluate("()=>({stat:document.getElementById('csShift').textContent,bold:[...document.querySelectorAll('.cs-lyricline .cs-chord')].map(x=>x.textContent),big:[...document.querySelectorAll('.cs-bigchord')].map(x=>x.textContent),odd:[...document.querySelectorAll('.cs-odd')].map(x=>x.textContent),dg:[...document.querySelectorAll('.cs-diagram')].map(x=>x.dataset.chord)})")
+    tr=p13.evaluate("()=>({stat:document.getElementById('csShift').textContent,bold:[...document.querySelectorAll('.cs-lyricline .cs-chord')].map(x=>x.textContent),big:[...document.querySelectorAll('.cs-bigchord')].map(x=>x.textContent),odd:[...document.querySelectorAll('.cs-odd')].map(x=>x.textContent),dg:[...document.querySelectorAll('#csDiagrams .cs-diagram')].map(x=>x.dataset.chord)})")
     ok('Chords: +1 transposes every chord with sharps and shows new key and capo note',tr['stat'].startswith('Transposed +1') and 'New key: G#' in tr['stat'] and 'Capo note: 2 → 3' in tr['stat'] and tr['bold']==['G#','C#add9','A#m','D#m7','G#/C','C#sus4','Gm','B'] and tr['big']==['G#','C#','A#m','F#','G#','Cxyz','A#m'],tr)
     ok('Chords: chord shapes follow transposition and keep one diagram per chord',tr['dg']==['G#','C#add9','A#m','D#m7','G#/C','C#sus4','Gm','B','C#','F#'],tr['dg'])
     ok('Chords: odd chord names stay unchanged when transposing',tr['odd']==['Cxyz'],tr['odd'])
@@ -955,6 +967,22 @@ Key: Bb
     k7=p13.evaluate("()=>({on:__gtdChords.auto().on,val:document.getElementById('csInput').value,mt:document.getElementById('mtog').textContent.indexOf('Stop')>=0})")
     ok('Chords: Space in the chord box types a space and does not start auto-scroll',not k7['on'] and k7['val']=='hello ' and not k7['mt'],k7)
     p13.evaluate("()=>document.getElementById('csInput').blur()")
+    # v2.13.12: chord shape diagrams in lessons
+    ls={}
+    for lid in ['c1','c2','p1','c5','c6','r6','i5','a3','r1']:
+        p13.evaluate("(id)=>{location.hash='#studio/'+id}",lid);p13.wait_for_timeout(240)
+        ls[lid]=p13.evaluate("""()=>{const d=document.getElementById('lessonShapes');return d?{names:[...d.querySelectorAll('.cs-diagram')].map(x=>x.dataset.chord),mv:[...d.querySelectorAll('.cs-diagram[data-movable]')].map(x=>x.dataset.chord),label:d.querySelector('.cs-dglabel').textContent,svg:d.querySelectorAll('svg.cs-dgsvg').length,inLearn:!!document.querySelector('#pLearn #lessonShapes')}:null}""")
+    p13.evaluate("()=>{const b=document.querySelector('[data-a=stu-close]');if(b)b.click()}");p13.wait_for_timeout(120)
+    ok('Lessons: chord lessons show a chord shape strip for the chords they teach',ls['c1'] and ls['c1']['names']==['E','A','D','G','C','Em','Am'] and ls['c5']['names']==['C','Dm','Em','F','G','Am'] and ls['c6']['names']==['G','C','D'] and ls['r6']['names']==['Cmaj7','Em7','G7'] and ls['p1']['names']==['E5','A5','D5'] and ls['i5']['names']==['Dsus2','D','Dsus4'] and ls['a3']['names']==['Dm7','G7','Cmaj7'],ls)
+    ok('Lessons: the barre lesson forces movable barre shapes and other lessons keep open shapes',ls['c2'] and ls['c2']['names']==['F','G','A','Bb','C'] and ls['c2']['mv']==['F','G','A','Bb','C'] and ls['c1']['mv']==[] and all(x['label']=='Chord shapes for this lesson' and x['inLearn'] and x['svg']==len(x['names']) for k,x in ls.items() if x),ls)
+    hold=p13.evaluate("""(()=>{const g=__gtdChordShapes.shape;return {open:g('G'),mov:g('G',true),barre:['F','G','A','Bb','C'].map(n=>{const s=g(n,true);return !!(s&&s.barre&&s.start>0)})}})()""")
+    ok('Lessons: movable shapes use a barre and the start fret',hold['open']['barre'] is None and hold['open']['frets']==[3,2,0,0,0,3] and hold['mov']['barre']=={'from':0,'to':5,'fret':3} and hold['mov']['start']==3 and all(hold['barre']),hold)
+    ok('Lessons: lessons with no chords show no chord shape strip',ls['r1'] is None,ls.get('r1'))
+    c13b=b.new_context(viewport={'width':1100,'height':850});c13b.add_init_script("localStorage.setItem('guitared_onboard','true');localStorage.setItem('guitared_fwon','false');")
+    p13b=c13b.new_page();e13b=[];p13b.on('pageerror',lambda e:e13b.append(str(e)));p13b.goto(U+'#studio/c1/learn');p13b.wait_for_timeout(900)
+    dl13=p13b.evaluate("""()=>{const d=document.getElementById('lessonShapes');return {names:d?[...d.querySelectorAll('.cs-diagram')].map(x=>x.dataset.chord):null,rule:document.querySelectorAll('#pLearn .rule').length}}""")
+    ok('Lessons: a deep link that opens a chord lesson at load still shows its chord shapes',dl13['names']==['E','A','D','G','C','Em','Am'] and dl13['rule']==1 and not e13b,(dl13,e13b))
+    c13b.close()
     ok('Chords: no JS errors in the chord sheet reader',not e13,e13)
     c13.close()
 

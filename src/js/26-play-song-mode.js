@@ -34,8 +34,14 @@ function sgGhostUpdate(){
  const pc=parseChord(p.c);if(!pc)return;
  GHOST.on=true;GHOST.root=pc.root;GHOST.qual=pc.qual;
  if(typeof drawNeck==='function')drawNeck()}
-function songDraw(){const s=SG.song;if(!s){$('sgChart').innerHTML='';return}
-$('sgChart').innerHTML=s.prog.map((p,i)=>'<div class="sgc'+(i===SG.idx&&SG.on?' now':'')+(i<SG.idx?' done':'')+'"><b>'+sgLabel(p.c)+'</b><span>'+p.b+' beats'+(SG.view!=='chords'?' · '+p.c:'')+'</span></div>').join('')}
+/* Chord shapes under the chart: chords view only, one diagram per chord in the song. */
+function sgShapes(){const e=$('sgDiagrams');if(!e)return;
+ if(SG.view!=='chords'||!SG.song||!CS_READY||typeof csShapesFor!=='function'){e.innerHTML='';e.dataset.key='';return}
+ const names=[];(SG.song.prog||[]).forEach(p=>{if(p&&p.c&&names.indexOf(p.c)<0)names.push(p.c)});
+ const key=names.join(',');if(e.dataset.key===key)return;e.dataset.key=key;
+ e.innerHTML=csShapesFor(names,'sgShapesBox','Chord shapes')}
+function songDraw(){const s=SG.song;if(!s){$('sgChart').innerHTML='';sgShapes();return}
+$('sgChart').innerHTML=s.prog.map((p,i)=>'<div class="sgc'+(i===SG.idx&&SG.on?' now':'')+(i<SG.idx?' done':'')+'"><b>'+sgLabel(p.c)+'</b><span>'+p.b+' beats'+(SG.view!=='chords'?' · '+p.c:'')+'</span></div>').join('');sgShapes()}
 function sgSched(){const c=AC;const now=(SG.follow&&SG.audio)?($('sgAudio').currentTime):c.currentTime;if(SG.next<now-.06){SG.next=now+.05;SG.step=0}
 const bpm=+($('sgBpm').value)||SG.song.bpm;
 while(SG.next<now+.12){

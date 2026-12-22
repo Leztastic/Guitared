@@ -52,10 +52,12 @@ h+='</div>';return h}
 /* Rebuild only the deep-dive block after a tuning or left-handed change, so the reference neck
    matches the live neck without resetting the lesson or the phase. */
 function refreshDeep(){if(!LID)return;const w=$('pLearn')&&$('pLearn').querySelector('.deep');if(w)w.outerHTML=renderDeep(byId(LID))}
+/* Chord shape strip for lessons that teach chords; lessons with no chords show none. */
+function lessonShapes(l){if(!l||!l.chords||!l.chords.length||!CS_READY||typeof csShapesFor!=='function')return '';return csShapesFor(l.chords,'lessonShapes','Chord shapes for this lesson')}
 function renderLearn(){const b=$('pLearn');if(!b||!LID)return;const l=byId(LID);
 b.innerHTML='<div class="rule"><h4>📏 The rule</h4><p>'+l.rule+'</p></div><div class="why"><h4>💡 Why it matters</h4><p>'+l.why+'</p></div>'+
 '<div class="pts">'+l.pts.map(p=>'<div class="pt"><b>'+p[0]+'</b><p>'+p[1]+'</p></div>').join('')+'</div>'+
-renderDeep(l)+
+lessonShapes(l)+renderDeep(l)+
 '<div class="foot"><button class="btn p" data-a="phase" data-p="watch">▶ Watch the live demo →</button><span class="sub">Condensed from '+esc(l.src)+'.</span></div>'}
 function dcfg(s){const l=byId(LID),c=Object.assign({key:0,mode:'major',labs:'notes',frets:15,tune:'std',inlays:true,lefty:st.lefty},l.demo.cfg||{});
 if(s.key!==undefined)c.key=s.key;if(s.mode)c.mode=s.mode;return c}

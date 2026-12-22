@@ -1,4 +1,6 @@
 /* ═════ CHORD SHAPES: small fingering diagrams for the chords in a chord sheet ═════ */
+/* CS_READY is false until the shape tables below are initialized, so Song Mode can call sgShapes() safely. */
+var CS_READY=false;
 /* Open shapes first (the shapes players know), then a movable barre shape for other roots.
    Frets are low E to high e; -1 is a muted string; 0 is an open string. */
 const CS_OPEN_SHAPES={
@@ -29,12 +31,12 @@ function csShapeQuality(suf){
  if(/^(5|no3)$/i.test(s))return '5';
  if(/^(add9|add2|2)$/i.test(s))return 'add9';
  return null}
-function csChordShape(name){
+function csChordShape(name,forceMovable){
  const p=csSplitChord(name);if(!p||p.nc)return null;
  const pc=csRootPc(p.root);if(pc===null)return null;
  const q=csShapeQuality(p.suffix);if(!q)return null;
  let frets=null,barre=null,base=0;
- const open=CS_OPEN_SHAPES[q]&&CS_OPEN_SHAPES[q][pc];
+ const open=!forceMovable&&CS_OPEN_SHAPES[q]&&CS_OPEN_SHAPES[q][pc];
  if(open)frets=open.slice();
  else{
   const cands=[];
@@ -81,10 +83,21 @@ function csSheetChords(p,shift,style){
  }));
  return out;
 }
-function csDiagramsHtml(p,shift,style){
- const names=csSheetChords(p,shift,style),boxes=[];
- names.forEach(n=>{const sh=csChordShape(n);if(!sh)return;boxes.push('<div class="cs-diagram" data-chord="'+esc(n)+'">'+csChordSvg(sh)+'<b class="cs-dgname">'+esc(n)+'</b></div>')});
+function csShapesFor(list,id,label){
+ const seen={},boxes=[];
+ (list||[]).forEach(it=>{
+  const name=typeof it==='string'?it:(it&&it.name),mv=!!(it&&it.movable);
+  if(!name||seen[name])return;seen[name]=1;
+  const sh=csChordShape(name,mv);if(!sh)return;
+  boxes.push('<div class="cs-diagram" data-chord="'+esc(name)+'"'+(mv?' data-movable="1"':'')+'>'+csChordSvg(sh)+'<b class="cs-dgname">'+esc(name)+'</b></div>');
+ });
  if(!boxes.length)return '';
- return '<div class="cs-diagrams" id="csDiagrams" role="group" aria-label="Chord shapes"><span class="cs-dglabel">Chord shapes</span>'+boxes.join('')+'</div>';
+ const lb=label||'Chord shapes';
+ return '<div class="cs-diagrams" id="'+esc(id)+'" role="group" aria-label="'+esc(lb)+'"><span class="cs-dglabel">'+esc(lb)+'</span>'+boxes.join('')+'</div>';
 }
-if(typeof window!=='undefined')window.__gtdChordShapes={shape:csChordShape,svg:csChordSvg,names:csSheetChords,html:csDiagramsHtml};
+function csDiagramsHtml(p,shift,style){return csShapesFor(csSheetChords(p,shift,style),'csDiagrams','Chord shapes')}
+if(typeof window!=='undefined')window.__gtdChordShapes={shape:csChordShape,svg:csChordSvg,names:csSheetChords,html:csDiagramsHtml,shapesFor:csShapesFor};
+/* Song Mode and deep-linked lessons can run before this file, so draw their strips now that the shapes exist. */
+CS_READY=true;
+if(typeof sgShapes==='function'){try{sgShapes()}catch(e){}}
+if(typeof LID!=='undefined'&&LID&&typeof renderLearn==='function'){try{renderLearn()}catch(e){}}

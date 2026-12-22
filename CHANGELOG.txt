@@ -23,6 +23,14 @@ WHAT'S NEW IN 2.13.12
 - Tests: smoke checks cover the Amp tuner with a fake 110 Hz input, the reverb and echo controls and saved
   values, the Amp click and song buttons, and the chord diagrams with open shapes, barre fallback and transposed
   names.
+- Song Mode chord shapes: a Chord shapes strip under the song chart shows a small fingering diagram for each
+  chord in the song. It shows in the Chords view and hides in the Nashville and Roman views. A switch ladder song
+  shows its two chords.
+- Lesson chord shapes: chord lessons show a Chord shapes strip for the chords they teach. Open-chord and 7th
+  lessons use open shapes. The barre chord lesson forces the movable barre shapes for F, G, A, Bb and C and shows
+  the start fret. Lessons without chords show no strip.
+- Tests: smoke checks cover the Song Mode chord strip (Chords view, hidden in Nashville and Roman, ladder songs)
+  and the lesson chord strips (open shapes, forced barre shapes, lessons with no chords).
 - One "Your first steps" card replaces the Start here card, the First 3 wins checklist and the top of the
   Continue your session card for new players. It gives five short steps in order: 1. Tune up (reference tones,
   no mic or cable needed), 2. Count the beat, 3. First notes (Lesson 1), 4. First chord (Power chords),
