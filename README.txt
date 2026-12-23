@@ -123,7 +123,9 @@ PLAY
   for the current bar and the bar number. Close it with the same button or its own X; closing stops tab playback.
 - Play along with a song: load a local audio file (MP3, M4A, WAV, OGG, FLAC) in the Play tab. Play/pause, restart,
   time readout, speed 50–120% with pitch kept, A-B loop with optional bar snap, one-bar count-in, separate song volume
-  and mute. It remembers speed, volume, loop, count-in and the last file name only; the audio never leaves the device.
+  and mute. A seek bar jumps to any spot in the song. The A–B loop points and the tapped tempo are saved for each
+  song, so they come back when you load the same file again. It remembers speed, volume, loop, count-in, the last
+  file name, and each song's loop points and tapped tempo only; the audio never leaves the device.
 
 CHORDS
 - Chord sheet reader: open the Chords tab, paste chords above lyrics or chord-only lines, and press "Show chord sheet".

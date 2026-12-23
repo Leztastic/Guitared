@@ -14,6 +14,9 @@
 <span class="sub" id="spStatus" aria-live="polite"></span>
 </div>
 <div class="sprow">
+<input type="range" id="spSeek" min="0" max="1000" step="1" value="0" aria-label="Song position — drag to jump">
+</div>
+<div class="sprow">
 <span class="sub">Speed</span><input type="range" id="spSpeed" min="50" max="120" step="5" value="100" aria-label="Playback speed"><u class="spval" id="spSpeedV">100%</u>
 <span class="sub">Volume</span><input type="range" id="spVol" min="0" max="100" step="1" value="100" aria-label="Song volume"><u class="spval" id="spVolV">100%</u>
 <button class="btn s" id="spMute" type="button" aria-pressed="false">🔊 Mute</button>
@@ -32,6 +35,6 @@
 <span class="sub" id="spBpm">Tap 4+ times for the bar grid</span>
 </div>
 <p class="spwarn" id="spCiWarn" role="status" hidden></p>
-<p class="sub spnote">Private: the song plays from this device and is never uploaded. Only speed, volume, loop, count-in and the last file name are remembered.</p>
+<p class="sub spnote">Private: the song plays from this device and is never uploaded. Only speed, volume, loop, count-in, the last file name, and the loop points and tapped tempo for each song are remembered.</p>
 </div>
 </details>

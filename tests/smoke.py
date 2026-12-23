@@ -466,6 +466,21 @@ def group_p6(p, b):
         time.sleep(0.02)
     lp=p7.evaluate("(()=>{const a=document.getElementById('spAudio');const r={t:a.currentTime,paused:a.paused,seek:window.__spLoop};a.pause();return r})()")
     ok('song player: a loop from A to B jumps back to A',('A 0:00.2' in lt and 'B 0:00.6' in lt and bool(lp['seek']) and not lp['seek']['paused'] and abs(lp['seek']['t']-0.2)<0.05 and not lp['paused'] and 0.15<=lp['t']<0.65),(lt,lp))
+    # seek bar jump
+    p7.evaluate("()=>{const s=document.getElementById('spSeek');s.value='750';s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}))}");p7.wait_for_timeout(250)
+    sk=p7.evaluate("(()=>{const a=document.getElementById('spAudio');const s=document.getElementById('spSeek');return {has:!!s,max:s&&s.max,t:a.currentTime,time:document.getElementById('spTime').textContent}})()")
+    ok('song player: seek bar jumps to a spot and updates the time',sk['has'] and sk['max']=='1000' and abs(sk['t']-1.5)<0.15 and sk['time'].startswith('0:01'),sk)
+    p7.evaluate("()=>{const a=document.getElementById('spAudio');a.currentTime=0.2}")
+    # tap tempo 4 times, then reload and load the same song again
+    for _ in range(4):
+        p7.click('#spTap');p7.wait_for_timeout(430)
+    tp=p7.evaluate("({bpm:__gtdSongplay.state.tapBpm,txt:document.getElementById('spBpm').textContent,sv:JSON.parse(localStorage.getItem('guitared_songplay')||'null')})")
+    ok('song player: tap tempo sets the BPM and is saved with the song',120<=tp['bpm']<=150 and ('Tap tempo: '+str(tp['bpm'])+' BPM') in tp['txt'] and bool(tp['sv']) and tp['sv'].get('songs',{}).get('gtd_silent.wav',{}).get('tap')==tp['bpm'] and abs(tp['sv']['songs']['gtd_silent.wav'].get('a',-1)-0.2)<0.001,(tp,tp.get('sv')))
+    p7.reload();p7.wait_for_timeout(900)
+    p7.click('#tab-play');p7.wait_for_timeout(200);p7.evaluate("document.getElementById('songplay').open=true")
+    p7.locator('#spFile').set_input_files(os.path.join(tempfile.gettempdir(),'gtd_silent.wav'));p7.wait_for_timeout(600)
+    rs=p7.evaluate("({loop:document.getElementById('spLoopTxt').textContent,loopOn:document.getElementById('spLoop').checked,bpm:__gtdSongplay.state.tapBpm,bpmTxt:document.getElementById('spBpm').textContent,tapBtn:document.getElementById('spTap').textContent,seekOn:!!document.getElementById('spSeek')})")
+    ok('song player: loop points, loop switch and tapped tempo come back after a reload',('A 0:00.2' in rs['loop'] and 'B 0:00.6' in rs['loop'] and rs['loopOn'] and tp['bpm']<=rs['bpm']<=tp['bpm'] and ('Tap tempo: '+str(rs['bpm'])+' BPM') in rs['bpmTxt'] and rs['tapBtn']=='👆 Tap' and rs['seekOn']),rs)
     c7.close()
     ok('no JS errors in the regression checks',not e6 and not e7,e6+e7)
     c6.close()

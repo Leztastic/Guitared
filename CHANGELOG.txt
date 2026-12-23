@@ -3,6 +3,11 @@ GUITARED — CHANGELOG
 
 WHAT'S NEW IN 2.13.12
 =====================
+- Play tab song player: a seek bar under the Play and Restart buttons jumps to any spot in the song.
+  Drag the bar or use the arrow keys; the time readout follows while you drag. The A–B loop points and the tapped
+  tempo are now remembered for each song (by file name, up to 30 songs). Load the same file again and its loop
+  points and tap tempo come back.
+- Tests: smoke checks cover the seek bar jump and the saved loop points and tapped tempo after a reload.
 - Amp tab tuner: a small tuner sits under the input level meter. While the Amp is live it shows the note,
   cents, the closest string and "In tune", "Tune up" or "Tune down". It uses its own pitch reading, so you can
   tune without stopping the amp.
