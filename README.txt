@@ -209,3 +209,4 @@ tests/          smoke.py, fuzz.py, tab_snapshot.json
 tools/          release.py, release-check.py, build.py and helper scripts
 RELEASING.md    version bump and release steps
 CHANGELOG.txt   what changed in each version
+docs/           reference notes for later work (fretflip-useful.md, lessons-variation-brainstorm.md)
