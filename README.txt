@@ -135,7 +135,8 @@ CHORDS
 - Transpose with −1, +1 and Original. The status line shows the new key and any capo note; odd chord names stay as
   plain text and are left unchanged.
 - Saved chord sheets: pasted sheets save automatically in this browser. Pick one from Saved chord sheets or delete it.
-  A Title: line (or the first header line) names the sheet.
+  A Title: line (or the first header line) names the sheet. A search box under the label shows only sheets whose
+  title matches as you type, and the sort list sets Newest first, Oldest first, Title A–Z or Title Z–A.
 - Auto-scroll: a Start/Stop button with Slow, Medium and Fast speeds scrolls the chord sheet by itself for hands-free
   playing. A status line shows Scrolling, Paused while you hover, or Reached the end. It pauses while the pointer rests
   on the sheet and resumes when the pointer leaves. It stops at the end, when you show, load or change a sheet, and

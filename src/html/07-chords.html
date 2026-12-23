@@ -14,6 +14,10 @@
 </div>
 <div class="cssaved" data-opt>
 <label class="sub" for="csSaved">Saved chord sheets</label>
+<div class="cssrch">
+<input type="search" id="csSearch" placeholder="Search saved sheets" aria-label="Search saved chord sheets" autocomplete="off" spellcheck="false">
+<select id="csSort" aria-label="Sort saved chord sheets" title="Sort saved chord sheets"><option value="recent" selected>Newest first</option><option value="oldest">Oldest first</option><option value="az">Title A–Z</option><option value="za">Title Z–A</option></select>
+</div>
 <select id="csSaved" aria-label="Saved chord sheets"><option value="">— no saved sheets —</option></select>
 <div class="io"><button class="btn s" id="csDelete" type="button" disabled>🗑 Delete saved sheet</button></div>
 <p class="sub" id="csSavedNote" style="margin:6px 0 0">Saved sheets stay in this browser between visits.</p>

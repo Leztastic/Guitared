@@ -44,6 +44,13 @@ WHAT'S NEW IN 2.13.12
   sound engine is plainer.
 - Tests: smoke checks cover the 5-step card, the tick order, the tour link, hiding and reopening the card,
   the all-done state and the hero wording.
+- Chords tab saved sheets: a search box and a sort list sit above the saved chord sheet picker. Type in the
+  search box to show only saved sheets whose title matches; the line under the picker says how many match.
+  The sort list has Newest first, Oldest first, Title A–Z and Title Z–A. Saving a sheet clears the search so
+  the new sheet shows and is picked. Picking and Deleting work on the shown list, and the saved file order
+  does not change.
+- Tests: smoke checks cover the saved sheet search, the no-match message, all four sort orders, the saved
+  order in storage after sorting, and saving a sheet while a search is active.
 - Service-worker cache bumped to guitared-v2.13.12.
 
 WHAT'S NEW IN 2.13.11

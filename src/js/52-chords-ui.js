@@ -30,14 +30,31 @@ function chordSheetDelete(id){
  CS.sheets.splice(i,1);S.set('chordSheets',CS.sheets);return true;
 }
 function csMsg(text,cls){const el=$('csMsg');if(!el)return;el.textContent=text||'';el.className='sub'+(cls==='bad'?' csbad':cls==='ok'?' csok':cls==='warn'?' cswarn':'')}
+const CS_SORTS={recent:'Newest first',oldest:'Oldest first',az:'Title A–Z',za:'Title Z–A'};
+function csSavedQuery(){
+ const el=$('csSearch'),sv=$('csSort');
+ return {q:el?String(el.value||'').trim():'',sort:sv&&sv.value in CS_SORTS?sv.value:'recent'};
+}
+function csSavedList(){
+ const v=csSavedQuery(),needle=v.q.toLowerCase();
+ let rows=CS.sheets.map((s,i)=>({s:s,i:i}));
+ if(needle)rows=rows.filter(r=>r.s.title.toLowerCase().indexOf(needle)>=0);
+ if(v.sort==='az'||v.sort==='za'){
+  const dir=v.sort==='az'?1:-1;
+  rows.sort((a,b)=>dir*a.s.title.localeCompare(b.s.title,undefined,{sensitivity:'base'})||(a.i-b.i));
+ }else if(v.sort==='oldest')rows.reverse();
+ return rows.map(r=>r.s);
+}
 function csRefreshSaved(selId){
  const sel=$('csSaved');if(!sel)return;
  while(sel.firstChild)sel.removeChild(sel.firstChild);
- const o0=document.createElement('option');o0.value='';o0.textContent=CS.sheets.length?'— pick a saved sheet —':'— no saved sheets —';sel.appendChild(o0);
- CS.sheets.forEach(s=>{const o=document.createElement('option');o.value=s.id;o.textContent=s.title;sel.appendChild(o)});
- sel.value=selId&&CS.sheets.some(s=>s.id===selId)?selId:'';
+ const v=csSavedQuery(),list=csSavedList();
+ const o0=document.createElement('option');o0.value='';o0.textContent=!CS.sheets.length?'— no saved sheets —':!list.length?'— no sheets match —':'— pick a saved sheet —';sel.appendChild(o0);
+ list.forEach(s=>{const o=document.createElement('option');o.value=s.id;o.textContent=s.title;sel.appendChild(o)});
+ sel.value=selId&&list.some(s=>s.id===selId)?selId:'';
  const del=$('csDelete');if(del)del.disabled=!sel.value;
- const note=$('csSavedNote');if(note)note.textContent=CS.sheets.length?CS.sheets.length+' saved on this device. Pick one to load it.':'Saved sheets stay in this browser between visits.';
+ const note=$('csSavedNote');
+ if(note)note.textContent=!CS.sheets.length?'Saved sheets stay in this browser between visits.':!v.q?CS.sheets.length+' saved on this device. Pick one to load it.':list.length?list.length+' of '+CS.sheets.length+' saved sheets match “'+v.q+'”.':'No saved sheets match “'+v.q+'”.';
 }
 function csChordHtml(c,shift,style){
  const disp=c.odd?c.tok:csTransposeChord(c.tok,shift,style);
@@ -103,7 +120,7 @@ function csShowText(text,save){
  if(!p.blocks.length||p.error){CS.parsed=null;csRender();csMsg(p.error||'No chord sheet content found. Paste chords and lyrics, or a chord-only line.','bad');return {ok:false,error:'empty'}}
  CS.parsed=p;CS.shift=0;CS.accStyle=p.accStyle;
  let rec=null,saved=true;
- if(save){const sr=chordSaveSheet(p.title||'Untitled chord sheet',text,p.time);rec=sr.rec;saved=sr.ok;CS.cur=rec.id;csRefreshSaved(rec.id)}
+ if(save){const srch=$('csSearch');if(srch)srch.value='';const sr=chordSaveSheet(p.title||'Untitled chord sheet',text,p.time);rec=sr.rec;saved=sr.ok;CS.cur=rec.id;csRefreshSaved(rec.id)}
  csRender();
  if(!p.chords)csMsg('No chord names found — showing this sheet as plain text.',saved?'warn':'bad');
  else if(saved)csMsg('Chord sheet ready · Saved as “'+(p.title||'Untitled chord sheet')+'”','ok');
@@ -122,7 +139,7 @@ function csLoadSheet(id){
 function csTranspose(d){if(!CS.parsed)return;CS.shift=Math.max(-11,Math.min(11,CS.shift+d));csRender()}
 function csInit(){
  CS.sheets=csSheetsLoad();
- const show=$('csShow'),save=$('csSave'),minus=$('csMinus'),plus=$('csPlus'),orig=$('csOrig'),sel=$('csSaved'),del=$('csDelete'),input=$('csInput');
+ const show=$('csShow'),save=$('csSave'),minus=$('csMinus'),plus=$('csPlus'),orig=$('csOrig'),sel=$('csSaved'),del=$('csDelete'),input=$('csInput'),srch=$('csSearch'),sort=$('csSort');
  if(show)show.onclick=()=>{try{csShowText(input?input.value:'',true)}catch(e){csMsg('Could not show that chord sheet: '+String(e&&e.message||e),'bad')}};
  if(save)save.onclick=()=>{try{csShowText(input?input.value:'',true)}catch(e){csMsg('Could not save that chord sheet: '+String(e&&e.message||e),'bad')}};
  if(minus)minus.onclick=()=>csTranspose(-1);
@@ -137,6 +154,8 @@ function csInit(){
   outEl.addEventListener('pointerleave',()=>{CSA.hover=false;if(CSA.on){CSA.paused=false;CSA.last=0;csAutoUpdate()}});
  }
  if(sel)sel.onchange=()=>{const id=sel.value;csRefreshSaved(id);if(id)csLoadSheet(id);else csMsg('Pick a saved sheet to load it.','')};
+ if(srch)srch.oninput=()=>csRefreshSaved(sel?sel.value:'');
+ if(sort)sort.onchange=()=>csRefreshSaved(sel?sel.value:'');
  if(del)del.onclick=()=>{const id=sel?sel.value:'';if(!id)return;const sh=CS.sheets.find(s=>s.id===id);if(!sh)return;chordSheetDelete(id);if(CS.cur===id){CS.cur='';CS.parsed=null;CS.shift=0;if(input)input.value='';csRender();csRefreshSaved('')}else csRefreshSaved('');csMsg('Deleted saved chord sheet: “'+sh.title+'”','');try{toast('🗑 Deleted chord sheet: '+sh.title,'ok')}catch(e){}};
  csRefreshSaved('');
  csRender();

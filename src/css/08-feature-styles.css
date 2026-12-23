@@ -8,6 +8,9 @@
 .csinput{min-height:150px;font-family:var(--m);font-size:12px;line-height:1.5}
 .cssaved{background:var(--sf2);border:1px solid var(--ln);border-radius:11px;padding:10px}
 .cssaved select{width:100%;margin-top:4px}
+.cssrch{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.cssrch input{flex:1 1 120px;min-width:0;padding:5px 8px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--tabink);font:inherit;font-size:12px}
+.cssrch select{flex:1 1 118px;width:auto;margin-top:0;min-width:0}
 .cssaved .io{margin-top:8px}
 .csview{background:var(--tab);border:1px solid var(--tabln);border-radius:13px;padding:14px;margin-top:11px;overflow:hidden}
 .csviewhead{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:9px}

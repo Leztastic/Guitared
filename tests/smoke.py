@@ -967,6 +967,34 @@ Key: Bb
     k7=p13.evaluate("()=>({on:__gtdChords.auto().on,val:document.getElementById('csInput').value,mt:document.getElementById('mtog').textContent.indexOf('Stop')>=0})")
     ok('Chords: Space in the chord box types a space and does not start auto-scroll',not k7['on'] and k7['val']=='hello ' and not k7['mt'],k7)
     p13.evaluate("()=>document.getElementById('csInput').blur()")
+    # v2.13.12: saved chord sheet search and sort
+    sv0=p13.evaluate("""()=>({search:!!document.getElementById('csSearch'),sort:!!document.getElementById('csSort'),sorts:[...document.querySelectorAll('#csSort option')].map(o=>[o.value,o.textContent]),sortVal:document.getElementById('csSort').value,opts:[...document.getElementById('csSaved').options].map(o=>o.textContent)})""")
+    ok('Chords: saved sheets have a search box and a sort list with four orders',sv0['search'] and sv0['sort'] and sv0['sorts']==[['recent','Newest first'],['oldest','Oldest first'],['az','Title A–Z'],['za','Title Z–A']] and sv0['sortVal']=='recent' and sv0['opts']==['— pick a saved sheet —','Six Eight','Inline Song','Smoke Chords'],sv0)
+    p13.fill('#csSearch','zzz');p13.wait_for_timeout(150)
+    s0=p13.evaluate("()=>({opts:[...document.getElementById('csSaved').options].map(o=>o.textContent),note:document.getElementById('csSavedNote').textContent,del:document.getElementById('csDelete').disabled,sel:document.getElementById('csSaved').value,title:document.getElementById('csTitle').textContent})")
+    ok('Chords: a search with no match shows the no-match line, resets the picker and keeps the shown sheet',s0['opts']==['— no sheets match —'] and 'No saved sheets match' in s0['note'] and s0['del'] and s0['sel']=='' and s0['title']=='Long Song 2',s0)
+    p13.fill('#csSearch','SONG');p13.wait_for_timeout(150)
+    s1=p13.evaluate("()=>({opts:[...document.getElementById('csSaved').options].map(o=>o.textContent),note:document.getElementById('csSavedNote').textContent})")
+    ok('Chords: search matches titles without case and takes no spaces at the ends',s1['opts']==['— pick a saved sheet —','Inline Song'] and '1 of 3 saved sheets match' in s1['note'],s1)
+    p13.fill('#csSearch','');p13.wait_for_timeout(120)
+    orders={}
+    for v in ['az','za','oldest','recent']:
+        p13.select_option('#csSort',v);p13.wait_for_timeout(120)
+        orders[v]=p13.evaluate("()=>({opts:[...document.getElementById('csSaved').options].map(o=>o.textContent).slice(1),stored:JSON.parse(localStorage.getItem('guitared_chordSheets')||'[]').map(s=>s.title),sel:document.getElementById('csSaved').value})")
+    ok('Chords: sort list orders saved sheets by title and age without changing the saved order',orders['az']['opts']==['Inline Song','Six Eight','Smoke Chords'] and orders['za']['opts']==['Smoke Chords','Six Eight','Inline Song'] and orders['oldest']['opts']==['Smoke Chords','Inline Song','Six Eight'] and orders['recent']['opts']==['Six Eight','Inline Song','Smoke Chords'] and all(x['stored']==['Six Eight','Inline Song','Smoke Chords'] for x in orders.values()),orders)
+    p13.fill('#csSearch','smoke');p13.wait_for_timeout(150)
+    sm=p13.evaluate("()=>({opts:[...document.getElementById('csSaved').options].map(o=>o.textContent),note:document.getElementById('csSavedNote').textContent})")
+    ok('Chords: search shows only matching saved sheets and says how many match',sm['opts']==['— pick a saved sheet —','Smoke Chords'] and '1 of 3 saved sheets match' in sm['note'],sm)
+    p13.select_option('#csSaved',label='Smoke Chords');p13.wait_for_timeout(200)
+    lp=p13.evaluate("()=>({title:document.getElementById('csTitle').textContent,sel:document.getElementById('csSaved').value})")
+    ok('Chords: a sheet picked from the search results loads',lp['title']=='Smoke Chords' and lp['sel']!='',lp)
+    p13.fill('#csInput',chr(10).join(['Title: Search Saved','','[Verse]','G  C  Am  F']));p13.click('#csSave');p13.wait_for_timeout(250)
+    newsv=p13.evaluate("()=>({q:document.getElementById('csSearch').value,opts:[...document.getElementById('csSaved').options].map(o=>o.textContent),sel:document.getElementById('csSaved').value,note:document.getElementById('csSavedNote').textContent,title:document.getElementById('csTitle').textContent,saved:JSON.parse(localStorage.getItem('guitared_chordSheets')||'[]').map(s=>s.title)})")
+    ok('Chords: saving a sheet clears the search so the new sheet shows and is picked',newsv['q']=='' and newsv['opts']==['— pick a saved sheet —','Search Saved','Six Eight','Inline Song','Smoke Chords'] and newsv['sel']!='' and newsv['title']=='Search Saved' and '4 saved on this device' in newsv['note'] and newsv['saved']==['Search Saved','Six Eight','Inline Song','Smoke Chords'],newsv)
+    p13.set_viewport_size({'width':390,'height':844});p13.wait_for_timeout(150)
+    sf=p13.evaluate("()=>{const b=document.querySelector('.cssaved'),s=document.getElementById('csSearch');return {bw:b.clientWidth,bs:b.scrollWidth,sw:s.clientWidth}}")
+    ok('Chords: saved sheet search and sort fit in a small window',sf['bs']<=sf['bw']+2 and sf['sw']>60,sf)
+    p13.set_viewport_size({'width':1100,'height':850});p13.wait_for_timeout(100)
     # v2.13.12: chord shape diagrams in lessons
     ls={}
     for lid in ['c1','c2','p1','c5','c6','r6','i5','a3','r1']:
