@@ -1016,207 +1016,408 @@ body.hero-min .hero{display:none}
 #songplay .spnote{margin:7px 0 0;line-height:1.5}
 @media(max-width:470px){#songplay .sprow>input[type=range]{max-width:none;flex-basis:100%}}
 
-/* ── v2.13.1: floating tab window (Picture-in-Picture / pop-up) ── */
-.tabfloatmsg{margin:0 0 6px;font-size:12px;line-height:1.45;color:var(--mut)}
-.tabfloatmsg:empty{display:none}
-/* ── v2.13.5: chord sheet reader ── */
-#chords{border-color:var(--br)}
-.csgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:12px;align-items:start}
-@media(max-width:760px){.csgrid{grid-template-columns:1fr}}
-.csinput{min-height:150px;font-family:var(--m);font-size:12px;line-height:1.5}
-.cssaved{background:var(--sf2);border:1px solid var(--ln);border-radius:11px;padding:10px}
-.cssaved select{width:100%;margin-top:4px}
-.cssrch{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
-.cssrch input{flex:1 1 120px;min-width:0;padding:5px 8px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--tabink);font:inherit;font-size:12px}
-.cssrch select{flex:1 1 118px;width:auto;margin-top:0;min-width:0}
-.cssaved .io{margin-top:8px}
-.csview{background:var(--tab);border:1px solid var(--tabln);border-radius:13px;padding:14px;margin-top:11px;overflow:hidden}
-.csviewhead{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:9px}
-.cstitle{font-family:var(--d);font-size:20px;color:var(--br);display:block;line-height:1.2;overflow-wrap:anywhere}
-.csmeta{display:block;font-size:11px;font-weight:700;color:var(--mut);margin-top:2px;line-height:1.5;overflow-wrap:anywhere}
-.csctrl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.csauto{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 9px}
-.csauto select{min-width:92px}
-.csauto .csstat{margin-left:0}
-.cshint{margin-left:auto;font-size:11px;color:var(--mut);white-space:nowrap}
-.csstat{font-size:11px;font-weight:800;color:var(--br);background:var(--sf2);border:1px solid var(--ln);border-radius:9px;padding:5px 8px;line-height:1.35;max-width:100%;overflow-wrap:anywhere}
-.csout{padding:2px 0 2px}
-.csempty{font-size:12px;font-weight:600;color:var(--mut);padding:10px 2px}
-.cs-block+.cs-block{margin-top:14px;padding-top:11px;border-top:1px dashed var(--ln)}
-.cs-sec{font-family:var(--d);font-size:13px;letter-spacing:.9px;text-transform:uppercase;color:var(--br);margin:0 0 8px;line-height:1.25;overflow-wrap:anywhere}
-.cs-lyricline{display:flex;flex-wrap:wrap;align-items:flex-end;margin:1px 0 7px;line-height:1.4;font-size:15px;color:var(--tabink)}
-.cs-word{display:inline-flex;align-items:flex-end;flex-wrap:nowrap;max-width:100%}
-.cs-chunk{display:inline-flex;flex-direction:column;align-items:flex-start;min-width:0;max-width:100%}
-.cs-chordslot{min-height:1.35em;line-height:1.1;font-size:12.5px;font-weight:800;color:var(--br);letter-spacing:.1px;white-space:nowrap;padding-right:.28em;overflow-wrap:normal}
-.cs-chordslot .cs-chord{font-weight:900;color:var(--br)}
-.cs-chordslot .cs-odd{color:var(--mut);font-weight:600}
-.cs-ly{white-space:pre-wrap;overflow-wrap:anywhere}
-.cs-strumrow{display:flex;flex-wrap:wrap;gap:8px;margin:3px 0 10px}
-.cs-strum{flex:1 1 118px;min-width:104px;max-width:210px;background:var(--sf2);border:1px solid var(--ln);border-radius:11px;padding:8px 9px 9px}
-.cs-bigchord{display:block;font-family:var(--d);font-size:25px;line-height:1.15;color:var(--br);font-weight:900;margin-bottom:7px;overflow-wrap:anywhere}
-.cs-bigchord.cs-odd{color:var(--mut);font-size:17px;font-weight:700;padding-top:6px;margin-bottom:10px}
-.cs-beats{display:grid;grid-template-columns:repeat(var(--csbeats,4),minmax(0,1fr));gap:4px}
-.cs-beats i{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:36px;border:1px solid var(--ln);border-radius:6px;background:var(--sf);font-style:normal}
-.cs-beats u{text-decoration:none;font-size:9px;line-height:1;font-weight:800;color:var(--mut)}
-.cs-beats span{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--br);opacity:.6;display:block}
-.cs-plain{font-size:14.5px;line-height:1.55;color:var(--tabink);margin:2px 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
-.cs-note{font-size:12px;color:var(--mut);font-style:italic}
-.csbad{color:var(--bad)!important;font-weight:800}
-.csok{color:var(--ok)!important;font-weight:800}
-.cswarn{color:var(--warn)!important;font-weight:800}
-@media(max-width:470px){.csview{padding:11px}.cstitle{font-size:18px}.cs-lyricline{font-size:14px}.cs-chordslot{font-size:11.5px}.cs-bigchord{font-size:22px}.cs-strum{min-width:92px}}
-
-/* ── v2.13.8: per-tab Simple / Full view switch ── */
-.viewbar{grid-column:span 12;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);position:relative;z-index:2}
-.viewbar .vbl{font-size:11px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:var(--mut)}
-.viewbar .vseg{display:inline-flex;background:var(--sf2);border:1px solid var(--ln);border-radius:9px;padding:2px;gap:2px}
-.viewbar .vseg button{border:none;background:transparent;color:var(--mut);font:inherit;font-size:12px;font-weight:800;padding:5px 11px;border-radius:7px;cursor:pointer}
-.viewbar .vseg button.on{background:linear-gradient(100deg,var(--br),var(--br2));color:var(--bink)}
-.viewbar .vmore{margin-left:auto}
-.panel.view-simple:not(.more-open) [data-opt]{display:none!important}
-/* ── v2.13.9: Start here card · v2.13.12: merged Your first steps card ── */
-#startHere{border-color:var(--br)}
-#panel-learn.lesson-focus > #startHere{display:block!important;grid-column:span 12}/* focused mode still shows the first steps card, like the old checklist */
-.fshint{margin:0 0 2px;font-size:12.5px;font-weight:600;color:var(--mut)}
-.fsteps{margin:8px 0 10px;font-size:13.5px}
-.fsteps .fwt small{color:var(--mut);font-weight:600}
-.fsdone{margin:8px 0 4px;font-size:13px;font-weight:800;color:var(--ok);line-height:1.45}
-.fstour{margin:6px 0 2px}
-.fshw{margin:2px 0 8px;line-height:1.45}
-.shdont{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--mut);cursor:pointer}
-.shlink{border:none;background:none;color:var(--br);font:inherit;font-size:12px;font-weight:800;text-decoration:underline;cursor:pointer;padding:2px 4px}
-/* ── v2.13.10: browser check line and softened buttons ── */
-.bcheck{grid-column:span 12;margin:0;padding:8px 12px;border:1px solid var(--ln);border-radius:11px;background:var(--sf);color:var(--mut);font-size:12.5px;font-weight:700;line-height:1.45}
-.bcheck.ok{color:var(--ink);border-color:var(--br)}
-.btn.soft{opacity:.45;cursor:not-allowed}
-.cs-diagrams{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;max-width:100%;box-sizing:border-box;margin:0 0 12px;padding:8px 10px;border:1px solid var(--ln);border-radius:10px;background:var(--sf2)}
-.cs-dglabel{flex-basis:100%;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--mut)}
-.cs-diagram{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:58px}
-.cs-dgname{font-size:13px;font-weight:900;color:var(--br);line-height:1.1}
-#sgDiagrams{margin-top:10px}
-#sgDiagrams .cs-diagrams{margin-bottom:0}
-#sgDiagrams:empty{display:none}
-#lessonShapes .cs-diagrams{margin-bottom:12px}
-.cs-dgsvg{width:58px;height:64px;display:block;overflow:visible}
-.cs-dgsvg .dg-s{stroke:var(--mut);stroke-width:1.1}
-.cs-dgsvg .dg-f{stroke:var(--mut);stroke-width:1;opacity:.75}
-.cs-dgsvg .dg-nut{stroke:var(--tabink);stroke-width:3;opacity:1}
-.cs-dgsvg .dg-dot{fill:var(--br);stroke:none}
-.cs-dgsvg .dg-o,.cs-dgsvg .dg-x{fill:var(--tabink);font-size:11px;font-weight:700;text-anchor:middle}
-.cs-dgsvg .dg-fr{fill:var(--mut);font-size:9px;font-weight:700}
-.amptune,.ampalong{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:11px;padding:9px 10px;border:1px solid var(--ln);border-radius:10px;background:var(--sf2)}
-.amptune b{font-family:var(--d);font-size:22px;line-height:1.1;color:var(--br);min-width:34px;text-align:center}
-.amptune .amtune-cents{min-width:58px;font-weight:700;color:var(--tabink)}
-.amptune .amtune-str{color:var(--mut);font-size:12.5px}
-.ampalong input[type=number]{width:62px;padding:5px 6px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--tabink);font:inherit}
-.ampalong input[type=range]{max-width:110px}
-.ampalong input[type=text]{min-width:120px;flex:1 1 120px;max-width:200px;padding:5px 8px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--tabink);font:inherit}
-.ampalong select{max-width:100%;min-width:150px}
-.amprigs #ampRig{flex:1 1 170px}
-.amprigs #ampRigMsg{min-height:1em}
-
-/* ── Next Steps: Scale Recipe single-string widget ── */
-.nsx .sprow{margin-top:9px}
-.nsseg{flex:1 1 220px;max-width:330px}
-.nsrule{margin:8px 0 0;line-height:1.5}
-.nrec{display:inline-flex;gap:4px;margin:0 6px;vertical-align:middle}
-.nstp{display:inline-block;min-width:20px;text-align:center;font-family:var(--m);font-weight:900;font-size:12px;padding:2px 3px;border:1px solid var(--ln);border-radius:6px;background:var(--sf2);color:var(--mut)}
-.nstp.done{background:var(--ok);border-color:var(--ok);color:var(--bink)}
-.nstp.now{border-color:var(--br);color:var(--br);box-shadow:0 0 0 1px var(--br)}
-#nsProg{display:block;margin-top:4px}
-.nsstr{margin:9px 0 0}
-.nsstr .dot.good .dc{fill:var(--ok);stroke:var(--ok);stroke-width:3}
-.nsstr .dot.good .dt,.nsstr .dot.bad .dt{fill:var(--bink)}
-.nsstr .dot.bad .dc{fill:var(--bad);stroke:var(--bad);stroke-width:3}
-.nsmsg{margin-top:8px;font-size:12.5px;font-weight:700;line-height:1.5;min-height:1.2em}
-.nsmsg .nb{color:var(--bad)}
-.nsmsg .ng{color:var(--ok)}
-.nsbox{margin-top:10px;padding:9px 10px;border:1px dashed var(--ln);border-radius:10px}
-.nsbox h4{margin:0 0 4px;font-size:13px}
-.nsbox .mini{margin-top:7px}
-/* v2.13.15: style filter chips in the Lesson Studio */
-.styles{display:flex;gap:6px;flex-wrap:wrap;margin:-2px 0 11px;align-items:center}
-.stl{border:1px solid var(--ln);background:transparent;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:800;color:var(--mut);transition:.15s}
-.stl:hover{color:var(--ink);border-color:var(--br)}
-.stl.on{background:linear-gradient(100deg,var(--br),var(--br2));color:var(--bink);border-color:transparent}
-.lempty{padding:12px 10px;font-size:12px;color:var(--mut);border:1px dashed var(--ln);border-radius:10px}
-/* ── v2.13.17: Next Steps lesson 2, one scale in every position ── */
-.npb,.npos{margin:9px 0 0}
-.npb .dot.good .dc,.npos .dot.good .dc{fill:var(--ok);stroke:var(--ok);stroke-width:3}
-.npb .dot.good .dt,.npos .dot.good .dt,.npb .dot.bad .dt,.npos .dot.bad .dt{fill:var(--bink)}
-.npb .dot.bad .dc,.npos .dot.bad .dc{fill:var(--bad);stroke:var(--bad);stroke-width:3}
-.npff{fill:none;stroke:var(--br);stroke-width:2;stroke-dasharray:5 4;pointer-events:none}
-.npfft{fill:var(--br);font-size:12px;font-weight:800;pointer-events:none}
-.npboxq{display:flex;justify-content:center;margin:8px 0 2px;color:var(--ink)}
-.npboxq svg{display:block;max-width:100%;height:auto}
-#npProg{display:block;margin-top:4px}
-/* ── v2.13.19: Next Steps lesson 3, 3-note chord slide ── */
-.nrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:9px;min-width:0}
-.ntsl{flex:1 1 160px;width:auto;min-width:110px;max-width:260px}
-.ntb,.nchord{margin:9px 0 0}
-.nchord .dot.good .dc{fill:var(--ok);stroke:var(--ok);stroke-width:3}
-.nchord .dot.bad .dc{fill:var(--bad);stroke:var(--bad);stroke-width:3}
-
-
-/* ── v2.13.20: Next Steps lesson 4, the 4th wheel ── */
-.nw{margin:9px 0 0}
-.nw svg{display:block;width:100%;max-width:320px;min-width:0;height:auto;margin:0 auto}
-.nw .dt{font-size:14px}
-.nwring{fill:none;stroke:var(--ln);stroke-width:2;stroke-dasharray:2 6}
-.nwln{stroke:var(--br);stroke-width:2;opacity:.45;pointer-events:none}
-.nw .dot.good .dc{fill:var(--ok);stroke:var(--ok);stroke-width:3}
-.nw .dot.good .dt{fill:var(--bink)}
-.nw .dot.bad .dc{fill:var(--bad);stroke:var(--bad);stroke-width:3}
-.nw .dot.bad .dt{fill:var(--bink)}
-.nwctr{fill:var(--ink);font-size:30px;font-weight:900;text-anchor:middle}
-.nwsub{fill:var(--mut);font-size:12px;font-weight:800;text-anchor:middle}
-.nwseg{flex-wrap:wrap;max-width:100%}
-.nwseg button{flex:1 1 34px;min-width:34px;padding:5px 4px}
-/* ── v2.13.21: Next Steps lesson 5, make it groove ── */
-.ngroll{position:relative;height:36px;margin:9px 0 2px;border-radius:8px;background:var(--w2);border:1px solid var(--ln);overflow:hidden}
-.ngn{position:absolute;top:4px;bottom:4px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:var(--br);color:var(--bink);font-size:12px;font-weight:800;line-height:1;overflow:hidden;white-space:nowrap;box-sizing:border-box;padding:0 2px}
-.ngn.rest{background:transparent;border:1px dashed var(--mut);color:var(--mut);font-weight:700}
-.ngn.long{outline:2px solid var(--ok);outline-offset:-2px}
-.ngtick{position:absolute;top:0;bottom:0;width:1px;background:var(--ln);pointer-events:none}
-.ngbtn{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
-.ngbtn button{flex:1 1 auto;min-width:84px}
-.ngbtn button.on{border-color:var(--br);background:var(--br);color:var(--bink)}
-.ngrid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 4px}
-.ngrid button{min-width:74px}
-.ngrid button.right{border-color:var(--ok);background:var(--ok);color:var(--bink)}
-.ngrid button.wrong{border-color:var(--bad);background:var(--bad);color:var(--bink)}
-/* ── v2.13.22: Day One (lesson r0), the absolute beginner entry ── */
-.doparts{display:flex;flex-direction:column;gap:8px;margin-top:9px}
-.dopart{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:9px 10px;border:1px solid var(--ln);border-radius:11px;background:var(--sf2);min-width:0}
-.dopart .dotxt{flex:1 1 220px;min-width:0}
-.dopart h4,.dofull h4{margin:0 0 3px;font-size:13px}
-.dopart p,.dofull p{margin:0 0 3px;font-size:12.5px;line-height:1.5}
-.dopart .btn{margin-top:4px}
-.dodia-svg,.dbox{flex:0 0 auto;max-width:100%;margin:0}
-.dodia-svg{width:126px}
-.dbox{width:150px}
-.dodia-svg svg,.dbox svg{display:block;width:100%;height:auto}
-.dbox .dnut{stroke:var(--tabink);stroke-width:3.5}
-.dbox .dfret{stroke:var(--mut);stroke-width:1.4;opacity:.75}
-.dbox .dstr{stroke:var(--mt1);stroke-width:1.4}
-.dbox .dnum,.dbox .dfrn{fill:var(--mut);font-size:10px;font-weight:800}
-.dbox .dopen{fill:none;stroke:var(--ok);stroke-width:1.6}
-.dbox .dot .dc{fill:var(--br)}
-.dbox .dot .dt{fill:var(--bink);font-size:11px;font-weight:900;text-anchor:middle}
-.dbox .dg .dot{opacity:0}
-.dbox .dg .dot.good,.dbox .dg .dot.bad{opacity:1}
-.dbox .dg .dot.good .dc{fill:var(--ok);stroke:var(--ok);stroke-width:3}
-.dbox .dg .dot.bad .dc{fill:var(--bad);stroke:var(--bad);stroke-width:3}
-.dbox .dg .hit{fill:transparent;stroke:none}
-.dofull{margin-top:10px;padding:9px 10px;border:1px dashed var(--ln);border-radius:11px}
-.donext{margin:10px 0 0;font-size:13px;font-weight:800}
-.dol{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
-.dol li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:7px 9px;border:1px solid var(--ln);border-radius:10px;background:var(--sf2);min-width:0}
-.dol li.ok{border-color:var(--ok)}
-.dol .dok{flex:0 0 auto;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--ln);font-size:12px;font-weight:900;color:var(--mut)}
-.dol li.ok .dok{background:var(--ok);border-color:var(--ok);color:var(--bink)}
-.dol .dname{flex:1 1 130px;min-width:0;font-size:13px;font-weight:800}
-.dol li.ok .dname{color:var(--ok)}
+/* ── v2.13.1: floating tab window (Picture-in-Picture / pop-up) ── */
+
+.tabfloatmsg{margin:0 0 6px;font-size:12px;line-height:1.45;color:var(--mut)}
+
+.tabfloatmsg:empty{display:none}
+
+/* ── v2.13.5: chord sheet reader ── */
+
+#chords{border-color:var(--br)}
+
+.csgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:12px;align-items:start}
+
+@media(max-width:760px){.csgrid{grid-template-columns:1fr}}
+
+.csinput{min-height:150px;font-family:var(--m);font-size:12px;line-height:1.5}
+
+.cssaved{background:var(--sf2);border:1px solid var(--ln);border-radius:11px;padding:10px}
+
+.cssaved select{width:100%;margin-top:4px}
+
+.cssrch{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+
+.cssrch input{flex:1 1 120px;min-width:0;padding:5px 8px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--tabink);font:inherit;font-size:12px}
+
+.cssrch select{flex:1 1 118px;width:auto;margin-top:0;min-width:0}
+
+.cssaved .io{margin-top:8px}
+
+.csview{background:var(--tab);border:1px solid var(--tabln);border-radius:13px;padding:14px;margin-top:11px;overflow:hidden}
+
+.csviewhead{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:9px}
+
+.cstitle{font-family:var(--d);font-size:20px;color:var(--br);display:block;line-height:1.2;overflow-wrap:anywhere}
+
+.csmeta{display:block;font-size:11px;font-weight:700;color:var(--mut);margin-top:2px;line-height:1.5;overflow-wrap:anywhere}
+
+.csctrl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+
+.csauto{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 9px}
+
+.csauto select{min-width:92px}
+
+.csauto .csstat{margin-left:0}
+
+.cshint{margin-left:auto;font-size:11px;color:var(--mut);white-space:nowrap}
+
+.csstat{font-size:11px;font-weight:800;color:var(--br);background:var(--sf2);border:1px solid var(--ln);border-radius:9px;padding:5px 8px;line-height:1.35;max-width:100%;overflow-wrap:anywhere}
+
+.csout{padding:2px 0 2px}
+
+.csempty{font-size:12px;font-weight:600;color:var(--mut);padding:10px 2px}
+
+.cs-block+.cs-block{margin-top:14px;padding-top:11px;border-top:1px dashed var(--ln)}
+
+.cs-sec{font-family:var(--d);font-size:13px;letter-spacing:.9px;text-transform:uppercase;color:var(--br);margin:0 0 8px;line-height:1.25;overflow-wrap:anywhere}
+
+.cs-lyricline{display:flex;flex-wrap:wrap;align-items:flex-end;margin:1px 0 7px;line-height:1.4;font-size:15px;color:var(--tabink)}
+
+.cs-word{display:inline-flex;align-items:flex-end;flex-wrap:nowrap;max-width:100%}
+
+.cs-chunk{display:inline-flex;flex-direction:column;align-items:flex-start;min-width:0;max-width:100%}
+
+.cs-chordslot{min-height:1.35em;line-height:1.1;font-size:12.5px;font-weight:800;color:var(--br);letter-spacing:.1px;white-space:nowrap;padding-right:.28em;overflow-wrap:normal}
+
+.cs-chordslot .cs-chord{font-weight:900;color:var(--br)}
+
+.cs-chordslot .cs-odd{color:var(--mut);font-weight:600}
+
+.cs-ly{white-space:pre-wrap;overflow-wrap:anywhere}
+
+.cs-strumrow{display:flex;flex-wrap:wrap;gap:8px;margin:3px 0 10px}
+
+.cs-strum{flex:1 1 118px;min-width:104px;max-width:210px;background:var(--sf2);border:1px solid var(--ln);border-radius:11px;padding:8px 9px 9px}
+
+.cs-bigchord{display:block;font-family:var(--d);font-size:25px;line-height:1.15;color:var(--br);font-weight:900;margin-bottom:7px;overflow-wrap:anywhere}
+
+.cs-bigchord.cs-odd{color:var(--mut);font-size:17px;font-weight:700;padding-top:6px;margin-bottom:10px}
+
+.cs-beats{display:grid;grid-template-columns:repeat(var(--csbeats,4),minmax(0,1fr));gap:4px}
+
+.cs-beats i{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:36px;border:1px solid var(--ln);border-radius:6px;background:var(--sf);font-style:normal}
+
+.cs-beats u{text-decoration:none;font-size:9px;line-height:1;font-weight:800;color:var(--mut)}
+
+.cs-beats span{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--br);opacity:.6;display:block}
+
+.cs-plain{font-size:14.5px;line-height:1.55;color:var(--tabink);margin:2px 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.cs-note{font-size:12px;color:var(--mut);font-style:italic}
+
+.csbad{color:var(--bad)!important;font-weight:800}
+
+.csok{color:var(--ok)!important;font-weight:800}
+
+.cswarn{color:var(--warn)!important;font-weight:800}
+
+@media(max-width:470px){.csview{padding:11px}.cstitle{font-size:18px}.cs-lyricline{font-size:14px}.cs-chordslot{font-size:11.5px}.cs-bigchord{font-size:22px}.cs-strum{min-width:92px}}
+
+
+
+/* ── v2.13.8: per-tab Simple / Full view switch ── */
+
+.viewbar{grid-column:span 12;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);position:relative;z-index:2}
+
+.viewbar .vbl{font-size:11px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:var(--mut)}
+
+.viewbar .vseg{display:inline-flex;background:var(--sf2);border:1px solid var(--ln);border-radius:9px;padding:2px;gap:2px}
+
+.viewbar .vseg button{border:none;background:transparent;color:var(--mut);font:inherit;font-size:12px;font-weight:800;padding:5px 11px;border-radius:7px;cursor:pointer}
+
+.viewbar .vseg button.on{background:linear-gradient(100deg,var(--br),var(--br2));color:var(--bink)}
+
+.viewbar .vmore{margin-left:auto}
+
+.panel.view-simple:not(.more-open) [data-opt]{display:none!important}
+
+/* ── v2.13.9: Start here card · v2.13.12: merged Your first steps card ── */
+
+#startHere{border-color:var(--br)}
+
+#panel-learn.lesson-focus > #startHere{display:block!important;grid-column:span 12}/* focused mode still shows the first steps card, like the old checklist */
+
+.fshint{margin:0 0 2px;font-size:12.5px;font-weight:600;color:var(--mut)}
+
+.fsteps{margin:8px 0 10px;font-size:13.5px}
+
+.fsteps .fwt small{color:var(--mut);font-weight:600}
+
+.fsdone{margin:8px 0 4px;font-size:13px;font-weight:800;color:var(--ok);line-height:1.45}
+
+.fstour{margin:6px 0 2px}
+
+.fshw{margin:2px 0 8px;line-height:1.45}
+
+.shdont{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--mut);cursor:pointer}
+
+.shlink{border:none;background:none;color:var(--br);font:inherit;font-size:12px;font-weight:800;text-decoration:underline;cursor:pointer;padding:2px 4px}
+
+/* ── v2.13.10: browser check line and softened buttons ── */
+
+.bcheck{grid-column:span 12;margin:0;padding:8px 12px;border:1px solid var(--ln);border-radius:11px;background:var(--sf);color:var(--mut);font-size:12.5px;font-weight:700;line-height:1.45}
+
+.bcheck.ok{color:var(--ink);border-color:var(--br)}
+
+.btn.soft{opacity:.45;cursor:not-allowed}
+
+.cs-diagrams{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;max-width:100%;box-sizing:border-box;margin:0 0 12px;padding:8px 10px;border:1px solid var(--ln);border-radius:10px;background:var(--sf2)}
+
+.cs-dglabel{flex-basis:100%;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--mut)}
+
+.cs-diagram{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:58px}
+
+.cs-dgname{font-size:13px;font-weight:900;color:var(--br);line-height:1.1}
+
+#sgDiagrams{margin-top:10px}
+
+#sgDiagrams .cs-diagrams{margin-bottom:0}
+
+#sgDiagrams:empty{display:none}
+
+#lessonShapes .cs-diagrams{margin-bottom:12px}
+
+.cs-dgsvg{width:58px;height:64px;display:block;overflow:visible}
+
+.cs-dgsvg .dg-s{stroke:var(--mut);stroke-width:1.1}
+
+.cs-dgsvg .dg-f{stroke:var(--mut);stroke-width:1;opacity:.75}
+
+.cs-dgsvg .dg-nut{stroke:var(--tabink);stroke-width:3;opacity:1}
+
+.cs-dgsvg .dg-dot{fill:var(--br);stroke:none}
+
+.cs-dgsvg .dg-o,.cs-dgsvg .dg-x{fill:var(--tabink);font-size:11px;font-weight:700;text-anchor:middle}
+
+.cs-dgsvg .dg-fr{fill:var(--mut);font-size:9px;font-weight:700}
+
+.amptune,.ampalong{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:11px;padding:9px 10px;border:1px solid var(--ln);border-radius:10px;background:var(--sf2)}
+
+.amptune b{font-family:var(--d);font-size:22px;line-height:1.1;color:var(--br);min-width:34px;text-align:center}
+
+.amptune .amtune-cents{min-width:58px;font-weight:700;color:var(--tabink)}
+
+.amptune .amtune-str{color:var(--mut);font-size:12.5px}
+
+.ampalong input[type=number]{width:62px;padding:5px 6px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--tabink);font:inherit}
+
+.ampalong input[type=range]{max-width:110px}
+
+.ampalong input[type=text]{min-width:120px;flex:1 1 120px;max-width:200px;padding:5px 8px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--tabink);font:inherit}
+
+.ampalong select{max-width:100%;min-width:150px}
+
+.amprigs #ampRig{flex:1 1 170px}
+
+.amprigs #ampRigMsg{min-height:1em}
+
+
+
+/* ── Next Steps: Scale Recipe single-string widget ── */
+
+.nsx .sprow{margin-top:9px}
+
+.nsseg{flex:1 1 220px;max-width:330px}
+
+.nsrule{margin:8px 0 0;line-height:1.5}
+
+.nrec{display:inline-flex;gap:4px;margin:0 6px;vertical-align:middle}
+
+.nstp{display:inline-block;min-width:20px;text-align:center;font-family:var(--m);font-weight:900;font-size:12px;padding:2px 3px;border:1px solid var(--ln);border-radius:6px;background:var(--sf2);color:var(--mut)}
+
+.nstp.done{background:var(--ok);border-color:var(--ok);color:var(--bink)}
+
+.nstp.now{border-color:var(--br);color:var(--br);box-shadow:0 0 0 1px var(--br)}
+
+#nsProg{display:block;margin-top:4px}
+
+.nsstr{margin:9px 0 0}
+
+.nsstr .dot.good .dc{fill:var(--ok);stroke:var(--ok);stroke-width:3}
+
+.nsstr .dot.good .dt,.nsstr .dot.bad .dt{fill:var(--bink)}
+
+.nsstr .dot.bad .dc{fill:var(--bad);stroke:var(--bad);stroke-width:3}
+
+.nsmsg{margin-top:8px;font-size:12.5px;font-weight:700;line-height:1.5;min-height:1.2em}
+
+.nsmsg .nb{color:var(--bad)}
+
+.nsmsg .ng{color:var(--ok)}
+
+.nsbox{margin-top:10px;padding:9px 10px;border:1px dashed var(--ln);border-radius:10px}
+
+.nsbox h4{margin:0 0 4px;font-size:13px}
+
+.nsbox .mini{margin-top:7px}
+
+/* v2.13.15: style filter chips in the Lesson Studio */
+
+.styles{display:flex;gap:6px;flex-wrap:wrap;margin:-2px 0 11px;align-items:center}
+
+.stl{border:1px solid var(--ln);background:transparent;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:800;color:var(--mut);transition:.15s}
+
+.stl:hover{color:var(--ink);border-color:var(--br)}
+
+.stl.on{background:linear-gradient(100deg,var(--br),var(--br2));color:var(--bink);border-color:transparent}
+
+.lempty{padding:12px 10px;font-size:12px;color:var(--mut);border:1px dashed var(--ln);border-radius:10px}
+
+/* ── v2.13.17: Next Steps lesson 2, one scale in every position ── */
+
+.npb,.npos{margin:9px 0 0}
+
+.npb .dot.good .dc,.npos .dot.good .dc{fill:var(--ok);stroke:var(--ok);stroke-width:3}
+
+.npb .dot.good .dt,.npos .dot.good .dt,.npb .dot.bad .dt,.npos .dot.bad .dt{fill:var(--bink)}
+
+.npb .dot.bad .dc,.npos .dot.bad .dc{fill:var(--bad);stroke:var(--bad);stroke-width:3}
+
+.npff{fill:none;stroke:var(--br);stroke-width:2;stroke-dasharray:5 4;pointer-events:none}
+
+.npfft{fill:var(--br);font-size:12px;font-weight:800;pointer-events:none}
+
+.npboxq{display:flex;justify-content:center;margin:8px 0 2px;color:var(--ink)}
+
+.npboxq svg{display:block;max-width:100%;height:auto}
+
+#npProg{display:block;margin-top:4px}
+
+/* ── v2.13.19: Next Steps lesson 3, 3-note chord slide ── */
+
+.nrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:9px;min-width:0}
+
+.ntsl{flex:1 1 160px;width:auto;min-width:110px;max-width:260px}
+
+.ntb,.nchord{margin:9px 0 0}
+
+.nchord .dot.good .dc{fill:var(--ok);stroke:var(--ok);stroke-width:3}
+
+.nchord .dot.bad .dc{fill:var(--bad);stroke:var(--bad);stroke-width:3}
+
+
+
+
+
+/* ── v2.13.20: Next Steps lesson 4, the 4th wheel ── */
+
+.nw{margin:9px 0 0}
+
+.nw svg{display:block;width:100%;max-width:320px;min-width:0;height:auto;margin:0 auto}
+
+.nw .dt{font-size:14px}
+
+.nwring{fill:none;stroke:var(--ln);stroke-width:2;stroke-dasharray:2 6}
+
+.nwln{stroke:var(--br);stroke-width:2;opacity:.45;pointer-events:none}
+
+.nw .dot.good .dc{fill:var(--ok);stroke:var(--ok);stroke-width:3}
+
+.nw .dot.good .dt{fill:var(--bink)}
+
+.nw .dot.bad .dc{fill:var(--bad);stroke:var(--bad);stroke-width:3}
+
+.nw .dot.bad .dt{fill:var(--bink)}
+
+.nwctr{fill:var(--ink);font-size:30px;font-weight:900;text-anchor:middle}
+
+.nwsub{fill:var(--mut);font-size:12px;font-weight:800;text-anchor:middle}
+
+.nwseg{flex-wrap:wrap;max-width:100%}
+
+.nwseg button{flex:1 1 34px;min-width:34px;padding:5px 4px}
+
+/* ── v2.13.21: Next Steps lesson 5, make it groove ── */
+
+.ngroll{position:relative;height:36px;margin:9px 0 2px;border-radius:8px;background:var(--w2);border:1px solid var(--ln);overflow:hidden}
+
+.ngn{position:absolute;top:4px;bottom:4px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:var(--br);color:var(--bink);font-size:12px;font-weight:800;line-height:1;overflow:hidden;white-space:nowrap;box-sizing:border-box;padding:0 2px}
+
+.ngn.rest{background:transparent;border:1px dashed var(--mut);color:var(--mut);font-weight:700}
+
+.ngn.long{outline:2px solid var(--ok);outline-offset:-2px}
+
+.ngtick{position:absolute;top:0;bottom:0;width:1px;background:var(--ln);pointer-events:none}
+
+.ngbtn{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+
+.ngbtn button{flex:1 1 auto;min-width:84px}
+
+.ngbtn button.on{border-color:var(--br);background:var(--br);color:var(--bink)}
+
+.ngrid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 4px}
+
+.ngrid button{min-width:74px}
+
+.ngrid button.right{border-color:var(--ok);background:var(--ok);color:var(--bink)}
+
+.ngrid button.wrong{border-color:var(--bad);background:var(--bad);color:var(--bink)}
+
+/* ── v2.13.22: Day One (lesson r0), the absolute beginner entry ── */
+
+.doparts{display:flex;flex-direction:column;gap:8px;margin-top:9px}
+
+.dopart{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:9px 10px;border:1px solid var(--ln);border-radius:11px;background:var(--sf2);min-width:0}
+
+.dopart .dotxt{flex:1 1 220px;min-width:0}
+
+.dopart h4,.dofull h4{margin:0 0 3px;font-size:13px}
+
+.dopart p,.dofull p{margin:0 0 3px;font-size:12.5px;line-height:1.5}
+
+.dopart .btn{margin-top:4px}
+
+.dodia-svg,.dbox{flex:0 0 auto;max-width:100%;margin:0}
+
+.dodia-svg{width:126px}
+
+.dbox{width:150px}
+
+.dodia-svg svg,.dbox svg{display:block;width:100%;height:auto}
+
+.dbox .dnut{stroke:var(--tabink);stroke-width:3.5}
+
+.dbox .dfret{stroke:var(--mut);stroke-width:1.4;opacity:.75}
+
+.dbox .dstr{stroke:var(--mt1);stroke-width:1.4}
+
+.dbox .dnum,.dbox .dfrn{fill:var(--mut);font-size:10px;font-weight:800}
+
+.dbox .dopen{fill:none;stroke:var(--ok);stroke-width:1.6}
+
+.dbox .dot .dc{fill:var(--br)}
+
+.dbox .dot .dt{fill:var(--bink);font-size:11px;font-weight:900;text-anchor:middle}
+
+.dbox .dg .dot{opacity:0}
+
+.dbox .dg .dot.good,.dbox .dg .dot.bad{opacity:1}
+
+.dbox .dg .dot.good .dc{fill:var(--ok);stroke:var(--ok);stroke-width:3}
+
+.dbox .dg .dot.bad .dc{fill:var(--bad);stroke:var(--bad);stroke-width:3}
+
+.dbox .dg .hit{fill:transparent;stroke:none}
+
+.dofull{margin-top:10px;padding:9px 10px;border:1px dashed var(--ln);border-radius:11px}
+
+.donext{margin:10px 0 0;font-size:13px;font-weight:800}
+
+.dol{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+
+.dol li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:7px 9px;border:1px solid var(--ln);border-radius:10px;background:var(--sf2);min-width:0}
+
+.dol li.ok{border-color:var(--ok)}
+
+.dol .dok{flex:0 0 auto;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--ln);font-size:12px;font-weight:900;color:var(--mut)}
+
+.dol li.ok .dok{background:var(--ok);border-color:var(--ok);color:var(--bink)}
+
+.dol .dname{flex:1 1 130px;min-width:0;font-size:13px;font-weight:800}
+
+.dol li.ok .dname{color:var(--ok)}
+
 .rotwline{margin:2px 0 4px;font-size:14.5px;line-height:1.5}
 .rotwline b{font-weight:700}
 </style>
