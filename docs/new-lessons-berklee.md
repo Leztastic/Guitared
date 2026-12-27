@@ -1,7 +1,6 @@
 # New lessons pack (Berklee plan)
 
-Ten new lessons for the Next Steps track. Lessons 1, 2, 3, 4 and 5 are built.
-Lessons 6 to 10 are a plan for lessons 6 to 10 (not built yet).
+Ten new lessons for the Next Steps track. Lessons 1 to 10 are built.
 
 All nine styles used by the lesson tags: rock, metal, punk, blues, country, funk, pop, acoustic, jazz. Each lesson has 2 to 4 tags from this list.
 
@@ -50,25 +49,25 @@ Built in v2.13.21 as lesson n5.
 
 ## Lesson 6: The 12-Bar Jam
 
-Count twelve bars in three four-bar groups, then change chords on time. Plan only (not built).
+Count twelve bars in three four-bar groups, then change chords on time. Built in v2.13.28 as lesson n6.
 Style tags: blues, rock, punk.
 
 ## Lesson 7: How You Hit It
 
-Compare pick attack: soft, medium and hard, and hear how each one changes the tone. Plan only (not built).
+Compare pick attack: soft, medium and hard, and hear how each one changes the tone. Built in v2.13.28 as lesson n7.
 Style tags: rock, metal, punk.
 
 ## Lesson 8: Open D Tuning
 
-Retune to open D (D A D F# A D) and play one-finger chord shapes. Plan only (not built).
+Retune to open D (D A D F# A D) and play one-finger chord shapes. Built in v2.13.28 as lesson n8.
 Style tags: acoustic, blues, rock.
 
 ## Lesson 9: Pluck a Chord (bonus)
 
-Pluck chord notes one at a time in a steady pattern. Plan only (not built).
+Pluck chord notes one at a time in a steady pattern. Built in v2.13.28 as lesson n9.
 Style tags: acoustic, country, pop.
 
 ## Lesson 10: Where You Strum (bonus)
 
-Strum near the sound hole and near the bridge to hear the tone change. Plan only (not built).
+Strum near the sound hole and near the bridge to hear the tone change. Built in v2.13.28 as lesson n10.
 Style tags: acoustic, country, rock.

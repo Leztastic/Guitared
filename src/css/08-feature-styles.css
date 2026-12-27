@@ -402,3 +402,22 @@
 
 .rotwline{margin:2px 0 4px;font-size:14.5px;line-height:1.5}
 .rotwline b{font-weight:700}
+
+/* v2.13.28: 12-bar jam grid (lesson n6) */
+.twgrid{display:flex;flex-direction:column;gap:8px;margin-top:10px;min-width:0}
+.twg{min-width:0}
+.twrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:4px}
+.twc{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 4px;border-radius:8px;border:1px solid var(--ln);background:var(--w2);color:inherit;font:inherit;cursor:pointer;min-width:0}
+.twc i{font-style:normal;font-size:10.5px;opacity:.65;line-height:1}
+.twc b{font-size:14px;line-height:1.1}
+.twc.on{border-color:var(--br);background:var(--br);color:var(--bink)}
+.twc:focus-visible{outline:2px solid var(--br);outline-offset:1px}
+
+/* v2.13.29: resume card (last lesson step and last song speed) */
+.reslist{display:flex;flex-direction:column;gap:8px;min-width:0}
+.resrow{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--ln);border-radius:10px;background:var(--sf2);min-width:0}
+.resinfo{display:flex;flex-direction:column;gap:1px;flex:1 1 190px;min-width:0}
+.ressrc{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);line-height:1.3}
+.resttl{font-size:14.5px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.resmeta{font-size:12px;color:var(--mut);line-height:1.45;overflow-wrap:anywhere}
+.resrow [data-res]{flex:0 0 auto}

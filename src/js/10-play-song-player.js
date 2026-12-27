@@ -8,7 +8,7 @@ const SP={speed:100,vol:100,loop:false,ci:false,name:'',muted:false,url:'',a:nul
 const spA=$('spAudio');
 function spFmt(t){t=Math.max(0,Number.isFinite(+t)?+t:0);const m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+String(s).padStart(2,'0')}
 function spFmt2(t){t=Math.max(0,Number.isFinite(+t)?+t:0);const m=Math.floor(t/60),s=t-m*60;return m+':'+s.toFixed(1).padStart(4,'0')}
-function spSave(){S.set('songplay',{speed:SP.speed,vol:SP.vol,loop:SP.loop,ci:SP.ci,name:SP.name,songs:SP.songs})}
+function spSave(){S.set('songplay',{speed:SP.speed,vol:SP.vol,loop:SP.loop,ci:SP.ci,name:SP.name,songs:SP.songs});if(SP.name&&typeof resumeSongSet==='function')resumeSongSet(SP.name,SP.speed)}
 function spKey(){return (SP.name||'').trim().toLowerCase()}
 function spSongEntry(){const k=spKey();return k&&SP.songs[k]?SP.songs[k]:null}
 function spSaveSong(){const k=spKey();if(!k)return;const e={};if(SP.a!=null)e.a=SP.a;if(SP.b!=null)e.b=SP.b;if(SP.tapBpm>0)e.tap=SP.tapBpm;if(Object.keys(e).length){delete SP.songs[k];SP.songs[k]=e;const ks=Object.keys(SP.songs);while(ks.length>30)delete SP.songs[ks.shift()]}else delete SP.songs[k]}

@@ -12,7 +12,7 @@ const PANELS=(function(){
   p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','tab-'+id);p.tabIndex=-1;return p};
  const P={};TABS.forEach(t=>P[t.id]=mk(t.id));
  const put=(p,items)=>items.forEach(e=>{if(e)p.appendChild(e)});
- put(P.learn,[document.querySelector('.hero'),$('startHere'),$('guide'),$('review'),$('studio'),$('lower')]);
+ put(P.learn,[document.querySelector('.hero'),$('startHere'),$('resume'),$('guide'),$('rotw'),$('review'),$('studio'),$('lower')]);
  put(P.practice,[$('highway'),$('recall'),$('pulse'),$('gym')]);
  put(P.play,[$('tabs'),$('songplay'),$('songs')]);
  put(P.chords,[$('chords')]);

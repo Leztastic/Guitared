@@ -50,4 +50,4 @@ const sel=(id,fn)=>{$(id).onclick=e=>{const b=e.target.closest('button');if(!b)r
 sel('v26p',b=>{pick.path=b.dataset.p});sel('v26f',b=>{pick.focus=b.dataset.f==='1'});
 const fin=ok=>{S.set('onboard',true);let after=()=>{};if(ok){if(PATHS[pick.path]){G.path=pick.path;S.set('path',G.path);nupDraw()}setFocusMode(pick.focus,true);heroMin(true,true);if(pick.path==='new'&&pick.focus){begStart();after=()=>setTimeout(primerOpen,350)}}o.close();setTimeout(()=>hwCalFirstRun(after),250)};
 $('v26go').onclick=()=>fin(true);$('v26sk').onclick=()=>fin(false);o.onEsc=()=>{S.set('onboard',true);setTimeout(()=>hwCalFirstRun(()=>{}),250)}}
-safe(()=>{if(!S.get('onboard',false)&&mastered.size===0&&G.steps.size===0&&!STUD.assignLink&&!/assign=/.test(location.hash))setTimeout(onbOpen,700)},'onboarding');
+safe(()=>{if(!S.get('onboard',false)&&mastered.size===0&&G.steps.size===0&&!STUD.assignLink&&!/assign=/.test(location.hash)&&!/^#tab=/.test(location.hash))setTimeout(onbOpen,700)},'onboarding');

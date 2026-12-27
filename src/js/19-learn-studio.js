@@ -169,7 +169,7 @@ function qRes(){if(QZ.mix){if(typeof mixRes==='function')mixRes(QZ.marks.filter(
 const l=byId(LID),qs=l.quiz,right=QZ.marks.filter(Boolean).length,need=Math.max(1,Math.round(qs.length*.7)),pass=right>=need,mk=topMistake(l);
 if(typeof nextQuizResult==='function')nextQuizResult(l,right,qs.length);
 const b=$('qin');if(!b)return;let xp=0;
-if(pass){const first=!mastered.has(l.id);mastered.add(l.id);S.set('mastered',[...mastered]);xp=first?(P.xp+=30,30):earn('rep',5);saveP();prof();list();markStep('quiz');if(typeof nupDraw==='function')nupDraw();try{dailyHook('lesson')}catch(e){}try{storageAsk()}catch(e){}if(mastered.size===5){try{supportMile('lessons5')}catch(e){}}if(first&&mastered.size===1){S.set('learnExpanded',true);if(typeof learnApplyDisclosure==='function')learnApplyDisclosure()}
+if(pass){const first=!mastered.has(l.id);mastered.add(l.id);S.set('mastered',[...mastered]);if(typeof resumeLessonSet==='function')resumeLessonSet(l.id,PH);xp=first?(P.xp+=30,30):earn('rep',5);saveP();prof();list();markStep('quiz');if(typeof nupDraw==='function')nupDraw();try{dailyHook('lesson')}catch(e){}try{storageAsk()}catch(e){}if(mastered.size===5){try{supportMile('lessons5')}catch(e){}}if(first&&mastered.size===1){S.set('learnExpanded',true);if(typeof learnApplyDisclosure==='function')learnApplyDisclosure()}
 const missed=ar('missed').filter(i=>i!==l.id);S.set('missed',missed);rqPass('quiz',l.id);
 const mb=document.querySelector('.badge');if(mb){mb.className='badge on';mb.textContent='✅ Mastered'}
 const t=document.querySelector('.tab[data-p="prove"]');if(t)t.classList.add('done');
@@ -185,7 +185,7 @@ b.innerHTML='<div class="res"><div class="conf" id="qconf"></div><h3 tabindex="-
 (pass&&nx?'<button class="btn p" data-a="lesson" data-id="'+nx.id+'">Next lesson →</button>':'')+'</div></div>';
 if(pass)conf($('qconf'));
 const h=b.querySelector('h3');if(h)h.focus()}
-function renderPlay(){const b=$('pPlay');if(!b||!LID)return;const l=byId(LID);if(l.widget==='scaleRecipe'&&typeof nextRenderScale==='function'){nextRenderScale(l);return}if(l.widget==='scalePositions'&&typeof npRender==='function'){npRender();return}if(l.widget==='chordSlide'&&typeof ntRender==='function'){ntRender();return}if(l.widget==='fourthWheel'&&typeof nwRender==='function'){nwRender();return}if(l.widget==='groovePhrase'&&typeof ngRender==='function'){ngRender();return}if(l.widget==='dayOne'&&typeof doRender==='function'){doRender();return}const ds=l.drills||[];if(!ds.length)return;
+function renderPlay(){const b=$('pPlay');if(!b||!LID)return;const l=byId(LID);if(l.widget==='scaleRecipe'&&typeof nextRenderScale==='function'){nextRenderScale(l);return}if(l.widget==='scalePositions'&&typeof npRender==='function'){npRender();return}if(l.widget==='chordSlide'&&typeof ntRender==='function'){ntRender();return}if(l.widget==='fourthWheel'&&typeof nwRender==='function'){nwRender();return}if(l.widget==='groovePhrase'&&typeof ngRender==='function'){ngRender();return}if(l.widget==='twelveBar'&&typeof twRender==='function'){twRender();return}if(l.widget==='pickAttack'&&typeof nx7Render==='function'){nx7Render();return}if(l.widget==='openD'&&typeof nx8Render==='function'){nx8Render();return}if(l.widget==='strumSpot'&&typeof nx10Render==='function'){nx10Render();return}if(l.widget==='dayOne'&&typeof doRender==='function'){doRender();return}const ds=l.drills||[];if(!ds.length)return;
 CO.di=cl(CO.di,0,ds.length-1);CO.ex=ds[CO.di];CO.idx=0;CO.oct=!!CO.ex.oct;CO.err='';cmissClear();
 b.innerHTML='<div class="coach" id="coach"><div class="conf" id="cconf"></div><div class="ch" style="margin-bottom:8px"><h2 style="font-size:13.5px">🎤 Play the notes</h2><span class="pill" id="cstat">mic off</span><span class="pill" id="cmidi">MIDI off</span><span class="pill" id="midiStatus">MIDI off</span><span class="pill" id="midi">MIDI off</span></div>'+
 '<p class="sub" id="cblurb" style="margin-bottom:4px;line-height:1.5"></p>'+
@@ -274,7 +274,7 @@ function openLesson(id,ph){const l=byId(id);if(!l)return;if(typeof mixReset==='f
 /* Every route into a lesson lands in the same panel, so the switch lives here rather than in
    each caller: a cross-track hint, a deep link and a next-step card all arrive the same way. */
 if(typeof tabShow==='function')tabShow($('studio'));
-TRACK=Object.keys(TRK).find(k=>TRK[k].indexOf(l)>=0)||'rock';LID=id;PH=ph||'learn';CO.di=0;
+TRACK=Object.keys(TRK).find(k=>TRK[k].indexOf(l)>=0)||'rock';LID=id;PH=ph||'learn';CO.di=0;if(typeof resumeLessonSet==='function')resumeLessonSet(id,PH);
 /* A lesson that the style filter hides clears the filter to All, so the open lesson is always in the list. */
 if(!stylePass(l)){STYLESEL='all';S.set('style','all')}
 [...$('tracks').children].forEach(b=>b.classList.toggle('on',b.dataset.t===TRACK));
@@ -285,7 +285,7 @@ function closeStudio(){if(typeof mixReset==='function')mixReset();demoStop();coa
 setFocusMode(false);
 list();renderStage();hashSet()}
 function setPhase(p){if(!LID)return;if(PH==='watch'&&p!=='watch')demoStop();if(PH==='play'&&p!=='play')coachStop(true);
-PH=p;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+PH=p;if(typeof resumeLessonSet==='function')resumeLessonSet(LID,p);document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
 ['learn','watch','prove','play'].forEach(x=>{const e=$('p'+x[0].toUpperCase()+x.slice(1));if(e)e.classList.toggle('on',x===p)});
 if(p==='watch')demoShow(DM.i,false);if(p==='prove'&&!QZ.done&&!QZ.marks.length)qShow();if(p==='play')renderPlay();hashSet()}
 $('tracks').onclick=e=>{const b=e.target.closest('.trk');if(!b)return;TRACK=b.dataset.t;

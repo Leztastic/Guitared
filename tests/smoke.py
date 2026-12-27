@@ -1142,10 +1142,10 @@ def group_p17(p, b):
     c19=b.new_context(viewport={'width':1100,'height':850});c19.add_init_script("localStorage.setItem('guitared_onboard','true');localStorage.setItem('guitared_fwon','false');localStorage.setItem('guitared_mastered',JSON.stringify(['r1']));localStorage.setItem('guitared_prof',JSON.stringify({xp:100,best:0,hwbest:0,streak:0,last:'',done:''}));localStorage.setItem('guitared_viewmode',JSON.stringify({learn:'full',practice:'full',play:'full',chords:'full',tools:'full',amp:'full'}))")
     p19=c19.new_page();e19=[];p19.on('pageerror',lambda e:e19.append(str(e)));p19.goto(U);p19.wait_for_timeout(1300)
     trk=p19.evaluate("""()=>({btns:[...document.querySelectorAll('#tracks .trk')].map(b=>({t:b.dataset.t,txt:b.textContent.trim()})),prog:document.getElementById('lprog').textContent,chip:document.getElementById('mchip').textContent})""")
-    ok('Next Steps: a sixth track named Next Steps sits after the first five and holds 5 lessons',len(trk['btns'])==6 and trk['btns'][5]['t']=='next' and 'Next Steps' in trk['btns'][5]['txt'] and [x['t'] for x in trk['btns']][:5]==['rock','punk','craft','mid','adv'] and trk['prog']=='1 / 36 mastered' and trk['chip']=='🎓 1/36 mastered',trk)
+    ok('Next Steps: a sixth track named Next Steps sits after the first five and holds 10 lessons',len(trk['btns'])==6 and trk['btns'][5]['t']=='next' and 'Next Steps' in trk['btns'][5]['txt'] and [x['t'] for x in trk['btns']][:5]==['rock','punk','craft','mid','adv'] and trk['prog']=='1 / 41 mastered' and trk['chip']=='🎓 1/41 mastered',trk)
     p19.evaluate("document.querySelector('#tracks .trk[data-t=next]').click()");p19.wait_for_timeout(250)
     lst=p19.evaluate("""()=>({items:[...document.querySelectorAll('#llist .li')].map(x=>({id:x.dataset.id,txt:x.textContent.trim()})),on:document.querySelector('#tracks .trk.on').dataset.t})""")
-    ok('Next Steps: the track lists Scale Recipe, One Scale, Every Position, 3-Note Chord Slide, The 4th Wheel and Make It Groove',lst['on']=='next' and [x['id'] for x in lst['items']]==['n1','n2','n3','n4','n5'] and 'Scale Recipe' in lst['items'][0]['txt'] and 'One Scale, Every Position' in lst['items'][1]['txt'] and '3-Note Chord Slide' in lst['items'][2]['txt'] and 'The 4th Wheel' in lst['items'][3]['txt'] and 'Make It Groove' in lst['items'][4]['txt'],lst)
+    ok('Next Steps: the track lists all ten lessons, n1 to n10, from Scale Recipe to Where You Strum',lst['on']=='next' and [x['id'] for x in lst['items']]==['n%d'%i for i in range(1,11)] and 'Scale Recipe' in lst['items'][0]['txt'] and 'One Scale, Every Position' in lst['items'][1]['txt'] and '3-Note Chord Slide' in lst['items'][2]['txt'] and 'The 4th Wheel' in lst['items'][3]['txt'] and 'Make It Groove' in lst['items'][4]['txt'],lst)
     p19.click('#llist .li[data-id=n1]');p19.wait_for_timeout(400)
     lr=p19.evaluate("""()=>({rule:document.querySelector('#pLearn .rule').textContent,why:document.querySelector('#pLearn .why').textContent,pts:document.querySelectorAll('#pLearn .pts .pt').length,extra:document.getElementById('lessonExtra')?[...document.querySelectorAll('#lessonExtra .tip')].map(x=>x.textContent):null,title:document.querySelector('#stage .lh h3').textContent,shape:!!document.getElementById('lessonShapes'),hash:location.hash})""")
     ok('Scale Recipe: the rule gives the step rule and the W W H W W W H recipe',lr['title']=='Scale Recipe' and 'One fret is a half step (H)' in lr['rule'] and 'Two frets is a whole step (W)' in lr['rule'] and 'W W H W W W H' in lr['rule'] and 'recipe of steps' in lr['rule'] and 'any start note' in lr['why'] and lr['pts']==3 and lr['shape'] is False and lr['hash']=='#studio/n1/learn',lr)
@@ -1225,9 +1225,11 @@ def group_p18(p, b):
      'a5':('Borrow Another Scale','Pentatonic Substitutions'),'a6':('Count to 5 and 7','Odd Meters: 5/4 and 7/8'),
      'n1':('Scale Recipe','Scale Recipe'),'n2':('One Scale, Every Position','One Scale, Every Position'),
      'n3':('3-Note Chord Slide','3-Note Chord Slide'),
-     'n4':('The 4th Wheel','The 4th Wheel'),'n5':('Make It Groove','Make It Groove')}
-    IDS=['r0']+['r%d'%i for i in range(1,7)]+['p%d'%i for i in range(1,7)]+['c%d'%i for i in range(1,7)]+['i%d'%i for i in range(1,7)]+['a%d'%i for i in range(1,7)]+['n1','n2','n3','n4','n5']
-    TRKIDS={'rock':['r0']+['r%d'%i for i in range(1,7)],'punk':['p%d'%i for i in range(1,7)],'craft':['c%d'%i for i in range(1,7)],'mid':['i%d'%i for i in range(1,7)],'adv':['a%d'%i for i in range(1,7)],'next':['n1','n2','n3','n4','n5']}
+     'n4':('The 4th Wheel','The 4th Wheel'),'n5':('Make It Groove','Make It Groove'),
+     'n6':('The 12-Bar Jam','The 12-Bar Jam'),'n7':('How You Hit It','How You Hit It'),'n8':('Open D Tuning','Open D Tuning'),
+     'n9':('Pluck a Chord','Pluck a Chord'),'n10':('Where You Strum','Where You Strum')}
+    IDS=['r0']+['r%d'%i for i in range(1,7)]+['p%d'%i for i in range(1,7)]+['c%d'%i for i in range(1,7)]+['i%d'%i for i in range(1,7)]+['a%d'%i for i in range(1,7)]+['n%d'%i for i in range(1,11)]
+    TRKIDS={'rock':['r0']+['r%d'%i for i in range(1,7)],'punk':['p%d'%i for i in range(1,7)],'craft':['c%d'%i for i in range(1,7)],'mid':['i%d'%i for i in range(1,7)],'adv':['a%d'%i for i in range(1,7)],'next':['n%d'%i for i in range(1,11)]}
     TRACKS={'rock':'Lead Guitar','punk':'Rhythm & Riffs','craft':'Chords & Ears','mid':'More Tools','adv':'Advanced','next':'Next Steps'}
     SRC={'r1':'Lead Guitar · ch.1','p1':'Rhythm & Riffs · p.9','c1':'Chords & Ears · lesson 1','i1':'More Tools · lesson 1','a1':'Advanced · lesson 1'}
     OLDLBL=['Rock Lead','Punk Rhythm','Chords, Rhythm','Level Up']
@@ -1247,12 +1249,12 @@ def group_p18(p, b):
         stored:stored.join('\\n'),rqL:document.getElementById('rqList')?document.getElementById('rqList').textContent:'',
         m:JSON.parse(localStorage.getItem('guitared_mastered')||'[]'),xp:(JSON.parse(localStorage.getItem('guitared_prof')||'{}').xp)||0}}""")
     got={x['id']:(x['t'],x['was']) for x in a['all']}
-    ok('Rename: the map holds all 36 lesson ids with the new title and the old title as alias', [x['id'] for x in a['all']]==IDS and len(got)==36 and all(got.get(k)==v for k,v in NEW.items()),{k:(got.get(k),NEW[k]) for k in NEW if got.get(k)!=NEW[k]})
+    ok('Rename: the map holds all 41 lesson ids with the new title and the old title as alias', [x['id'] for x in a['all']]==IDS and len(got)==41 and all(got.get(k)==v for k,v in NEW.items()),{k:(got.get(k),NEW[k]) for k in NEW if got.get(k)!=NEW[k]})
     ok('Rename: lesson source lines use the new track names', all(x['src']==SRC.get(x['id'],x['src']) for x in a['all']) and [x['src'] for x in a['all'] if x['id'] in SRC]==[SRC[k] for k in ['r1','p1','c1','i1','a1']] and not any(o in x['src'] for x in a['all'] for o in OLDLBL),{'r1':[x['src'] for x in a['all'] if x['id']=='r1'],'p1':[x['src'] for x in a['all'] if x['id']=='p1']})
     ok('Rename: an old title still finds the lesson, a new title finds it too, and the alias map holds the 30 old titles', a['findOld']==['r1'] and a['findNew']==['r1'] and a['find2']==['r2'] and a['find3']==['r2'] and a['findNone']==[] and a['findEmpty']==[] and a['alias'].get('Note Map & Warm-Up')=='r1' and a['alias'].get('Pentatonic Substitutions')=='a5' and a['alias'].get('Power Chords & Fragments')=='p1' and len(a['alias'])==30 and a['title']=='Find Any Note' and a['old']=='Note Map & Warm-Up' and a['titleN']=='Scale Recipe',{'f':a['findOld'],'al':len(a['alias'])})
     ok('Tracks: the six filter buttons use the new names and keep their data-t keys', [x['t'] for x in a['trk']]==['rock','punk','craft','mid','adv','next'] and all(TRACKS[x['t']] in x['txt'] for x in a['trk']) and not any(o in ' '.join(x['txt'] for x in a['trk']) for o in OLDLBL),a['trk'])
-    ok('Hero and footer: new track names, 36 lessons and six tracks', 'Six tracks' in a['heroH1'] and 'Thirty-six lessons' in a['heroH1'] and all(n in a['heroP'] for n in ['Lead Guitar','Rhythm & Riffs','Next Steps','36 in all','Rhythm Highway (a scrolling note lane)']) and not any(o in a['heroP']+a['foot'] for o in OLDLBL) and a['foot'].find('Lead Guitar + Rhythm & Riffs + 24 original lessons including Next Steps')>=0 and '36 lessons' in a['foot'],{'h1':a['heroH1'],'p':a['heroP'],'f':a['foot']})
-    ok('Saved data: mastery, XP and review keep working by id, and no saved value stores a lesson title', a['m']==['r1','p1'] and a['xp']==250 and a['prog']=='2 / 36 mastered' and a['stored'].find('Note Map')<0 and a['stored'].find('Find Any Note')<0 and a['stored'].find('Rock Lead')<0 and 'Quiz · Find Any Note' in a['rqL'] and 'Note Map' not in a['rqL'],{'m':a['m'],'xp':a['xp'],'prog':a['prog'],'rq':a['rqL'][:80],'intro':a['introBtn']})
+    ok('Hero and footer: new track names, 41 lessons and six tracks', 'Six tracks' in a['heroH1'] and 'Forty-one lessons' in a['heroH1'] and all(n in a['heroP'] for n in ['Lead Guitar','Rhythm & Riffs','Next Steps','41 in all','Rhythm Highway (a scrolling note lane)']) and not any(o in a['heroP']+a['foot'] for o in OLDLBL) and a['foot'].find('Lead Guitar + Rhythm & Riffs + 29 original lessons including Next Steps')>=0 and '41 lessons' in a['foot'],{'h1':a['heroH1'],'p':a['heroP'],'f':a['foot']})
+    ok('Saved data: mastery, XP and review keep working by id, and no saved value stores a lesson title', a['m']==['r1','p1'] and a['xp']==250 and a['prog']=='2 / 41 mastered' and a['stored'].find('Note Map')<0 and a['stored'].find('Find Any Note')<0 and a['stored'].find('Rock Lead')<0 and 'Quiz · Find Any Note' in a['rqL'] and 'Note Map' not in a['rqL'],{'m':a['m'],'xp':a['xp'],'prog':a['prog'],'rq':a['rqL'][:80],'intro':a['introBtn']})
     ok('Studio intro button reads the shown title from the data', 'Start with Day One' in a['introBtn'],a['introBtn'])
     # lesson list: new titles in the text, old title kept as data-alias, ids unchanged, mastered marks kept
     lists={}
@@ -1260,7 +1262,7 @@ def group_p18(p, b):
         pa.evaluate("document.querySelector('#tracks .trk[data-t=%s]').click()"%tk);pa.wait_for_timeout(180)
         lists[tk]=pa.evaluate("()=>[...document.querySelectorAll('#llist .li')].map(x=>({id:x.dataset.id,txt:x.querySelector('span').textContent.trim(),alias:x.dataset.alias||'',cls:x.className}))")
     good_list=all([x['id'] for x in lists[tk]]==TRKIDS[tk] for tk in TRACKS)
-    txt_ok=all((NEW[x['id']][0] in x['txt']) and (x['id'] in ('r0','n1','n2','n3','n4','n5') or NEW[x['id']][1] not in x['txt']) and x['alias']==NEW[x['id']][1] for tk in TRACKS for x in lists[tk])
+    txt_ok=all((NEW[x['id']][0] in x['txt']) and (x['id'] in ('r0','n1','n2','n3','n4','n5','n6','n7','n8','n9','n10') or NEW[x['id']][1] not in x['txt']) and x['alias']==NEW[x['id']][1] for tk in TRACKS for x in lists[tk])
     ok('Lesson list: shows the new title, keeps the id and the old title as data-alias', good_list and txt_ok and 'done' in lists['rock'][1]['cls'] and 'done' in lists['punk'][0]['cls'] and '{' not in lists['rock'][1]['txt'],{'r0':lists['rock'][0],'r1':lists['rock'][1],'i1':lists['mid'][0],'a6':lists['adv'][5],'n1':lists['next'][0]})
     pa.evaluate("document.querySelector('#tracks .trk[data-t=rock]').click()");pa.wait_for_timeout(180)
     pa.click('#llist .li[data-id=r1]');pa.wait_for_timeout(350)
@@ -1303,8 +1305,8 @@ def group_p18(p, b):
     cd.close()
     # E: source text files use the new names (README, tour, docs pack)
     rd=open(str(Path(ROOT,'README.txt')),encoding='utf-8').read();tr=open(str(Path(ROOT,'src','js','25-learn-guide-tour.js')),encoding='utf-8').read();doc=open(str(Path(ROOT,'docs','new-lessons-berklee.md')),encoding='utf-8').read()
-    ok('README: new track names and Power Chords in the start card', all(n in rd for n in ['Lead Guitar (7)','Rhythm & Riffs (6)','Chords & Ears (6)','More Tools (6)','Advanced (6)','Next Steps (5)','First chord (Power Chords)']) and not any(o in rd for o in OLDLBL))
-    ok('Tour text: counts say 36 lessons and six tracks, and lesson steps take the title from the data', 'Thirty lessons' not in tr and 'five tracks' not in tr and 'Thirty-six lessons, six tracks' in tr and 'five in Next Steps' in tr and 'if(s.id){const l=byId(s.id);if(l)s.t=l.t}' in tr)
+    ok('README: new track names and Power Chords in the start card', all(n in rd for n in ['Lead Guitar (7)','Rhythm & Riffs (6)','Chords & Ears (6)','More Tools (6)','Advanced (6)','Next Steps (10)','First chord (Power Chords)']) and not any(o in rd for o in OLDLBL))
+    ok('Tour text: counts say 41 lessons and six tracks, and lesson steps take the title from the data', 'Thirty lessons' not in tr and 'five tracks' not in tr and 'Forty-one lessons, six tracks' in tr and 'ten in Next Steps' in tr and 'if(s.id){const l=byId(s.id);if(l)s.t=l.t}' in tr)
     ok('Docs pack: lessons 2-10 use the new titles and old pack names are gone', all(n in doc for n in ['## Lesson 2: One Scale, Every Position','## Lesson 3: 3-Note Chord Slide','## Lesson 4: The 4th Wheel','## Lesson 5: Make It Groove','## Lesson 6: The 12-Bar Jam','## Lesson 7: How You Hit It','## Lesson 8: Open D Tuning','## Lesson 9: Pluck a Chord (bonus)','## Lesson 10: Where You Strum (bonus)','## Lesson 1: Scale Recipe']) and not any(o in doc for o in ['Position Trainer','Triad Slide','Cycle of 4ths Wheel','Rhythm Tools','12-Bar Blues Jam','Attack Explorer','Fingerstyle Arpeggio','Strum Spot']))
 
 @group('p19', 'Learn tab style filter: tags per lesson, chips, track plus style, saved style, counts')
@@ -1330,37 +1332,37 @@ def group_p19(p, b):
     a=pa.evaluate(S)
     data=pa.evaluate("()=>window.__gtdLessonNames.all()")
     tags={x['id']:x['styles'] for x in data}
-    tags_ok=len(data)==36 and all(2<=len(tags.get(x['id'],[]))<=4 for x in data) and all(all(t in ALLS for t in x['styles']) and len(set(x['styles']))==len(x['styles']) for x in data)
+    tags_ok=len(data)==41 and all(2<=len(tags.get(x['id'],[]))<=4 for x in data) and all(all(t in ALLS for t in x['styles']) and len(set(x['styles']))==len(x['styles']) for x in data)
     used=set(t for x in data for t in x['styles'])
-    ok('Style tags: every lesson has 2 to 4 valid tags from the one list, and all nine styles are used', tags_ok and used==set(ALLS) and tags['r0']==['rock','pop','blues'] and tags['p1']==['rock','metal','punk'] and tags['c1']==['rock','pop','country','acoustic'] and tags['n1']==['pop','rock','country'] and tags['n2']==['rock','blues','metal'] and tags['n3']==['rock','pop','blues'] and tags['n4']==['jazz','country','pop'] and tags['n5']==['funk','rock','pop'] and not any(w in x['t'].lower() for x in data for w in ALLS),{k:tags[k] for k in ['r1','p1','c1','i1','a1','n1','n2','n3','n4','n5']})
+    ok('Style tags: every lesson has 2 to 4 valid tags from the one list, and all nine styles are used', tags_ok and used==set(ALLS) and tags['r0']==['rock','pop','blues'] and tags['p1']==['rock','metal','punk'] and tags['c1']==['rock','pop','country','acoustic'] and tags['n1']==['pop','rock','country'] and tags['n2']==['rock','blues','metal'] and tags['n3']==['rock','pop','blues'] and tags['n4']==['jazz','country','pop'] and tags['n5']==['funk','rock','pop'] and tags['n6']==['blues','rock','punk'] and tags['n7']==['rock','metal','punk'] and tags['n8']==['acoustic','blues','rock'] and tags['n9']==['acoustic','country','pop'] and tags['n10']==['acoustic','country','rock'] and not any(w in x['t'].lower() for x in data for w in ALLS),{k:tags[k] for k in ['r1','p1','c1','i1','a1','n1','n2','n3','n4','n5']})
     ok('Style chips: All plus the nine styles in order, All is the default', [x['s'] for x in a['chips']]==KEYS and [x['txt'] for x in a['chips']]==LABELS and [x['s'] for x in a['chips'] if x['on']]==['all'],a['chips'])
-    ok('All is the default: 36 lessons counted, track counts and full rock list with Day One first', a['list']==['r0','r1','r2','r3','r4','r5','r6'] and a['counts']==[7,6,6,6,6,5] and a['lprog']=='2 / 36 mastered' and a['mchip']=='🎓 2/36 mastered' and a['onTrack']=='rock' and a['style'] is None,{'c':a['counts'],'p':a['lprog'],'m':a['mchip']})
+    ok('All is the default: 41 lessons counted, track counts and full rock list with Day One first', a['list']==['r0','r1','r2','r3','r4','r5','r6'] and a['counts']==[7,6,6,6,6,10] and a['lprog']=='2 / 41 mastered' and a['mchip']=='🎓 2/41 mastered' and a['onTrack']=='rock' and a['style'] is None,{'c':a['counts'],'p':a['lprog'],'m':a['mchip']})
     # pick Metal: only rock lessons tagged metal, counts follow the style across all tracks
     pa.evaluate("document.querySelector('#styles .stl[data-s=metal]').click()");pa.wait_for_timeout(250)
     m=pa.evaluate(S)
     ok('Metal: rock list shows only r2, r4 and r5; the mastered marks stay on r4', m['list']==['r2','r4','r5'] and 'done' in m['items'][1]['cls'] and 'All Boxes' not in ' '.join(x['txt'] for x in m['items']) and [x['s'] for x in m['chips'] if x['on']]==['metal'],m['list'])
-    ok('Metal: track chip counts follow the style (3, 3, 0, 2, 4, 1) and split the 13 lessons in the count line', m['counts']==[3,3,0,2,4,1] and sum(m['counts'])==13 and m['lprog'].endswith('/ 13 mastered') and m['mchip'].endswith('/13 mastered'),m['counts'])
-    ok('Metal: lesson count line and mastered chip follow the style (2 / 13)', m['lprog']=='2 / 13 mastered' and m['mchip']=='🎓 2/13 mastered',m['lprog']+' | '+m['mchip'])
+    ok('Metal: track chip counts follow the style (3, 3, 0, 2, 4, 2) and split the 14 lessons in the count line', m['counts']==[3,3,0,2,4,2] and sum(m['counts'])==14 and m['lprog'].endswith('/ 14 mastered') and m['mchip'].endswith('/14 mastered'),m['counts'])
+    ok('Metal: lesson count line and mastered chip follow the style (2 / 14)', m['lprog']=='2 / 14 mastered' and m['mchip']=='🎓 2/14 mastered',m['lprog']+' | '+m['mchip'])
     ok('Style is saved in localStorage (guitared_style) and old saved progress is unchanged', m['style']=='"metal"' and m['m']=='["r4","p1"]' and m['xp']==200,{'style':m['style'],'m':m['m'],'xp':m['xp']})
     # track and style work together; an empty track shows a note
     pa.evaluate("document.querySelector('#tracks .trk[data-t=craft]').click()");pa.wait_for_timeout(200)
     e=pa.evaluate(S)
-    ok('Craft + Metal: no lessons, a short note shows and the style counts stay', e['onTrack']=='craft' and e['list']==[] and 'No lessons in this track with this style' in e['empty'] and e['lprog']=='2 / 13 mastered' and e['mchip']=='🎓 2/13 mastered' and e['counts']==[3,3,0,2,4,1],{'list':e['list'],'empty':e['empty'][:50],'lprog':e['lprog']})
+    ok('Craft + Metal: no lessons, a short note shows and the style counts stay', e['onTrack']=='craft' and e['list']==[] and 'No lessons in this track with this style' in e['empty'] and e['lprog']=='2 / 14 mastered' and e['mchip']=='🎓 2/14 mastered' and e['counts']==[3,3,0,2,4,2],{'list':e['list'],'empty':e['empty'][:50],'lprog':e['lprog']})
     # switch style with a track still picked: Country on Craft
     pa.evaluate("document.querySelector('#styles .stl[data-s=country]').click()");pa.wait_for_timeout(220)
     c=pa.evaluate(S)
-    ok('Craft + Country: shows c1, c5 and c6; counts show 0 / 9 mastered', c['list']==['c1','c5','c6'] and c['counts']==[3,0,3,2,0,2] and c['lprog']=='0 / 10 mastered' and c['mchip']=='🎓 0/10 mastered' and not c['empty'],{'list':c['list'],'counts':c['counts'],'l':c['lprog']})
+    ok('Craft + Country: shows c1, c5 and c6; counts show 0 / 12 mastered', c['list']==['c1','c5','c6'] and c['counts']==[3,0,3,2,0,4] and c['lprog']=='0 / 12 mastered' and c['mchip']=='🎓 0/12 mastered' and not c['empty'],{'list':c['list'],'counts':c['counts'],'l':c['lprog']})
     pa.evaluate("document.querySelector('#tracks .trk[data-t=next]').click()");pa.wait_for_timeout(200)
     nx=pa.evaluate(S)
-    ok('Next Steps + Country: shows Scale Recipe and The 4th Wheel', nx['list']==['n1','n4'] and 'Scale Recipe' in nx['items'][0]['txt'] and 'The 4th Wheel' in nx['items'][1]['txt'] and nx['lprog']=='0 / 10 mastered',nx['list'])
+    ok('Next Steps + Country: shows Scale Recipe, The 4th Wheel, Pluck a Chord and Where You Strum', nx['list']==['n1','n4','n9','n10'] and 'Scale Recipe' in nx['items'][0]['txt'] and 'The 4th Wheel' in nx['items'][1]['txt'] and 'Pluck a Chord' in nx['items'][2]['txt'] and 'Where You Strum' in nx['items'][3]['txt'] and nx['lprog']=='0 / 12 mastered',nx['list'])
     pa.evaluate("document.querySelector('#styles .stl[data-s=pop]').click()");pa.wait_for_timeout(200)
     pp=pa.evaluate(S)
-    ok('Next Steps + Pop: shows Scale Recipe, 3-Note Chord Slide, The 4th Wheel and Make It Groove, and the pop totals are 15 lessons', pp['list']==['n1','n3','n4','n5'] and '3-Note Chord Slide' in pp['items'][1]['txt'] and 'The 4th Wheel' in pp['items'][2]['txt'] and 'Make It Groove' in pp['items'][3]['txt'] and pp['lprog']=='0 / 15 mastered' and pp['mchip']=='🎓 0/15 mastered' and pp['counts']==[1,1,6,3,0,4],{'c':pp['counts'],'l':pp['lprog']})
+    ok('Next Steps + Pop: shows Scale Recipe, 3-Note Chord Slide, The 4th Wheel, Make It Groove and Pluck a Chord, and the pop totals are 16 lessons', pp['list']==['n1','n3','n4','n5','n9'] and '3-Note Chord Slide' in pp['items'][1]['txt'] and 'The 4th Wheel' in pp['items'][2]['txt'] and 'Make It Groove' in pp['items'][3]['txt'] and 'Pluck a Chord' in pp['items'][4]['txt'] and pp['lprog']=='0 / 16 mastered' and pp['mchip']=='🎓 0/16 mastered' and pp['counts']==[1,1,6,3,0,5],{'c':pp['counts'],'l':pp['lprog']})
     # reload: the last picked style (set to Country now) comes back, progress is untouched
     pa.evaluate("document.querySelector('#styles .stl[data-s=country]').click()");pa.wait_for_timeout(200)
     pa.reload();pa.wait_for_timeout(1300)
     rl=pa.evaluate(S)
-    ok('Reload: the saved style (Country) returns, rock lists r1, r2 and r3 (Day One has no country tag), progress is unchanged', [x['s'] for x in rl['chips'] if x['on']]==['country'] and rl['onTrack']=='rock' and rl['list']==['r1','r2','r3'] and rl['counts']==[3,0,3,2,0,2] and rl['lprog']=='0 / 10 mastered' and rl['mchip']=='🎓 0/10 mastered' and rl['m']=='["r4","p1"]' and rl['xp']==200,{'list':rl['list'],'l':rl['lprog'],'c':rl['counts']})
+    ok('Reload: the saved style (Country) returns, rock lists r1, r2 and r3 (Day One has no country tag), progress is unchanged', [x['s'] for x in rl['chips'] if x['on']]==['country'] and rl['onTrack']=='rock' and rl['list']==['r1','r2','r3'] and rl['counts']==[3,0,3,2,0,4] and rl['lprog']=='0 / 12 mastered' and rl['mchip']=='🎓 0/12 mastered' and rl['m']=='["r4","p1"]' and rl['xp']==200,{'list':rl['list'],'l':rl['lprog'],'c':rl['counts']})
     # open lesson rules: a lesson in the new style stays open; one outside it closes
     pa.evaluate("document.querySelector('#styles .stl[data-s=all]').click()");pa.wait_for_timeout(200)
     pa.click('#llist .li[data-id=r1]');pa.wait_for_timeout(350)
@@ -1380,7 +1382,7 @@ def group_p19(p, b):
         cb=b.new_context(viewport={'width':1280,'height':900});cb.add_init_script(full+"localStorage.setItem('guitared_mastered',JSON.stringify(['c1']));localStorage.setItem('guitared_style',%s);"%repr(bad))
         pb=cb.new_page();eb=[];pb.on('pageerror',lambda e:eb.append(str(e)));pb.goto(U);pb.wait_for_timeout(1300)
         fb=pb.evaluate(S)
-        ok('Saved style %s falls back to All with old progress intact'%bad, [x['s'] for x in fb['chips'] if x['on']]==['all'] and fb['list']==['r0','r1','r2','r3','r4','r5','r6'] and fb['counts']==[7,6,6,6,6,5] and fb['lprog']=='1 / 36 mastered' and fb['mchip']=='🎓 1/36 mastered' and fb['m']=='["c1"]' and not eb,{'on':[x['s'] for x in fb['chips'] if x['on']],'l':fb['lprog'],'err':eb})
+        ok('Saved style %s falls back to All with old progress intact'%bad, [x['s'] for x in fb['chips'] if x['on']]==['all'] and fb['list']==['r0','r1','r2','r3','r4','r5','r6'] and fb['counts']==[7,6,6,6,6,10] and fb['lprog']=='1 / 41 mastered' and fb['mchip']=='🎓 1/41 mastered' and fb['m']=='["c1"]' and not eb,{'on':[x['s'] for x in fb['chips'] if x['on']],'l':fb['lprog'],'err':eb})
         cb.close()
     # opening a lesson that the filter hides (guide next step) clears the filter to All and saves it
     ce=b.new_context(viewport={'width':1280,'height':900});ce.add_init_script(full+"localStorage.setItem('guitared_steps',JSON.stringify(['tuner']));localStorage.setItem('guitared_mastered',JSON.stringify(['r0','r1']));localStorage.setItem('guitared_style','\"jazz\"');")
@@ -1388,13 +1390,13 @@ def group_p19(p, b):
     g0=pe.evaluate("()=>({title:document.getElementById('nupTitle').textContent,style:localStorage.getItem('guitared_style'),chips:[...document.querySelectorAll('#styles .stl.on')].map(x=>x.dataset.s),list:[...document.querySelectorAll('#llist .li')].map(x=>x.dataset.id)})")
     pe.click('#nupGo');pe.wait_for_timeout(400)
     g1=pe.evaluate(S)
-    ok('Opening a lesson the style filter hides (guide next step) clears the filter to All and saves it', g0['title']=='Lesson 1 — Power Chords' and g0['style']=='"jazz"' and g0['chips']==['jazz'] and g0['list']==['r4','r5','r6'] and g1['studio'] and g1['r1title']=='Power Chords' and g1['onTrack']=='punk' and g1['list']==['p1','p2','p3','p4','p5','p6'] and g1['items'][0]['cls'].find('on')>=0 and [x['s'] for x in g1['chips'] if x['on']]==['all'] and g1['style']=='"all"' and g1['counts']==[7,6,6,6,6,5] and g1['lprog']=='2 / 36 mastered' and g1['mchip']=='🎓 2/36 mastered' and g1['m']=='["r0","r1"]' and not ee,{'g0':g0,'title':g1['r1title'],'on':[x['s'] for x in g1['chips'] if x['on']],'style':g1['style'],'list':g1['list']})
+    ok('Opening a lesson the style filter hides (guide next step) clears the filter to All and saves it', g0['title']=='Lesson 1 — Power Chords' and g0['style']=='"jazz"' and g0['chips']==['jazz'] and g0['list']==['r4','r5','r6'] and g1['studio'] and g1['r1title']=='Power Chords' and g1['onTrack']=='punk' and g1['list']==['p1','p2','p3','p4','p5','p6'] and g1['items'][0]['cls'].find('on')>=0 and [x['s'] for x in g1['chips'] if x['on']]==['all'] and g1['style']=='"all"' and g1['counts']==[7,6,6,6,6,10] and g1['lprog']=='2 / 41 mastered' and g1['mchip']=='🎓 2/41 mastered' and g1['m']=='["r0","r1"]' and not ee,{'g0':g0,'title':g1['r1title'],'on':[x['s'] for x in g1['chips'] if x['on']],'style':g1['style'],'list':g1['list']})
     ce.close()
     # docs text
     rd=open(str(Path(ROOT,'README.txt')),encoding='utf-8').read();cl=open(str(Path(ROOT,'CHANGELOG.txt')),encoding='utf-8').read();doc=open(str(Path(ROOT,'docs','new-lessons-berklee.md')),encoding='utf-8').read()
     ct=cl.lstrip('\ufeff').find("WHAT'S NEW IN 2.13.20")
     ok('README and CHANGELOG: the 2.13.21 note is on top and the style filter docs and saved keys stay', "WHAT'S NEW IN 2.13.21" in rd and "WHAT'S NEW IN 2.13.20" in rd and 'Make It Groove' in rd and 'guitared_makeItGroove' in rd and 'guitared_makeItGroove' in cl and cl.find("WHAT'S NEW IN 2.13.21")>=0 and cl.find("WHAT'S NEW IN 2.13.21")<ct and "WHAT'S NEW IN 2.13.19" in rd and "WHAT'S NEW IN 2.13.18" in rd and "WHAT'S NEW IN 2.13.17" in rd and 'One Scale, Every Position' in rd and '3-Note Chord Slide' in rd and 'The 4th Wheel' in rd and 'Style filter: each lesson has 2 to 4' in rd and ct>=0 and ct<cl.find("WHAT'S NEW IN 2.13.19") and 'guitared_style' in cl and 'Acoustic, Jazz' in cl and 'styles:[...]' in cl and 'clears the style filter to All' in cl and 'guitared_scalePositions' in rd and 'guitared_chordSlide' in rd and 'guitared_fourthWheel' in rd and 'guitared_fourthWheel' in cl and 'hiZone' in rd,{'ct':ct})
-    ok('Docs pack: all 10 new lessons list style tags, lessons 2, 3, 4 and 5 are marked built, and the given examples match', doc.count('Style tags:')==10 and 'Style tags: pop, rock, country.' in doc and 'Style tags: funk, rock, pop.' in doc and 'Style tags: rock, blues, metal.' in doc and 'Style tags: blues, rock, punk.' in doc and 'Style tags: acoustic, blues, rock.' in doc and 'Style tags: jazz, country, pop.' in doc and 'rock, metal, punk, blues, country, funk, pop, acoustic, jazz' in doc and 'Built in v2.13.17 as lesson n2' in doc and 'Built in v2.13.19 as lesson n3' in doc and 'Built in v2.13.20 as lesson n4' in doc and 'Built in v2.13.21 as lesson n5' in doc and 'Lessons 1, 2, 3, 4 and 5 are built' in doc and 'plan for lessons 6 to 10' in doc,{'n':doc.count('Style tags:')})
+    ok('Docs pack: all 10 new lessons list style tags, lessons 2 to 10 are marked built, and the given examples match', doc.count('Style tags:')==10 and 'Style tags: pop, rock, country.' in doc and 'Style tags: funk, rock, pop.' in doc and 'Style tags: rock, blues, metal.' in doc and 'Style tags: blues, rock, punk.' in doc and 'Style tags: acoustic, blues, rock.' in doc and 'Style tags: jazz, country, pop.' in doc and 'rock, metal, punk, blues, country, funk, pop, acoustic, jazz' in doc and 'Built in v2.13.17 as lesson n2' in doc and 'Built in v2.13.19 as lesson n3' in doc and 'Built in v2.13.20 as lesson n4' in doc and 'Built in v2.13.21 as lesson n5' in doc and 'Lessons 1 to 10 are built' in doc and 'Built in v2.13.28 as lesson n6' in doc and 'Built in v2.13.28 as lesson n10' in doc and 'not built yet' not in doc and 'Plan only' not in doc,{'n':doc.count('Style tags:')})
 
 
 @group('p20', 'Next Steps lesson 2: One Scale, Every Position')
@@ -1405,7 +1407,7 @@ def group_p20(p, b):
     pg=c.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.goto(U);pg.wait_for_timeout(1300)
     pg.evaluate("document.querySelector('#tracks .trk[data-t=next]').click()");pg.wait_for_timeout(250)
     lst=pg.evaluate("""()=>({items:[...document.querySelectorAll('#llist .li')].map(x=>({id:x.dataset.id,txt:x.querySelector('span').textContent.trim()})),prog:document.getElementById('lprog').textContent,chip:document.getElementById('mchip').textContent,tags:__gtdLessonNames.all().filter(x=>x.id==='n2')[0].styles})""")
-    ok('Lesson 2: Next Steps lists Scale Recipe, One Scale, Every Position, 3-Note Chord Slide, The 4th Wheel and Make It Groove, with 36 lessons and three style tags', [x['id'] for x in lst['items']]==['n1','n2','n3','n4','n5'] and 'Scale Recipe' in lst['items'][0]['txt'] and 'One Scale, Every Position' in lst['items'][1]['txt'] and '3-Note Chord Slide' in lst['items'][2]['txt'] and 'The 4th Wheel' in lst['items'][3]['txt'] and 'Make It Groove' in lst['items'][4]['txt'] and lst['prog']=='1 / 36 mastered' and lst['chip']=='🎓 1/36 mastered' and lst['tags']==['rock','blues','metal'],lst)
+    ok('Lesson 2: Next Steps lists Scale Recipe, One Scale, Every Position, 3-Note Chord Slide, The 4th Wheel and Make It Groove, with 41 lessons and three style tags', [x['id'] for x in lst['items']]==['n%d'%i for i in range(1,11)] and 'Scale Recipe' in lst['items'][0]['txt'] and 'One Scale, Every Position' in lst['items'][1]['txt'] and '3-Note Chord Slide' in lst['items'][2]['txt'] and 'The 4th Wheel' in lst['items'][3]['txt'] and 'Make It Groove' in lst['items'][4]['txt'] and lst['prog']=='1 / 41 mastered' and lst['chip']=='🎓 1/41 mastered' and lst['tags']==['rock','blues','metal'],lst)
     pg.click('#llist .li[data-id=n2]');pg.wait_for_timeout(400)
     lr=pg.evaluate("""()=>({rule:document.querySelector('#pLearn .rule').textContent,why:document.querySelector('#pLearn .why').textContent,pts:document.querySelectorAll('#pLearn .pts .pt').length,extra:[...document.querySelectorAll('#lessonExtra .tip')].map(x=>x.textContent),title:document.querySelector('#stage .lh h3').textContent,src:document.querySelector('#stage .src').textContent,hash:location.hash})""")
     ok('Lesson 2: the rule gives position, first-finger fret and the four-fret box', lr['title']=='One Scale, Every Position' and 'position' in lr['rule'] and 'First position is fret 1' in lr['rule'] and 'Second position is fret 2' in lr['rule'] and 'first finger fret, then +1, +2 and +3' in lr['rule'] and 'every position' in lr['rule'] and 'new part of the neck' in lr['why'] and lr['pts']==3 and lr['hash']=='#studio/n2/learn' and lr['src'].startswith('Berklee · Guitar Scale Basics'),{'rule':lr['rule'][:140],'why':lr['why'][:80]})
@@ -1485,7 +1487,7 @@ def group_p21(p, b):
     pg=c.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.goto(U);pg.wait_for_timeout(1300)
     pg.evaluate("document.querySelector('#tracks .trk[data-t=next]').click()");pg.wait_for_timeout(250)
     lst=pg.evaluate("""()=>({items:[...document.querySelectorAll('#llist .li')].map(x=>({id:x.dataset.id,txt:x.querySelector('span').textContent.trim()})),prog:document.getElementById('lprog').textContent,chip:document.getElementById('mchip').textContent,tags:__gtdLessonNames.all().filter(x=>x.id==='n3')[0].styles})""")
-    ok('Lesson 3: Next Steps lists Scale Recipe, One Scale, Every Position, 3-Note Chord Slide, The 4th Wheel then Make It Groove, with 36 lessons and three style tags', [x['id'] for x in lst['items']]==['n1','n2','n3','n4','n5'] and '3-Note Chord Slide' in lst['items'][2]['txt'] and 'The 4th Wheel' in lst['items'][3]['txt'] and 'Make It Groove' in lst['items'][4]['txt'] and lst['prog']=='1 / 36 mastered' and lst['chip']=='🎓 1/36 mastered' and lst['tags']==['rock','pop','blues'],lst)
+    ok('Lesson 3: Next Steps lists Scale Recipe, One Scale, Every Position, 3-Note Chord Slide, The 4th Wheel then Make It Groove, with 41 lessons and three style tags', [x['id'] for x in lst['items']]==['n%d'%i for i in range(1,11)] and '3-Note Chord Slide' in lst['items'][2]['txt'] and 'The 4th Wheel' in lst['items'][3]['txt'] and 'Make It Groove' in lst['items'][4]['txt'] and lst['prog']=='1 / 41 mastered' and lst['chip']=='🎓 1/41 mastered' and lst['tags']==['rock','pop','blues'],lst)
     pg.click('#llist .li[data-id=n3]');pg.wait_for_timeout(400)
     lr=pg.evaluate("""()=>({rule:document.querySelector('#pLearn .rule').textContent,why:document.querySelector('#pLearn .why').textContent,pts:document.querySelectorAll('#pLearn .pts .pt').length,extra:[...document.querySelectorAll('#lessonExtra .tip')].map(x=>x.textContent),title:document.querySelector('#stage .lh h3').textContent,src:document.querySelector('#stage .src').textContent,hash:location.hash,deep:[...document.querySelectorAll('#pLearn .deep')].map(x=>x.textContent).join(' ')})""")
     ok('Lesson 3: the rule gives triad, 1-3-5 and the top-three-string shape, and the lesson text is complete', lr['title']=='3-Note Chord Slide' and 'triad' in lr['rule'] and 'three-note chord' in lr['rule'] and '1, the 3 and the 5' in lr['rule'] and 'fret N on strings 1 and 2, and fret N + 1 on string 3' in lr['rule'] and 'Slide the shape to change key' in lr['rule'] and 'three-note shape' in lr['why'] and lr['pts']==3 and lr['hash']=='#studio/n3/learn' and lr['src'].startswith('Berklee · Playing and Understanding Triads') and 'Waiting for a new shape for a new key' in lr['deep'] and 'Say the three notes before you play' in lr['deep'],{'rule':lr['rule'][:150],'why':lr['why'][:80]})
@@ -1575,7 +1577,7 @@ def group_p22(p, b):
     pg=c.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.goto(U);pg.wait_for_timeout(1300)
     pg.evaluate("document.querySelector('#tracks .trk[data-t=next]').click()");pg.wait_for_timeout(250)
     lst=pg.evaluate("""()=>({items:[...document.querySelectorAll('#llist .li')].map(x=>({id:x.dataset.id,txt:x.querySelector('span').textContent.trim()})),prog:document.getElementById('lprog').textContent,chip:document.getElementById('mchip').textContent,tags:__gtdLessonNames.all().filter(x=>x.id==='n4')[0].styles})""")
-    ok('Lesson 4: Next Steps lists five lessons ending with Make It Groove, with 36 lessons and three style tags', [x['id'] for x in lst['items']]==['n1','n2','n3','n4','n5'] and 'The 4th Wheel' in lst['items'][3]['txt'] and 'Make It Groove' in lst['items'][4]['txt'] and lst['prog']=='1 / 36 mastered' and lst['chip']=='🎓 1/36 mastered' and lst['tags']==['jazz','country','pop'],lst)
+    ok('Lesson 4: Next Steps lists ten lessons ending with Where You Strum, with 41 lessons and three style tags', [x['id'] for x in lst['items']]==['n%d'%i for i in range(1,11)] and 'The 4th Wheel' in lst['items'][3]['txt'] and 'Make It Groove' in lst['items'][4]['txt'] and lst['prog']=='1 / 41 mastered' and lst['chip']=='🎓 1/41 mastered' and lst['tags']==['jazz','country','pop'],lst)
     pg.click('#llist .li[data-id=n4]');pg.wait_for_timeout(400)
     lr=pg.evaluate("""()=>({rule:document.querySelector('#pLearn .rule').textContent,why:document.querySelector('#pLearn .why').textContent,pts:document.querySelectorAll('#pLearn .pts .pt').length,extra:[...document.querySelectorAll('#lessonExtra .tip')].map(x=>x.textContent),title:document.querySelector('#stage .lh h3').textContent,src:document.querySelector('#stage .src').textContent,hash:location.hash,deep:[...document.querySelectorAll('#pLearn .deep')].map(x=>x.textContent).join(' ')})""")
     ok('Lesson 4: the rule gives a 4th as 5 frets, the string rule and all 12 notes', lr['title']=='The 4th Wheel' and '4th' in lr['rule'] and 'jump of 5 frets' in lr['rule'] and 'C up to F' in lr['rule'] and 'same fret on the next string up, plus one extra fret across the B string' in lr['rule'] and 'all 12 notes' in lr['rule'] and 'come back to the start' in lr['rule'] and 'Many songs change chord this way' in lr['why'] and lr['pts']==3 and lr['hash']=='#studio/n4/learn' and lr['src'].startswith('Berklee · Playing and Understanding Triads') and 'Counting a 4th as four frets' in lr['deep'] and 'Say the next key before you tap it' in lr['deep'],{'rule':lr['rule'][:160],'why':lr['why'][:80]})
@@ -1670,7 +1672,7 @@ def group_p23(p, b):
     pg=c.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.goto(U);pg.wait_for_timeout(1300)
     pg.evaluate("document.querySelector('#tracks .trk[data-t=next]').click()");pg.wait_for_timeout(250)
     lst=pg.evaluate("""()=>({items:[...document.querySelectorAll('#llist .li')].map(x=>({id:x.dataset.id,txt:x.querySelector('span').textContent.trim()})),prog:document.getElementById('lprog').textContent,chip:document.getElementById('mchip').textContent,tags:__gtdLessonNames.all().filter(x=>x.id==='n5')[0].styles})""")
-    ok('Lesson 5: Next Steps lists five lessons ending with Make It Groove, with 36 lessons and three style tags', [x['id'] for x in lst['items']]==['n1','n2','n3','n4','n5'] and 'Make It Groove' in lst['items'][4]['txt'] and lst['prog']=='1 / 36 mastered' and lst['chip']=='🎓 1/36 mastered' and lst['tags']==['funk','rock','pop'],lst)
+    ok('Lesson 5: Next Steps lists ten lessons ending with Where You Strum, with 41 lessons and three style tags', [x['id'] for x in lst['items']]==['n%d'%i for i in range(1,11)] and 'Make It Groove' in lst['items'][4]['txt'] and lst['prog']=='1 / 41 mastered' and lst['chip']=='🎓 1/41 mastered' and lst['tags']==['funk','rock','pop'],lst)
     pg.click('#llist .li[data-id=n5]');pg.wait_for_timeout(400)
     lr=pg.evaluate("""()=>({rule:document.querySelector('#pLearn .rule').textContent,why:document.querySelector('#pLearn .why').textContent,pts:document.querySelectorAll('#pLearn .pts .pt').length,extra:[...document.querySelectorAll('#lessonExtra .tip')].map(x=>x.textContent),title:document.querySelector('#stage .lh h3').textContent,src:document.querySelector('#stage .src').textContent,hash:location.hash,deep:[...document.querySelectorAll('#pLearn .deep')].map(x=>x.textContent).join(' ')})""")
     ok('Lesson 5: the rule gives rhythm, space and the six tools, and the lesson text is complete', lr['title']=='Make It Groove' and 'exercise' in lr['rule'] and 'Rhythm and space' in lr['rule'] and 'rests, a rhythm pattern, triplets, repeats, rests that move notes, and held notes' in lr['rule'] and 'only the timing changes' in lr['rule'] and 'A C D E G A' in lr['why'] and 'metronome' in lr['why'] and lr['pts']==3 and lr['hash']=='#studio/n5/learn' and lr['src'].startswith('Berklee · Rhythmic Variation and Development') and 'Playing every note with the same length' in lr['deep'] and 'Clap the rhythm of the plain phrase first' in lr['deep'],{'rule':lr['rule'][:160],'why':lr['why'][:80]})
@@ -1789,7 +1791,7 @@ def group_p24(p, b):
     c=b.new_context(viewport={'width':1100,'height':850});c.add_init_script(simple)
     pg=c.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.goto(U);pg.wait_for_timeout(1300)
     st=pg.evaluate("""()=>({ids:[...document.querySelectorAll('#llist .li')].map(x=>x.dataset.id),items:[...document.querySelectorAll('#llist .li')].map(x=>x.querySelector('span').textContent.trim()),counts:[...document.querySelectorAll('#tracks .trk')].map(x=>+x.querySelector('u').textContent),prog:document.getElementById('lprog').textContent,chip:document.getElementById('mchip').textContent,all:__gtdLessonNames.all().length,r0:__gtdLessonNames.all().filter(x=>x.id==='r0')[0],find:__gtdLessonNames.find('day one'),r1src:__gtdLessonNames.all().filter(x=>x.id==='r1')[0].src,steps:[...document.querySelectorAll('#fSteps li')].map(x=>({txt:x.textContent,btn:x.querySelector('button')?x.querySelector('button').textContent:'',id:x.querySelector('button')?(x.querySelector('button').dataset.id||''):''})),sub:document.getElementById('shSub').textContent,hero:document.getElementById('gwelcome').textContent,docs:document.querySelector('meta[name=description]').content})""")
-    ok('Day One: it is lesson 1 in Learn and first in Lead Guitar before Find Any Note, with 36 lessons and Lead Guitar 7', st['ids'][:2]==['r0','r1'] and 'Day One' in st['items'][0] and 'Find Any Note' in st['items'][1] and st['counts']==[7,6,6,6,6,5] and st['all']==36 and st['prog']=='0 / 36 mastered' and st['chip']=='🎓 0/36 mastered' and st['r0']['t']=='Day One' and st['r0']['src']=='First day with the guitar' and st['r0']['styles']==['rock','pop','blues'] and st['find']==['r0'] and st['r1src']=='Lead Guitar · ch.1' and '36 lessons' in st['hero'] and '36 guitar lessons' in st['docs'] and 'Day One' in st['docs'],{'ids':st['ids'],'c':st['counts'],'r0':st['r0']})
+    ok('Day One: it is lesson 1 in Learn and first in Lead Guitar before Find Any Note, with 41 lessons and Lead Guitar 7', st['ids'][:2]==['r0','r1'] and 'Day One' in st['items'][0] and 'Find Any Note' in st['items'][1] and st['counts']==[7,6,6,6,6,10] and st['all']==41 and st['prog']=='0 / 41 mastered' and st['chip']=='🎓 0/41 mastered' and st['r0']['t']=='Day One' and st['r0']['src']=='First day with the guitar' and st['r0']['styles']==['rock','pop','blues'] and st['find']==['r0'] and st['r1src']=='Lead Guitar · ch.1' and '41 lessons' in st['hero'] and '41 guitar lessons' in st['docs'] and 'Day One' in st['docs'],{'ids':st['ids'],'c':st['counts'],'r0':st['r0']})
     ok('Day One: the first steps card keeps 5 steps, and step 3 opens r0 and reads its title from the lesson data', len(st['steps'])==5 and st['sub'].startswith('0 / 5 done') and 'tune' in st['steps'][0]['txt'].lower() and 'Lesson 1: Day One' in st['steps'][2]['txt'] and st['steps'][2]['btn']=='Start lesson 1' and st['steps'][2]['id']=='r0' and 'first chord in Power Chords' in st['steps'][3]['txt'],st['steps'][2:4])
     pg.click('#fSteps li:nth-child(3) button');pg.wait_for_timeout(450)
     lr=pg.evaluate("""()=>{const parts=[...document.querySelectorAll('#doParts .dopart')];const svgs=[...document.querySelectorAll('#doParts .dodia-svg svg, #doParts .dbox svg')];return {hash:location.hash,title:document.querySelector('#stage .lh h3').textContent,src:document.querySelector('#stage .src').textContent,open:document.getElementById('studio').classList.contains('open'),parts:parts.map(x=>({k:x.dataset.part,h:x.querySelector('h4').textContent,txt:x.querySelector('.dotxt').textContent})),next:document.querySelector('.donext').textContent,fullDisp:getComputedStyle(document.getElementById('doFull')).display,tuneBtn:parts[1]?{txt:parts[1].querySelector('[data-a=goto]').textContent,go:parts[1].querySelector('[data-a=goto]').dataset.s}:null,w:svgs.map(x=>Math.round(x.getBoundingClientRect().width)),box:[...document.querySelectorAll('#doChordBox .dot')].map(x=>({t:x.querySelector('.dt').textContent,tr:x.getAttribute('transform')})),opens:document.querySelectorAll('#doChordBox .dopen').length,boxNums:[...document.querySelectorAll('#doChordBox .dnum')].map(x=>x.textContent),neckTxt:[...document.querySelectorAll('#doParts [data-part=note] svg text')].map(x=>x.textContent),tuneNums:[...document.querySelectorAll('#doParts [data-part=tune] svg text')].map(x=>x.textContent),noteBtn:parts[2].querySelector('[data-do]').textContent,chordBtn:parts[3].querySelector('[data-do]').textContent}}""")
@@ -1903,7 +1905,7 @@ def group_p24(p, b):
         p5.click('#qfoot button[data-a=qnext]');p5.wait_for_timeout(230)
     qres=p5.evaluate("""()=>({txt:document.querySelector('#qin .res').textContent,stats:[...document.querySelectorAll('#qin .rstats .rs b')].map(x=>x.textContent),marks:__gtdDayOne.quiz()['marks'].slice(),mastered:JSON.parse(localStorage.getItem('guitared_mastered')||'[]'),xp:__gtdDaily.P.xp,saved:JSON.parse(localStorage.getItem('guitared_dayOne')||'null'),badge:document.querySelector('#stage .badge').textContent})""")
     ok('Day One quiz: 7 of 10 masters the lesson for +30 XP, with the next-lesson line reading Find Any Note', allok and partial and qres['marks']==[True]*7+[False]*3 and qres['stats'][:2]==['7/10','70%'] and 'LESSON MASTERED' in qres['txt'] and 'Next: 🗺️ Find Any Note.' in qres['txt'] and qres['mastered']==['r0'] and qres['xp']==32 and qres['badge']=='✅ Mastered',{'marks':qres['marks'],'st':qres['stats'],'xp':qres['xp'],'partial':partial})
-    ok('Day One quiz: the best score is saved with the widget state and the quiz used all four types', qres['saved']['best']==7 and qres['saved']['done'] is True and seen=={'mc','click','ear','dchord'} and qres['stats'][2]=='1/36',{'saved':qres['saved'],'seen':seen,'stats':qres['stats']})
+    ok('Day One quiz: the best score is saved with the widget state and the quiz used all four types', qres['saved']['best']==7 and qres['saved']['done'] is True and seen=={'mc','click','ear','dchord'} and qres['stats'][2]=='1/41',{'saved':qres['saved'],'seen':seen,'stats':qres['stats']})
     p5.evaluate("()=>{const r=document.querySelector('#qin [data-a=qretry]');if(r)r.click()}");p5.wait_for_timeout(280)
     for qi in range(10):
         q=p5.evaluate("__gtdDayOne.quiz()");qq=q['q']
@@ -2110,18 +2112,18 @@ def group_p26(p, b):
     ok('Song Mode: a second song opens and plays after a stop',s2['on'] and s2['id']=='s2' and s2['title']=='Midnight Walk',s2)
     ok('Song Mode: no JS errors',not errs,errs)
     c.close()
-    # B: Next Up walks all 36 lessons ending in n1 to n5
-    ALLIDS=['r0']+[t+str(i) for t in 'rpcia' for i in range(1,7)]+['n%d'%i for i in range(1,6)]
+    # B: Next Up walks all 41 lessons ending in n1 to n10
+    ALLIDS=['r0']+[t+str(i) for t in 'rpcia' for i in range(1,7)]+['n%d'%i for i in range(1,11)]
     NOTNEXT=[x for x in ALLIDS if not x.startswith('n')]
     STEPS=json.dumps(['note','key','mode','tuner','metro','highway','tabs','lesson','demo','quiz','coach','recall','plan'])
-    WANT=[('n1','Scale Recipe'),('n2','One Scale, Every Position'),('n3','3-Note Chord Slide'),('n4','The 4th Wheel'),('n5','Make It Groove')]
+    WANT=[('n1','Scale Recipe'),('n2','One Scale, Every Position'),('n3','3-Note Chord Slide'),('n4','The 4th Wheel'),('n5','Make It Groove'),('n6','The 12-Bar Jam'),('n7','How You Hit It'),('n8','Open D Tuning'),('n9','Pluck a Chord'),('n10','Where You Strum')]
     got=[]
-    for k in range(5):
+    for k in range(10):
         mast=NOTNEXT+['n%d'%(i+1) for i in range(k)]
         ck,pk,ek=ctx("localStorage.setItem('guitared_steps',JSON.stringify(%s));localStorage.setItem('guitared_mastered',JSON.stringify(%s));"%(STEPS,json.dumps(mast)))
         got.append(pk.evaluate("()=>({id:document.getElementById('nupGo').dataset.id,title:document.getElementById('nupTitle').textContent})"))
         ck.close()
-    ok('Next Up: after all earlier lessons it offers n1, then n2 to n5',[g['id'] for g in got]==[w[0] for w in WANT] and all(w[1] in g['title'] for w,g in zip(WANT,got)),got)
+    ok('Next Up: after all earlier lessons it offers n1, then n2 to n10',[g['id'] for g in got]==[w[0] for w in WANT] and all(w[1] in g['title'] for w,g in zip(WANT,got)),got)
     cf,pf,ef=ctx()
     fr=pf.evaluate("()=>({id:document.getElementById('nupGo').dataset.id,title:document.getElementById('nupTitle').textContent})")
     ok('Next Up: a fresh profile starts at the first spine lesson, Day One',fr['id']=='r0' and 'Day One' in fr['title'],fr)
@@ -2130,7 +2132,7 @@ def group_p26(p, b):
     tour=open(str(Path(ROOT,'src','js','25-learn-guide-tour.js')),encoding='utf-8').read()
     m=re.search(r'const SPINE=\[(.*?)\];',tour,re.S)
     spine=re.findall(r"'([^']+)'",m.group(1)) if m else []
-    ok('Spine: 36 unique lesson ids ending with n1 to n5, and the comment says thirty-six',len(spine)==36 and len(set(spine))==36 and set(spine)==set(ALLIDS) and spine[-5:]==['n1','n2','n3','n4','n5'] and 'all thirty-six lessons' in tour and 'thirty-one' not in tour,spine)
+    ok('Spine: 41 unique lesson ids ending with n1 to n10, and the comment says forty-one',len(spine)==41 and len(set(spine))==41 and set(spine)==set(ALLIDS) and spine[-10:]==['n%d'%i for i in range(1,11)] and 'all forty-one lessons' in tour and 'thirty-one' not in tour,spine)
     # C: boss retry message and buttons
     STAGE1=['r0','c1','c3','p1','r1','c2','p2']
     cb,pb,eb=ctx("localStorage.setItem('guitared_mastered',JSON.stringify(%s));"%json.dumps(STAGE1))
@@ -2178,7 +2180,7 @@ def group_p26(p, b):
     top=open(str(Path(ROOT,'src','html','01-shell-top.html')),encoding='utf-8').read()
     foot=open(str(Path(ROOT,'src','html','16-shell-bottom.html')),encoding='utf-8').read()
     rel=open(str(Path(ROOT,'tools','release.py')),encoding='utf-8').read()
-    ok('Counts: README, hero, footer and tour say 12 course lessons and 24 original lessons','the other 24 are originals' in rd and '24 original lessons' in top and '24 original lessons' in foot and 'twenty-four original lessons' in tour and '24 original lessons' in tour and '18 original' not in (rd+top+foot+tour) and 'eighteen original' not in tour and '18 written' not in tour)
+    ok('Counts: README, hero, footer and tour say 12 course lessons and 29 original lessons','the other 29 are originals' in rd and '29 original lessons' in top and '29 original lessons' in foot and 'twenty-nine original lessons' in tour and '29 original lessons' in tour and '18 original' not in (rd+top+foot+tour) and 'eighteen original' not in tour and '18 written' not in tour)
     ok('README file list: only the docs file that exists is named','new-lessons-berklee.md' in rd.split('FILES IN THIS FOLDER')[-1] and 'fretflip-useful.md' not in rd and 'lessons-variation-brainstorm.md' not in rd)
     ok('Release zip: docs/new-lessons-berklee.md is in the zip list',"'docs/new-lessons-berklee.md'" in rel)
     bat=open(str(Path(ROOT,'serve.bat')),encoding='utf-8').read().replace('\r','')
@@ -2315,13 +2317,21 @@ def group_p27(p, b):
     # D: version, service worker cache and docs
     swjs=open(str(Path(ROOT,'sw.js')),encoding='utf-8').read();top=open(str(Path(ROOT,'src','html','01-shell-top.html')),encoding='utf-8').read();bot=open(str(Path(ROOT,'src','html','16-shell-bottom.html')),encoding='utf-8').read()
     rd=open(str(Path(ROOT,'README.txt')),encoding='utf-8').read();cl=open(str(Path(ROOT,'CHANGELOG.txt')),encoding='utf-8').read()
-    ok('Version 2.13.27: sw.js cache name, header, footer and README agree',"const CACHE = 'guitared-v2.13.27';" in swjs and 'guitared-v2.13.26' not in swjs and '<em>v2.13.27</em>' in top and '<em>v2.13.26</em>' not in top and 'Guitared v2.13.27 ·' in bot and 'Guitared v2.13.26 ·' not in bot and rd.startswith('GUITARED v2.13.27') and 'cache guitared-v2.13.27' in rd and 'cache guitared-v2.13.26' not in rd,{'sw':"guitared-v2.13.27" in swjs,'rd':rd[:40]})
-    ok('Version 2.13.27: the built index.html shows v2.13.27 in the header and footer','<em>v2.13.27</em>' in htm and 'Guitared v2.13.27 ·' in htm and 'v2.13.26</em>' not in htm,'')
+    ok('Version 2.13.29: sw.js cache name, header, footer and README agree',"const CACHE = 'guitared-v2.13.29';" in swjs and 'guitared-v2.13.28' not in swjs and '<em>v2.13.29</em>' in top and '<em>v2.13.28</em>' not in top and 'Guitared v2.13.29 ·' in bot and 'Guitared v2.13.28 ·' not in bot and rd.startswith('GUITARED v2.13.29') and 'cache guitared-v2.13.29' in rd and 'cache guitared-v2.13.28' not in rd,{'sw':'guitared-v2.13.29' in swjs,'rd':rd[:40]})
+    ok('Version 2.13.29: the built index.html shows v2.13.29 in the header and footer','<em>v2.13.29</em>' in htm and 'Guitared v2.13.29 ·' in htm and 'v2.13.28</em>' not in htm,'')
+    i29=cl.find("WHAT'S NEW IN 2.13.29");j29=rd.find("WHAT'S NEW IN 2.13.29")
+    i28=cl.find("WHAT'S NEW IN 2.13.28");j28=rd.find("WHAT'S NEW IN 2.13.28")
     i27=cl.find("WHAT'S NEW IN 2.13.27");i26=cl.find("WHAT'S NEW IN 2.13.26");i25=cl.find("WHAT'S NEW IN 2.13.25");j27=rd.find("WHAT'S NEW IN 2.13.27");j26=rd.find("WHAT'S NEW IN 2.13.26");j25=rd.find("WHAT'S NEW IN 2.13.25")
+    c29=cl[i29:i28] if 0<=i29<i28 else '';r29=rd[j29:j28] if 0<=j29<j28 else ''
+    c28=cl[i28:i27] if 0<=i28<i27 else '';r28=rd[j28:j27] if 0<=j28<j27 else ''
     c27=cl[i27:i26] if 0<=i27<i26 else '';r27=rd[j27:j26] if 0<=j27<j26 else ''
     c26=cl[i26:i25] if 0<=i26<i25 else '';r26=rd[j26:j25] if 0<=j26<j25 else ''
-    ok('Changelog: the 2.13.27 entry is on top, before 2.13.26, and names the riff of the day, the cache name and p28',bool(c27) and all(w in c27 for w in ['Riff of the day','41 riffs','Hear it','Play it','guitared-v2.13.27','p28']),c27[:300])
-    ok('README: the 2.13.27 entry is on top, before 2.13.26, and names the riff of the day and the cache name',bool(r27) and all(w in r27 for w in ['Riff of the day','41 riffs','guitared-v2.13.27']),r27[:300])
+    ok('Changelog: the 2.13.29 entry is on top, before 2.13.28, and names the resume card, Continue lesson, Open song player, the cache name and p31',bool(c29) and all(w in c29 for w in ['Resume card','Continue lesson','Open song player','guitared_resume','guitared-v2.13.29','p31']),c29[:300])
+    ok('README: the 2.13.29 entry is on top, before 2.13.28, and names the resume card, Continue lesson, Open song player and the cache name',bool(r29) and all(w in r29 for w in ['Resume card','Continue lesson','Open song player','guitared-v2.13.29']),r29[:300])
+    ok('Changelog: the 2.13.28 entry is on top, before 2.13.27, and names lessons 6 to 10, share a tab, the cache name, p29 and p30',bool(c28) and all(w in c28 for w in ['12-Bar Jam','How You Hit It','Open D','Pluck a Chord','Where You Strum','Share a tab by link','#tab=','guitared-v2.13.28','p29','p30']),c28[:300])
+    ok('README: the 2.13.28 entry is on top, before 2.13.27, and names lessons 6 to 10, share a tab and the cache name',bool(r28) and all(w in r28 for w in ['12-Bar Jam','How You Hit It','Open D','Pluck a Chord','Where You Strum','Share a tab by link','guitared-v2.13.28']),r28[:300])
+    ok('Changelog: the 2.13.27 entry sits before 2.13.26 and names the riff of the day, the cache name and p28',bool(c27) and all(w in c27 for w in ['Riff of the day','41 riffs','Hear it','Play it','guitared-v2.13.27','p28']),c27[:300])
+    ok('README: the 2.13.27 entry sits before 2.13.26 and names the riff of the day and the cache name',bool(r27) and all(w in r27 for w in ['Riff of the day','41 riffs','guitared-v2.13.27']),r27[:300])
     ok('Changelog: the 2.13.26 entry sits before 2.13.25 and keeps the presets, shortcuts, My list, cache name and p27',bool(c26) and all(w in c26 for w in ['50%','75%','100%','speed slider','Tune up','Metronome','My list','guitared_pinned','guitared-v2.13.26','p27']),c26[:300])
     ok('README: the 2.13.26 entry sits before 2.13.25 and keeps the presets, shortcuts, My list and p27',bool(r26) and all(w in r26 for w in ['50%','75%','100%','Tune up','Metronome','My list','guitared_pinned','p27']),r26[:300])
 
@@ -2349,10 +2359,10 @@ def group_p28(p, b):
     c,pg,errs=ctx()
     r0=pg.evaluate(ST)
     ok('Riff of the day: the card sits in the Learn tab and names a riff from the lessons',r0['card'] and r0['hook'] and r0['inLearn'] and r0['vis'] and 'Riff of the day' in r0['title'] and r0['name']==r0['dn'] and len(r0['name'])>0 and r0['lt'] in r0['from'] and r0['notes']>=2,r0)
-    wantL=sorted(['r%d'%i for i in range(1,7)]+['p%d'%i for i in range(1,7)]+['c%d'%i for i in range(1,7)]+['i%d'%i for i in range(1,7)]+['a%d'%i for i in range(1,7)])
-    ok('Riff of the day: the 30 lessons with a Play drill give 41 riffs, all different',len(r0['ids'])==41 and len(set(r0['ids']))==41 and sorted(set(r0['lessons']))==wantL and len(set(r0['lessons']))==30 and len(r0['lessons'])==41,r0['ids'])
+    wantL=sorted(['r%d'%i for i in range(1,7)]+['p%d'%i for i in range(1,7)]+['c%d'%i for i in range(1,7)]+['i%d'%i for i in range(1,7)]+['a%d'%i for i in range(1,7)]+['n9'])
+    ok('Riff of the day: the 31 lessons with a Play drill give 42 riffs, all different',len(r0['ids'])==42 and len(set(r0['ids']))==42 and sorted(set(r0['lessons']))==wantL and len(set(r0['lessons']))==31 and len(r0['lessons'])==42,r0['ids'])
     ok('Riff of the day: today\'s pick is the one shown and the pick is stable for a given date',r0['same'] and r0['did']==r0['pickDid'] and r0['id']==r0['pickLid'] and r0['stable'],(r0['did'],r0['pickDid'],r0['stable']))
-    ok('Riff of the day: 41 days in a row show every riff once, and the next day is a different riff',len(r0['cyc'])==41 and r0['cycUniq']==41 and r0['nextDay'],r0['cyc'])
+    ok('Riff of the day: 42 days in a row show every riff once, and the next day is a different riff',len(r0['cyc'])==42 and r0['cycUniq']==42 and r0['nextDay'],r0['cyc'])
     ok('Riff of the day: Hear it and Play it are the two card buttons',r0['btns']==[{'id':'rotwHear','txt':'🔊 Hear it','a':'rotw-hear'},{'id':'rotwPlay','txt':'🎤 Play it','a':'rotw-play'}],r0['btns'])
     pg.click('#rotwHear');pg.wait_for_timeout(350)
     h0=pg.evaluate("()=>({toast:document.getElementById('toasts').textContent})")
@@ -2375,6 +2385,297 @@ def group_p28(p, b):
     mv=pm.evaluate(MV)
     ok('Riff of the day: the card fits a 390 px window with both buttons on screen',mv['vis'] and mv['dsw']<=mv['dcw']+2 and mv['card']['l']>=0 and mv['card']['r']<=390 and all(mv[k]['w']>30 and mv[k]['h']>15 for k in ('h','p')) and mv['h']['r']<=390 and mv['p']['r']<=390 and mv['name']['r']<=390,mv)
     ok('Riff of the day: no JS errors in a 390 px window',not em,em)
+    cm.close()
+
+
+@group('p29', 'v2.13.28: Next Steps lessons 6 to 10 (12-Bar Jam, pick attack, Open D, pluck, strum spot)')
+def group_p29(p, b):
+    # v2.13.28: the second half of the Berklee Next Steps plan
+    full="localStorage.setItem('guitared_onboard','true');localStorage.setItem('guitared_fwon','false');localStorage.setItem('guitared_startHere','true');localStorage.setItem('guitared_learnExpanded','true');localStorage.setItem('guitared_viewmode',JSON.stringify({learn:'full',practice:'full',play:'full',chords:'full',tools:'full',amp:'full'}));"
+    c=b.new_context(viewport={'width':1100,'height':850});c.add_init_script(full+"if(!localStorage.getItem('guitared_mastered')){localStorage.setItem('guitared_mastered',JSON.stringify(['r1']));localStorage.setItem('guitared_prof',JSON.stringify({xp:100,best:0,hwbest:0,streak:0,last:'',done:''}))}")
+    pg=c.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.goto(U);pg.wait_for_timeout(1400)
+    pg.evaluate("document.querySelector('#tracks .trk[data-t=next]').click()");pg.wait_for_timeout(250)
+    lst=pg.evaluate("""()=>({items:[...document.querySelectorAll('#llist .li')].map(x=>({id:x.dataset.id,txt:x.querySelector('span').textContent.trim()})),prog:document.getElementById('lprog').textContent,chip:document.getElementById('mchip').textContent,counts:[...document.querySelectorAll('#tracks .trk')].map(x=>+x.querySelector('u').textContent),all:__gtdLessonNames.all().length,tags:Object.fromEntries(['n6','n7','n8','n9','n10'].map(id=>[id,__gtdLessonNames.all().filter(x=>x.id===id)[0].styles])),tune:document.querySelector('#pres .pre[data-t=opend]')?document.querySelector('#pres .pre[data-t=opend]').textContent:''})""")
+    ok('Lesson 6-10: Next Steps lists ten lessons (n1 to n10), with 41 lessons in all and track counts 7-6-6-6-6-10',[x['id'] for x in lst['items']]==['n%d'%i for i in range(1,11)] and all(t in lst['items'][i+5]['txt'] for i,t in enumerate(['The 12-Bar Jam','How You Hit It','Open D Tuning','Pluck a Chord','Where You Strum'])) and 'n6' not in ' '.join(x['id'] for x in lst['items'][:5]) and lst['prog']=='1 / 41 mastered' and lst['chip']=='🎓 1/41 mastered' and lst['counts']==[7,6,6,6,6,10] and lst['all']==41,lst)
+    ok('Lesson 6-10: style tags match the Berklee plan',lst['tags']=={'n6':['blues','rock','punk'],'n7':['rock','metal','punk'],'n8':['acoustic','blues','rock'],'n9':['acoustic','country','pop'],'n10':['acoustic','country','rock']},lst['tags'])
+    ok('Open D: the tuner preset list now includes Open D',lst['tune'].strip()=='Open D',lst['tune'])
+    def openm(lid):
+        pg.click('#llist .li[data-id=%s]'%lid);pg.wait_for_timeout(420)
+    for lid,title,word in [('n6','The 12-Bar Jam','12-bar blues'),('n7','How You Hit It','Pick attack'),('n8','Open D Tuning','Open D'),('n9','Pluck a Chord','plucked chord'),('n10','Where You Strum','sound hole')]:
+        openm(lid)
+        lr=pg.evaluate("""()=>({title:(document.querySelector('#stage .lh h3')||{}).textContent||'',rule:(document.querySelector('#pLearn .rule')||{}).textContent||'',why:(document.querySelector('#pLearn .why')||{}).textContent||'',pts:document.querySelectorAll('#pLearn .pts .pt').length,extra:[...document.querySelectorAll('#lessonExtra .tip')].map(x=>x.textContent),hash:location.hash,src:(document.querySelector('#stage .lh .src')||{}).textContent||''})""")
+        ok('Lesson %s: Learn shows the title, rule, why, three points and three extra examples'%lid[1:],lr['title']==title and word in lr['rule'] and len(lr['why'])>60 and lr['pts']==3 and len(lr['extra'])==3 and lr['hash']=='#studio/%s/learn'%lid and 'Berklee' in lr['src'],lr['title']+'|'+lr['src'])
+        pg.click('.tab[data-p=watch]');pg.wait_for_timeout(330)
+        w=pg.evaluate("()=>({cnt:(document.getElementById('dcnt')||{}).textContent||'',svg:(document.getElementById('dneck')||{}).innerHTML||''})")
+        pg.click('#dplay');pg.wait_for_timeout(250)
+        w2=pg.evaluate("()=>({btn:(document.getElementById('dplay')||{}).textContent||'',bar:document.getElementById('dbar').style.width})")
+        pg.click('#dplay');pg.wait_for_timeout(150)
+        ok('Lesson %s: Watch shows a 3-step demo on its own neck and plays'%lid[1:],w['cnt']=='STEP 1 / 3' and len(w['svg'])>5000 and w2['btn']=='⏸ Pause' and w2['bar']=='33.3333%',{'cnt':w['cnt'],'svg':len(w['svg']),'w2':w2})
+        pg.click('.tab[data-p=play]');pg.wait_for_timeout(360)
+        pl=pg.evaluate("""()=>({cls:document.getElementById('pPlay').className,wrap:[...document.querySelectorAll('#pPlay .nsx')].map(x=>x.id),coach:!!document.getElementById('coach'),seq:document.querySelectorAll('#cseq .sq').length,blurb:(document.getElementById('cblurb')||{}).textContent||''})""")
+        if lid=='n9':
+            ok('Lesson 9: Play is a drill with the mic coach and an 11-note G chord arpeggio up and down',pl['cls'].find('on')>=0 and pl['coach'] and pl['seq']==11 and 'Pluck one string at a time' in pl['blurb'] and '6-5-4-3-2-1' in pl['blurb'],pl)
+        else:
+            wid={'n6':'twWrap','n7':'nx7Wrap','n8':'nx8Wrap','n10':'nx10Wrap'}[lid]
+            ok('Lesson %s: Play shows the lesson widget with its buttons'%lid[1:],pl['cls'].find('on')>=0 and pl['wrap']==[wid] and not pl['coach'],pl)
+    # n6 widget: grid, tap, play, stop
+    openm('n6');pg.click('.tab[data-p=play]');pg.wait_for_timeout(330)
+    w6=pg.evaluate("""()=>({groups:document.querySelectorAll('#twGrid .twg').length,cells:[...document.querySelectorAll('#twGrid .twc')].map(x=>x.querySelector('b').textContent),labels:[...document.querySelectorAll('#twGrid .twg .sub')].map(x=>x.textContent),now:document.getElementById('twNow').textContent})""")
+    ok('12-Bar Jam: three groups of four bars with the E blues chords E E E E A A E E B A E B',w6['groups']==3 and w6['cells']==['E','E','E','E','A','A','E','E','B','A','E','B'] and w6['labels']==['Group 1 · bars 1–4','Group 2 · bars 5–8','Group 3 · bars 9–12'] and 'Count 1 2 3 4' in w6['now'],w6)
+    pg.click('#twGrid .twc[data-b="4"]');pg.wait_for_timeout(200)
+    t1=pg.evaluate("()=>({bar:__gtdNextJam.state.bar,now:document.getElementById('twNow').textContent,hl:[...document.querySelectorAll('#twGrid .twc.on')].map(x=>x.dataset.b)})")
+    ok('12-Bar Jam: tapping bar 5 plays A and names group 2',t1['bar']==4 and 'Bar 5 of 12' in t1['now'] and 'group 2' in t1['now'] and 'chord A' in t1['now'] and t1['hl']==['4'],t1)
+    pg.click('#twPlay');pg.wait_for_timeout(2900)
+    t2=pg.evaluate("()=>({on:__gtdNextJam.state.on,bar:__gtdNextJam.state.bar,now:document.getElementById('twNow').textContent,btn:document.getElementById('twPlay').textContent,hl:[...document.querySelectorAll('#twGrid .twc.on')].map(x=>x.dataset.b)})")
+    ok('12-Bar Jam: Play counts in and lights bar 1 on beat 1 (group 1, chord E)',t2['on'] and t2['bar']==0 and t2['btn']=='⏹ Stop' and 'Bar 1 of 12' in t2['now'] and 'chord E' in t2['now'] and t2['hl']==['0'],t2)
+    pg.click('#twPlay');pg.wait_for_timeout(200)
+    t3=pg.evaluate("()=>({on:__gtdNextJam.state.on,bar:__gtdNextJam.state.bar,btn:document.getElementById('twPlay').textContent,hl:document.querySelectorAll('#twGrid .twc.on').length})")
+    ok('12-Bar Jam: Stop clears the highlight and resets the button',t3['on'] is False and t3['bar']==-1 and t3['btn']=='▶ Play the 12 bars' and t3['hl']==0,t3)
+    # n7 widget
+    openm('n7');pg.click('.tab[data-p=play]');pg.wait_for_timeout(330)
+    p7=pg.evaluate("()=>({btns:[...document.querySelectorAll('#nx7Play button')].map(x=>x.dataset.k),on:(document.querySelector('#nx7Play button.on')||{}).dataset.k||'',tip:document.getElementById('nx7Tip').textContent})")
+    ok('Pick attack: Soft, Medium and Hard buttons play the same E5 chord, Medium by default',p7['btns']==['soft','med','hard'] and p7['on']=='med' and 'Medium' in p7['tip'] and 'even' in p7['tip'],p7)
+    pg.click('#nx7Play button[data-k=hard]');pg.wait_for_timeout(230)
+    p7b=pg.evaluate("()=>({hit:__gtdNextPick.state.hit,on:(document.querySelector('#nx7Play button.on')||{}).dataset.k||'',tip:document.getElementById('nx7Tip').textContent,msg:document.getElementById('nx7Msg').textContent})")
+    ok('Pick attack: Hard changes the tip and message to the bright, pick-noise attack',p7b['hit']=='hard' and p7b['on']=='hard' and 'Hard' in p7b['tip'] and 'pick noise' in p7b['tip'] and 'pick noise' in p7b['msg'] and p7b['msg'].count('Hard')==1,p7b)
+    pg.click('#nx7Play button[data-k=soft]');pg.wait_for_timeout(230)
+    s7=pg.evaluate("()=>({hit:__gtdNextPick.state.hit,tip:document.getElementById('nx7Tip').textContent,msg:document.getElementById('nx7Msg').textContent})")
+    ok('Pick attack: Soft names the round, warm attack',s7['hit']=='soft' and 'round' in s7['tip'] and 'round' in s7['msg'] and s7['msg'].count('Soft')==1,s7)
+    # n8 widget
+    openm('n8');pg.click('.tab[data-p=play]');pg.wait_for_timeout(330)
+    p8=pg.evaluate("()=>({btns:[...document.querySelectorAll('#nx8Pick button')].map(x=>x.dataset.f),on:(document.querySelector('#nx8Pick button.on')||{}).dataset.f||'',tip:document.getElementById('nx8Tip').textContent,tune:__gtdNextOpenD.tune().v})")
+    ok('Open D: fret 0 (D), 2 (E) and 3 (F) buttons, open strings D major by default and tuning D A D F# A D',p8['btns']==['0','2','3'] and p8['on']=='0' and 'Fret 0 · D major' in p8['tip'] and 'D A D F# A D' in p8['tip'] and p8['tune']==[38,45,50,54,57,62],p8)
+    pg.click('#nx8Pick button[data-f="2"]');pg.wait_for_timeout(230)
+    p8b=pg.evaluate("()=>({fret:__gtdNextOpenD.state.fret,on:(document.querySelector('#nx8Pick button.on')||{}).dataset.f||'',tip:document.getElementById('nx8Tip').textContent,msg:document.getElementById('nx8Msg').textContent})")
+    ok('Open D: fret 2 shows one finger flat = E major',p8b['fret']==2 and p8b['on']=='2' and 'Fret 2 · E major' in p8b['tip'] and 'barre' in p8b['tip'] and 'E major' in p8b['msg'],p8b)
+    pg.click('#nx8Pick button[data-f="3"]');pg.wait_for_timeout(230)
+    p8c=pg.evaluate("()=>({fret:__gtdNextOpenD.state.fret,tip:document.getElementById('nx8Tip').textContent})")
+    ok('Open D: fret 3 shows F major',p8c['fret']==3 and 'Fret 3 · F major' in p8c['tip'],p8c)
+    # n10 widget
+    openm('n10');pg.click('.tab[data-p=play]');pg.wait_for_timeout(330)
+    p10=pg.evaluate("()=>({btns:[...document.querySelectorAll('#nx10Play button')].map(x=>x.dataset.k),on:(document.querySelector('#nx10Play button.on')||{}).dataset.k||'',tip:document.getElementById('nx10Tip').textContent})")
+    ok('Where you strum: three spots with the middle by default',p10['btns']==['hole','mid','bridge'] and p10['on']=='mid' and 'balanced' in p10['tip'],p10)
+    pg.click('#nx10Play button[data-k=hole]');pg.wait_for_timeout(230)
+    p10b=pg.evaluate("()=>({spot:__gtdNextStrum.state.spot,tip:document.getElementById('nx10Tip').textContent,msg:document.getElementById('nx10Msg').textContent})")
+    ok('Where you strum: the sound hole is warm and round',p10b['spot']=='hole' and 'sound hole' in p10b['tip'] and 'warm' in p10b['tip'] and 'warm' in p10b['msg'] and p10b['msg'].count('sound hole')==1,p10b)
+    pg.click('#nx10Play button[data-k=bridge]');pg.wait_for_timeout(230)
+    p10c=pg.evaluate("()=>({spot:__gtdNextStrum.state.spot,on:(document.querySelector('#nx10Play button.on')||{}).dataset.k||'',tip:document.getElementById('nx10Tip').textContent,msg:document.getElementById('nx10Msg').textContent})")
+    ok('Where you strum: the bridge is bright and thin',p10c['spot']=='bridge' and p10c['on']=='bridge' and 'Near the bridge' in p10c['tip'] and 'bright' in p10c['tip'] and 'bright' in p10c['msg'] and p10c['msg'].count('Near the bridge')==1,p10c)
+    # the quiz of ten for each lesson
+    for lid in ['n6','n7','n8','n9','n10']:
+        openm(lid);pg.click('.tab[data-p=prove]');pg.wait_for_timeout(360)
+        okq=True;nq=0;badq=[]
+        for qi in range(12):
+            q=pg.evaluate("()=>{const z=__gtdNextSteps.quiz();return z&&z.done?{done:true}:z&&z.q?z.q:null}")
+            if not q: badq.append(('noq',qi));okq=False;break
+            if q.get('done'): break
+            if q['t']!='mc' or not isinstance(q.get('a'),int): badq.append((q.get('t'),qi));okq=False;break
+            nq+=1
+            pg.click('#qin .opt[data-i="%d"]'%q['a']);pg.wait_for_timeout(140)
+            fb=pg.evaluate("()=>({good:document.getElementById('fb').classList.contains('good'),txt:document.getElementById('fb').textContent})")
+            if not fb['good']: badq.append(('wrong',qi,fb['txt'][:40]));okq=False;break
+            pg.click('#qfoot button[data-a=qnext]');pg.wait_for_timeout(170)
+        res=pg.evaluate("()=>({txt:(document.querySelector('#qin .res')||{}).textContent||'',stats:[...document.querySelectorAll('#qin .rstats .rs b')].map(x=>x.textContent),marks:__gtdNextSteps.quiz().marks.slice(),mastered:JSON.parse(localStorage.getItem('guitared_mastered')||'[]'),xp:__gtdDaily.P.xp,badge:(document.querySelector('#stage .badge')||{}).textContent||''})")
+        ok('Lesson %s: the quiz of ten asks ten multiple-choice questions and a perfect run masters the lesson'%lid[1:],okq and nq==10 and len(res['marks'])==10 and all(res['marks']) and res['stats'][:2]==['10/10','100%'] and 'LESSON MASTERED' in res['txt'] and lid in res['mastered'] and res['badge']=='✅ Mastered',badq or {'n':nq,'xp':res['xp']})
+    fin=pg.evaluate("()=>({m:JSON.parse(localStorage.getItem('guitared_mastered')||'[]'),xp:__gtdDaily.P.xp})")
+    ok('Lesson 6-10: all five lessons sit in the mastered list and each quiz paid XP',all(x in fin['m'] for x in ['n6','n7','n8','n9','n10']) and fin['xp']>=250,fin)
+    # 390 px layout for each Play step
+    pg.set_viewport_size({'width':390,'height':844});pg.wait_for_timeout(250)
+    ovs={}
+    for lid in ['n6','n7','n8','n9','n10']:
+        pg.click('#llist .li[data-id=%s]'%lid);pg.wait_for_timeout(380)
+        pg.click('.tab[data-p=play]');pg.wait_for_timeout(340)
+        ovs[lid]=pg.evaluate("()=>{const d=document.documentElement,w=document.getElementById('pPlay');return {sw:d.scrollWidth,cw:d.clientWidth,ww:w?w.scrollWidth:0,wcw:w?w.clientWidth:0}}")
+    ok('Lesson 6-10: every Play step fits a 390 px window without sideways overflow',all(v['sw']<=v['cw']+2 and (v['ww']==0 or v['ww']<=v['wcw']+2) for v in ovs.values()),ovs)
+    ok('Lesson 6-10: no JS errors during the whole run',not errs,errs)
+    c.close()
+
+
+@group('p30', 'v2.13.28: share a tab by link (#tab=)')
+def group_p30(p, b):
+    # v2.13.28: the tab editor packs a tab into the URL hash and opens it again
+    full="localStorage.setItem('guitared_onboard','true');localStorage.setItem('guitared_fwon','false');localStorage.setItem('guitared_startHere','true');localStorage.setItem('guitared_viewmode',JSON.stringify({learn:'full',practice:'full',play:'full',chords:'full',tools:'full',amp:'full'}));"
+    def ctx(w=1100,h=850):
+        c=b.new_context(viewport={'width':w,'height':h});c.add_init_script(full)
+        pg=c.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));return c,pg,errs
+    c,pg,errs=ctx();pg.goto(U);pg.wait_for_timeout(1400)
+    pg.evaluate("document.querySelector('#tab-play').click()");pg.wait_for_timeout(300)
+    pg.click('#tabEdit');pg.wait_for_timeout(220)
+    ui=pg.evaluate("()=>{const b=document.getElementById('tabEditorShare');return {btn:!!b,txt:b?b.textContent.trim():'',wrap:document.getElementById('tabEditorWrap').style.display,empty:__gtdTabShare.link(),toast:document.getElementById('toasts').textContent}}")
+    ok('Share tab: the tab editor has a 🔗 Share link button',ui['btn'] and ui['txt']=='🔗 Share link' and ui['wrap']=='block',ui)
+    ok('Share tab: an empty editor gives no link and shows a warning',ui['empty']=='' and 'Open a tab or write one in the editor first' in ui['toast'],ui['toast'][-80:])
+    tab="e|----------------|\nB|----------------|\nG|----------------|\nD|----------------|\nA|--0--0--3--3--5-|\nE|--0--0--3--3--5-|"
+    pg.fill('#tabEditor',tab);pg.select_option('#tabSig','3/4');pg.select_option('#tabFit','0');pg.select_option('#tabSnap','8')
+    pg.evaluate("()=>{const b=document.getElementById('tabBpm');b.value=140;b.dispatchEvent(new Event('input',{bubbles:true}))}")
+    pg.wait_for_timeout(300)
+    sh=pg.evaluate("()=>({url:__gtdTabShare.link(),data:__gtdTabShare.data()})")
+    code=sh['url'].split('#tab=')[1] if '#tab=' in sh['url'] else ''
+    ok('Share tab: the link packs the tab, time signature, bars, snap and BPM after # as base64url',sh['url'].startswith(U+'#tab=') and len(code)>40 and code.replace('-','').replace('_','').isalnum() and sh['data']['v']==1 and sh['data']['tab']==tab and sh['data']['sig']=='3/4' and sh['data']['fit'] is False and sh['data']['snap']=='8' and sh['data']['bpm']==140,sh['data'].get('sig'))
+    pg.click('#tabEditorShare');pg.wait_for_timeout(450)
+    tst=pg.evaluate("()=>document.getElementById('toasts').textContent")
+    ok('Share tab: the Share link button copies the link and says so',('Tab link copied' in tst) or ('Could not copy the link' in tst),tst[-90:])
+    ok('Share tab: no JS errors after Share link',not errs,errs)
+    c2,pg2,e2=ctx();pg2.goto(sh['url']);pg2.wait_for_timeout(1600)
+    st=pg2.evaluate("""()=>{const z=__gtdTabShare.state();return {hash:location.hash,shown:document.getElementById('tabEditorWrap').style.display,val:document.getElementById('tabEditor').value,title:document.getElementById('tabTitle').textContent,artist:document.getElementById('tabArtist').textContent,pre:document.getElementById('tabPre').textContent,sig:document.getElementById('tabSig').value,fit:document.getElementById('tabFit').value,snap:document.getElementById('tabSnap').value,bpm:document.getElementById('tabBpm').value,ev:z.events,total:z.total,cur:z.cur,on:z.on,tabOn:document.getElementById('tab-play').getAttribute('aria-selected'),panel:document.getElementById('main').dataset.tab,toast:document.getElementById('toasts').textContent}}""")
+    ok('Share tab: opening the link loads the tab into the editor with its title, timing and tuning and opens the Play tab',st['hash'].startswith('#tab=') and st['shown']=='block' and st['val']==tab and st['title']=='Custom tab' and st['artist']=='Shared link' and st['pre']==tab and st['sig']=='3/4' and st['fit']=='0' and st['snap']=='8' and st['bpm']=='140' and 'Shared tab loaded' in st['toast'] and st['panel']=='play' and st['tabOn']=='true' and st['cur']['t']=='Custom tab' and st['cur']['bpm']==140 and 'shared' in st['cur']['tags'],{'title':st['title'],'panel':st['panel'],'bpm':st['bpm'],'toast':st['toast'][-60:]})
+    ok('Share tab: the loaded tab has playable events from its notes',st['ev']>=4 and st['ev']==st['total'] and st['on'] is False,{'ev':st['ev'],'total':st['total']})
+    pg2.click('#tabEditorPlay');pg2.wait_for_timeout(350)
+    on1=pg2.evaluate("()=>({on:__gtdTabShare.state().on,btn:document.getElementById('tabPlay').textContent})")
+    pg2.click('#tabEditorPlay');pg2.wait_for_timeout(250)
+    on2=pg2.evaluate("()=>__gtdTabShare.state().on")
+    ok('Share tab: the loaded tab plays with ▶ Play this tab and stops again',on1['on'] is True and on2 is False,on1)
+    ok('Share tab: no JS errors in the shared-tab window',not e2,e2)
+    c2.close()
+    # bad link data is ignored with a message
+    c3,pg3,e3=ctx();pg3.goto(U+'#tab=%%%bad');pg3.wait_for_timeout(1400)
+    bad1=pg3.evaluate("()=>({toast:document.getElementById('toasts').textContent,shown:document.getElementById('tabEditorWrap').style.display,panel:document.getElementById('main').dataset.tab})")
+    ok('Share tab: a malformed link is ignored with a warning, the editor stays closed and the app loads','That tab link is not valid' in bad1['toast'] and bad1['shown']=='none' and bad1['panel']=='learn',bad1)
+    pg3.goto(U+'#tab=AAAAAAAA');pg3.wait_for_timeout(1200)
+    bad2=pg3.evaluate("()=>document.getElementById('toasts').textContent")
+    ok('Share tab: a link that is not tab JSON is ignored with a warning','That tab link is not valid' in bad2,bad2[-80:])
+    import base64
+    def b64u(s): return base64.urlsafe_b64encode(s.encode()).decode().rstrip('=')
+    pg3.goto(U+'#tab='+b64u(json.dumps({'v':1,'t':'Bad','tab':'no notes here'})));pg3.wait_for_timeout(1200)
+    bad3=pg3.evaluate("()=>({toast:document.getElementById('toasts').textContent,shown:document.getElementById('tabEditorWrap').style.display})")
+    ok('Share tab: a link with no playable tab notes is ignored with a warning','not valid' in bad3['toast'] or 'no playable notes' in bad3['toast'],bad3)
+    pg3.goto(U+'#tab='+b64u(json.dumps({'v':1,'tab':tab,'bpm':'fast','sig':'9/9','fit':'x','snap':'77','tun':[1,2]})));pg3.wait_for_timeout(1400)
+    bad4=pg3.evaluate("()=>{const z=__gtdTabShare.state();return {bpm:z.cur?z.cur.bpm:0,sig:document.getElementById('tabSig').value,fit:document.getElementById('tabFit').value,snap:document.getElementById('tabSnap').value,opts:z.cur?z.cur.opts:null,title:document.getElementById('tabTitle').textContent}}")
+    ok('Share tab: bad timing fields fall back to safe defaults (BPM 110, 4/4, fit on, snap off)',bad4['bpm']==110 and bad4['sig']=='4/4' and bad4['fit']=='1' and bad4['snap']=='' and bad4['opts'] and not bad4['opts'].get('tuning'),bad4)
+    hostile='"><img src=x onerror=window.__pwn=(window.__pwn||0)+1>'
+    pg3.goto(U+'#tab='+b64u(json.dumps({'v':1,'t':hostile,'a':hostile,'d':hostile,'tab':tab})));pg3.wait_for_timeout(1400)
+    hs=pg3.evaluate("()=>({pwn:window.__pwn||0,imgs:document.querySelectorAll('img[src=x]').length,title:document.getElementById('tabTitle').textContent,artist:document.getElementById('tabArtist').textContent,desc:document.getElementById('tabDesc').textContent,shown:document.getElementById('tabEditorWrap').style.display})")
+    ok('Share tab: a hostile title, artist and description show as plain text and inject nothing',hs['pwn']==0 and hs['imgs']==0 and hs['title']==hostile and hs['artist']==hostile[:60] and hs['shown']=='block' and hs['desc'].startswith('"><img'),hs)
+    ok('Share tab: no JS errors for bad or hostile links',not e3,e3)
+    c3.close()
+    # library tab, oversize guard and 390 px
+    pg.evaluate("()=>{document.getElementById('tabEditorWrap').style.display='block'}")
+    pg.click('#tabEditorClear');pg.wait_for_timeout(150)
+    pg.locator('#tabGrid .tabitem').first.click();pg.wait_for_timeout(450)
+    lib=pg.evaluate("()=>{const u=__gtdTabShare.link(),d=__gtdTabShare.data();return {url:u,data:d,ev:__gtdTabShare.state().events}}")
+    ok('Share tab: a tab loaded from the library can be shared too',lib['url'].startswith(U+'#tab=') and lib['data']['t']=='Open-String Power Riff' and lib['data']['a']=='Educational · Rock' and lib['data']['tab'].startswith('e|') and len(lib['url'])>len(U)+80,lib['data']['t'])
+    c4,pg4,e4=ctx();pg4.goto(lib['url']);pg4.wait_for_timeout(1600)
+    ls=pg4.evaluate("()=>({title:document.getElementById('tabTitle').textContent,artist:document.getElementById('tabArtist').textContent,ev:__gtdTabShare.state().events,pre:document.getElementById('tabPre').textContent.slice(0,20)})")
+    ok('Share tab: the library-tab link opens that tab with its title, artist and playable notes',ls['title']=='Open-String Power Riff' and ls['artist']=='Educational · Rock' and ls['ev']>=10 and ls['pre'].startswith('e|-'),ls)
+    ok('Share tab: no JS errors in the library-tab window',not e4,e4)
+    c4.close()
+    pg.evaluate("document.getElementById('tabEditorWrap').style.display='block'");pg.wait_for_timeout(150)
+    ov=pg.evaluate("()=>{const e=document.getElementById('tabEditor');e.value='e|'+'0-'.repeat(1600)+'|';return {len:e.value.length,data:__gtdTabShare.data(),link:__gtdTabShare.link()}}")
+    ok('Share tab: a tab over 3000 characters is not packed into a link',ov['len']>3000 and ov['data'] is None and ov['link']=='',ov['len'])
+    pg.goto(U+'#tab='+'A'*6100);pg.wait_for_timeout(1300)
+    big=pg.evaluate("()=>({toast:document.getElementById('toasts').textContent,shown:document.getElementById('tabEditorWrap').style.display})")
+    ok('Share tab: a very long link is ignored with a warning','not valid' in big['toast'] and 'Shared tab loaded' not in big['toast'],big)
+    ok('Share tab: no JS errors after oversize input',not errs,errs)
+    c.close()
+    cm,pm,em=ctx(390,844);pm.goto(U);pm.wait_for_timeout(1400)
+    pm.evaluate("document.querySelector('#tab-play').click()");pm.wait_for_timeout(300)
+    pm.click('#tabEdit');pm.wait_for_timeout(250)
+    mv=pm.evaluate("""()=>{const d=document.documentElement,b=document.getElementById('tabEditorShare'),w=document.getElementById('tabEditorWrap');const r=b.getBoundingClientRect(),rw=w.getBoundingClientRect();return {dsw:d.scrollWidth,dcw:d.clientWidth,btn:b.textContent.trim(),l:Math.round(r.left),r:Math.round(r.right),w:Math.round(r.width),h:Math.round(r.height),ww:Math.round(rw.width),wr:Math.round(rw.right)}}""")
+    ok('Share tab: the Share link button fits a 390 px window inside the editor',mv['dsw']<=mv['dcw']+2 and mv['btn']=='🔗 Share link' and mv['l']>=0 and mv['r']<=390 and mv['w']>40 and mv['h']>15 and mv['wr']<=390,mv)
+    ok('Share tab: no JS errors in a 390 px window',not em,em)
+    cm.close()
+
+@group('p31', 'v2.13.29: resume card on the Learn tab (last lesson step, last song speed)')
+def group_p31(p, b):
+    # v2.13.29: the Learn tab shows where you stopped, with one tap to continue
+    base="localStorage.setItem('guitared_onboard','true');localStorage.setItem('guitared_fwon','false');localStorage.setItem('guitared_startHere','true');localStorage.setItem('guitared_learnExpanded','true');localStorage.setItem('guitared_viewmode',JSON.stringify({learn:'full',practice:'full',play:'full',chords:'full',tools:'full',amp:'full'}));"
+    def ctx(w=1100,h=850,seed=''):
+        c=b.new_context(viewport={'width':w,'height':h});c.add_init_script(base+seed)
+        pg=c.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.goto(U);pg.wait_for_timeout(1400)
+        return c,pg,errs
+    ST="""()=>{const card=document.getElementById('resume'),box=document.getElementById('resList');
+      const rows=[...box.querySelectorAll('.resrow')].map(r=>({src:r.querySelector('.ressrc').textContent,ttl:r.querySelector('.resttl').textContent,meta:r.querySelector('.resmeta').textContent,btn:r.querySelector('[data-res]').textContent,res:r.querySelector('[data-res]').dataset.res}));
+      const r=card.getBoundingClientRect(),raw=localStorage.getItem('guitared_resume');
+      return {card:!!card,hook:!!window.__gtdResume,hidden:card.hidden,vis:!card.hidden&&r.height>0&&r.width>0,rows:rows,
+        title:document.getElementById('resumeTitle').textContent.trim(),clear:(document.getElementById('resumeClear')||{}).textContent||'',
+        inLearn:(card.parentElement||{}).id||'',rotwIn:(document.getElementById('rotw').parentElement||{}).id||'',
+        tab:document.getElementById('main').dataset.tab,saved:raw?(raw[0]=='{'||raw[0]=='['?JSON.parse(raw):raw):null,st:window.__gtdResume?__gtdResume.state():null}}"""
+    # A: fresh profile: hidden, no rows, inside the Learn panel
+    c,pg,errs=ctx()
+    r0=pg.evaluate(ST)
+    ok('Resume card: hidden on a fresh profile with no rows, inside the Learn panel',r0['card'] and r0['hook'] and r0['hidden'] and not r0['vis'] and r0['rows']==[] and r0['inLearn']=='panel-learn' and r0['saved'] is None and r0['st']['on'] is False,r0)
+    ok('Resume card: the header names the card and carries a Clear button',r0['title'].startswith('↩ Pick up where you left off') and r0['clear'].strip()=='✕ Clear',r0['title'])
+    pg.evaluate("document.querySelector('#tab-play').click()");pg.wait_for_timeout(300)
+    pv=pg.evaluate("()=>({tab:document.getElementById('main').dataset.tab,rotw:document.getElementById('rotw').offsetParent!==null,res:document.getElementById('resume').offsetParent!==null})")
+    pg.evaluate("document.querySelector('#tab-learn').click()");pg.wait_for_timeout(300)
+    lv=pg.evaluate("()=>({tab:document.getElementById('main').dataset.tab,rotw:document.getElementById('rotw').offsetParent!==null})")
+    ok('Resume card: both the resume card and the riff of the day card live in the Learn panel only',r0['rotwIn']=='panel-learn' and pv['tab']=='play' and pv['rotw'] is False and pv['res'] is False and lv['tab']=='learn' and lv['rotw'] is True,(pv,lv))
+    # B: open a lesson, change step, reload, continue
+    pg.click('#llist .li[data-id="r2"]');pg.wait_for_timeout(420)
+    l1=pg.evaluate(ST)
+    l2t=pg.evaluate("()=>__gtdLessonNames.title('r2')")
+    ok('Resume card: opening a lesson shows it as half done with step 1 of 4',len(l1['rows'])==1 and l1['rows'][0]=={'src':'📖 Lead Guitar · lesson 3','ttl':l2t,'meta':'Stopped at step 1 of 4 · 📏 Rule','btn':'▶ Continue lesson','res':'lesson'} and l1['hidden'] is False and l1['saved']=={'lesson':{'id':'r2','ph':'learn'},'song':None},l1['rows'])
+    pg.click('.tab[data-p=watch]');pg.wait_for_timeout(300)
+    pg.click('.tab[data-p=prove]');pg.wait_for_timeout(300)
+    l3=pg.evaluate(ST)
+    ok('Resume card: changing the lesson step updates the row and the saved step',l3['rows'][0]['meta']=='Stopped at step 3 of 4 · ✅ Prove' and l3['saved']['lesson']=={'id':'r2','ph':'prove'},l3['rows'])
+    pg.reload();pg.wait_for_timeout(1500)
+    l4=pg.evaluate(ST)
+    ok('Resume card: after a reload the card still shows the lesson and step',len(l4['rows'])==1 and l4['rows'][0]['meta']=='Stopped at step 3 of 4 · ✅ Prove' and l4['hidden'] is False and l4['saved']['lesson']=={'id':'r2','ph':'prove'},l4['rows'])
+    pg.evaluate("document.querySelector('[data-a=stu-close]').click()");pg.wait_for_timeout(450)
+    lc=pg.evaluate(ST)
+    ok('Resume card: with the studio closed the card is on screen in the Learn tab',lc['vis'] and lc['inLearn']=='panel-learn' and lc['tab']=='learn' and len(lc['rows'])==1,lc['rows'])
+    pg.click('#resList [data-res="lesson"]');pg.wait_for_timeout(800)
+    l5=pg.evaluate("""()=>{const st=document.getElementById('studio'),r=st.getBoundingClientRect();return {hash:location.hash,open:st.classList.contains('open'),ph:(document.querySelector('.tab[data-p=prove]')||{}).className||'',on:(document.getElementById('pProve')||{}).className||'',tab:document.getElementById('main').dataset.tab,tabOn:document.getElementById('tab-learn').getAttribute('aria-selected'),toast:document.getElementById('toasts').textContent,top:Math.round(r.top),vis:r.top<innerHeight&&r.bottom>0}}""")
+    ok('Resume card: Continue lesson opens that lesson at the stopped step and brings the studio into view',l5['hash']=='#studio/r2/prove' and l5['open'] and 'on' in l5['ph'].split() and 'on' in l5['on'].split() and l5['tab']=='learn' and l5['tabOn']=='true' and 'Back to ' in l5['toast'] and l5['vis'] and l5['top']<420,l5)
+    ok('Resume card: no JS errors in the lesson flow',not errs,errs)
+    c.close()
+    # C: mastered lessons are not offered and do not replace a half-done lesson
+    MS="localStorage.setItem('guitared_mastered',JSON.stringify(['r1']));localStorage.setItem('guitared_resume',JSON.stringify({lesson:{id:'r1',ph:'prove'},song:null}));"
+    c2,pg2,e2=ctx(seed=MS)
+    m0=pg2.evaluate(ST)
+    ok('Resume card: a mastered lesson is not offered and its saved row is dropped',m0['hidden'] and m0['rows']==[] and m0['saved']=={'lesson':None,'song':None} and m0['st']['on'] is False,m0)
+    pg2.click('#llist .li[data-id="r2"]');pg2.wait_for_timeout(380)
+    pg2.click('#llist .li[data-id="r1"]');pg2.wait_for_timeout(380)
+    m1=pg2.evaluate(ST)
+    ok('Resume card: opening a mastered lesson keeps the half-done lesson in place',len(m1['rows'])==1 and m1['rows'][0]['res']=='lesson' and m1['saved']['lesson']=={'id':'r2','ph':'learn'} and m1['saved']['song'] is None,m1['rows'])
+    ok('Resume card: no JS errors with a mastered saved lesson',not e2,e2)
+    c2.close()
+    # D: song row, Open song player, live speed change, Clear
+    SG="localStorage.setItem('guitared_songplay',JSON.stringify({speed:75,vol:100,loop:false,ci:false,name:'My Song.mp3',songs:{}}));"
+    c3,pg3,e3=ctx(seed=SG)
+    s0=pg3.evaluate(ST)
+    ok('Resume card: a saved song shows its name and speed as the song row',len(s0['rows'])==1 and s0['rows'][0]=={'src':'🎧 Song player','ttl':'My Song.mp3','meta':'Stopped at 75% speed · load the file again to play','btn':'▶ Open song player','res':'song'} and s0['vis'] and s0['st']['song']=={'name':'My Song.mp3','speed':75},s0['rows'])
+    pg3.click('#resList [data-res="song"]');pg3.wait_for_timeout(800)
+    so=pg3.evaluate("""()=>{const d=document.getElementById('songplay'),r=d.getBoundingClientRect();return {tab:document.getElementById('main').dataset.tab,tabOn:document.getElementById('tab-play').getAttribute('aria-selected'),open:d.open,vis:r.top<innerHeight&&r.bottom>0,spd:document.getElementById('spSpeed').value,spv:document.getElementById('spSpeedV').textContent,toast:document.getElementById('toasts').textContent,top:Math.round(r.top)}}""")
+    ok('Resume card: Open song player shows the song player at the saved speed and says to load the file again',so['tab']=='play' and so['tabOn']=='true' and so['open'] and so['vis'] and so['spd']=='75' and so['spv']=='75%' and 'Load My Song.mp3 again to play at 75%' in so['toast'],so)
+    pg3.click('#songplay .spdpre button[data-sp="50"]');pg3.wait_for_timeout(320)
+    pg3.evaluate("document.querySelector('#tab-learn').click()");pg3.wait_for_timeout(320)
+    s1=pg3.evaluate(ST)
+    ok('Resume card: changing the song speed updates the row and saves the new speed',len(s1['rows'])==1 and s1['rows'][0]['meta']=='Stopped at 50% speed · load the file again to play' and s1['saved']['song']=={'name':'My Song.mp3','speed':50},s1['rows'])
+    pg3.click('#resumeClear');pg3.wait_for_timeout(320)
+    s2=pg3.evaluate(ST);t2=pg3.evaluate("document.getElementById('toasts').textContent")
+    ok('Resume card: Clear removes both rows, hides the card and saves that',s2['hidden'] and s2['rows']==[] and s2['saved']=={'lesson':None,'song':None} and s2['st']['on'] is False and 'Resume card cleared' in t2,(s2,t2[-60:]))
+    pg3.reload();pg3.wait_for_timeout(1500)
+    s3=pg3.evaluate(ST)
+    ok('Resume card: after Clear and a reload the card stays hidden',s3['hidden'] and s3['rows']==[] and s3['saved']=={'lesson':None,'song':None},s3)
+    ok('Resume card: no JS errors in the song flow',not e3,e3)
+    c3.close()
+    # E: hostile name, unreadable and bad saved values
+    HOST='"><img src=x onerror=window.__pwn=(window.__pwn||0)+1>.mp3'
+    HX="localStorage.setItem('guitared_resume',JSON.stringify({lesson:{id:'zzz',ph:'nope'},song:{name:%s,speed:80}}));" % json.dumps(HOST)
+    c4,pg4,e4=ctx(seed=HX)
+    hs=pg4.evaluate("""()=>{const card=document.getElementById('resume');return {pwn:window.__pwn||0,imgs:document.querySelectorAll('img[src=x]').length,rows:card.querySelectorAll('.resrow').length,ttl:(card.querySelector('.resttl')||{}).textContent||'',meta:(card.querySelector('.resmeta')||{}).textContent||'',hidden:card.hidden}}""")
+    ok('Resume card: unknown lesson ids and bad steps are dropped, and a hostile song name shows as plain text',hs['pwn']==0 and hs['imgs']==0 and hs['hidden'] is False and hs['rows']==1 and hs['ttl']==HOST and hs['meta']=='Stopped at 80% speed · load the file again to play',hs)
+    ok('Resume card: no JS errors with hostile saved data',not e4,e4)
+    c4.close()
+    c5,pg5,e5=ctx(seed="localStorage.setItem('guitared_resume','not-json');")
+    b0=pg5.evaluate(ST)
+    ok('Resume card: an unreadable saved value is ignored without errors',b0['hidden'] and b0['rows']==[] and not e5,b0)
+    c5.close()
+    c6,pg6,e6=ctx(seed="localStorage.setItem('guitared_resume',JSON.stringify({lesson:{id:'r2',ph:'weird'},song:null}));")
+    b1=pg6.evaluate(ST)
+    ok('Resume card: a lesson with a bad step is dropped and the card stays hidden',b1['hidden'] and b1['rows']==[] and not e6,b1)
+    c6.close()
+    # F: 390 px fit
+    M390="localStorage.setItem('guitared_resume',JSON.stringify({lesson:{id:'r2',ph:'play'},song:{name:'A Very Long Song File Name For Testing The Wrap On Small Screens.mp3',speed:80}}));"
+    cm,pm,em=ctx(390,844,seed=M390)
+    MV="""()=>{const d=document.documentElement,card=document.getElementById('resume'),box=document.getElementById('resList');
+      const R=e=>{const r=e.getBoundingClientRect();return {l:Math.round(r.left),r:Math.round(r.right),w:Math.round(r.width),h:Math.round(r.height)}};
+      return {dsw:d.scrollWidth,dcw:d.clientWidth,card:R(card),box:R(box),rows:box.querySelectorAll('.resrow').length,
+        btns:[...box.querySelectorAll('[data-res]')].map(R),titles:[...box.querySelectorAll('.resttl')].map(R),clear:R(document.getElementById('resumeClear')),vis:card.getBoundingClientRect().height>0}}"""
+    mv=pm.evaluate(MV)
+    ok('Resume card: both rows and buttons fit a 390 px window without sideways overflow',mv['vis'] and mv['rows']==2 and mv['dsw']<=mv['dcw']+2 and mv['card']['l']>=0 and mv['card']['r']<=390 and all(x['l']>=0 and x['r']<=390 and x['w']>40 and x['h']>15 for x in mv['btns']) and all(x['r']<=390 for x in mv['titles']) and mv['clear']['r']<=390,mv)
+    ok('Resume card: no JS errors in a 390 px window',not em,em)
     cm.close()
 
 

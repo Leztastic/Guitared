@@ -21,13 +21,13 @@ punk:{n:'⚡ Punk fast-track',b:'Three chords and the truth, in the shortest tim
 };
 /* Lesson steps in each path show the current lesson title from the lesson data (LESSON_RENAME). */
 for(const k in PATHS)for(const s of PATHS[k].s){if(s.id){const l=byId(s.id);if(l)s.t=l.t}}
-/* The recommended spine: all thirty-six lessons in teaching order. The three PATHS are on-ramps into
+/* The recommended spine: all forty-one lessons in teaching order. The three PATHS are on-ramps into
    it, and the NEXT UP fallback walks it, so no track finishes while a fundamental is still missing. */
 const SPINE=[
 ['r0','c1','c3','p1','r1','c2','p2'],
 ['r2','p3','c4','r3','p4','c5'],
 ['r4','c6','p5','r5','p6','r6'],
-['i1','i2','i3','i4','i5','i6','a1','a2','a3','a4','a5','a6','n1','n2','n3','n4','n5']
+['i1','i2','i3','i4','i5','i6','a1','a2','a3','a4','a5','a6','n1','n2','n3','n4','n5','n6','n7','n8','n9','n10']
 ];
 const FEATS=[
 {e:'🛣️',n:'Rhythm Highway',d:'Six lanes, notes on the beat, judged by keys, mouse or your real guitar. Load an MP3 and play along.',go:'#highway'},
@@ -63,8 +63,8 @@ const STEPS=[
 ];
 const SIDS=new Set(STEPS.map(s=>s.id));
 const TOUR=[
-{t:'#guide',h:'Welcome 🧭',b:'Thirty-six lessons — Day One for your first day, twelve from the two tracks, twenty-four original lessons (five in Next Steps) — that all run the same way. Pick a path; the card names your next step, and 🧰 All tools lists everything. Nine quick stops.'},
-{t:'#studio',before:'open',h:'The Lesson Studio 🎓',b:'Thirty-six lessons, six tracks, one format: Rule, Watch, Prove, Play. Pick a track and a lesson and the section expands to full size — nothing is just text you read once.'},
+{t:'#guide',h:'Welcome 🧭',b:'Forty-one lessons — Day One for your first day, twelve from the two tracks, twenty-nine original lessons (ten in Next Steps) — that all run the same way. Pick a path; the card names your next step, and 🧰 All tools lists everything. Nine quick stops.'},
+{t:'#studio',before:'open',h:'The Lesson Studio 🎓',b:'Forty-one lessons, six tracks, one format: Rule, Watch, Prove, Play. Pick a track and a lesson and the section expands to full size — nothing is just text you read once.'},
 {t:'#pWatch',f:'#studio',before:'watch',h:'▶ Live demonstration',b:'A narrated demo on its own fretboard. Play it through or step with Back and Next; every step highlights and sounds the exact notes.',act:{l:'▶ Play it',d:{a:'demo-play'}}},
 {t:'#board',h:'The neck',b:'Every dot is a real note — click to hear it. Colours show the degree, spelled correctly for the set you picked.'},
 {t:'#bctl',h:'Four live controls',b:'Root, set, labels and fret count change the neck as you pick them. Tone, volume, left-handed flip and inlays sit behind the ⚙ in this card header; above the controls: play, randomize, export SVG and reset.'},
@@ -100,7 +100,7 @@ function nupDraw(){const r=nupPick(),go=$('nupGo');if(!go)return;
 $('gsub').textContent=G.hid?mastered.size+'/'+ALL.length+' mastered · '+PATHS[G.path].n:'one next step, chosen from what you have done';
 $('gchip').textContent='🧭 Continue';
 const p=PATHS[G.path];
-$('gwelcome').innerHTML=(S.get('seen',false)?'Welcome back — <b>'+mastered.size+'/'+ALL.length+'</b> lessons mastered. ':'Hey 👋 36 lessons: <b>Day One first</b>, <b>12 from the two tracks</b>, <b>24 original lessons</b> (5 in Next Steps). ')+p.b;
+$('gwelcome').innerHTML=(S.get('seen',false)?'Welcome back — <b>'+mastered.size+'/'+ALL.length+'</b> lessons mastered. ':'Hey 👋 41 lessons: <b>Day One first</b>, <b>12 from the two tracks</b>, <b>29 original lessons</b> (10 in Next Steps). ')+p.b;
 [...$('paths').children].forEach(b=>{const q=PATHS[b.dataset.p]||PATHS[G.path],on=b.dataset.p===G.path;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));b.innerHTML=q.n+' <small>'+pathDone(q)+'/'+q.s.length+'</small>'});
 $('nupKicker').textContent=r.kicker;$('nupTitle').textContent=r.title;$('nupMeta').textContent=r.meta;
 go.dataset.k=r.k;if(r.id)go.dataset.id=r.id;else delete go.dataset.id;if(r.go)go.dataset.go=r.go;else delete go.dataset.go;

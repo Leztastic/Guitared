@@ -226,4 +226,53 @@ const a=$('tabAudio');a.pause();a.removeAttribute('src');a.load();
 if(TAB.songUrl){URL.revokeObjectURL(TAB.songUrl);TAB.songUrl=''}
 $('tabSong').value='';
 $('tabSongStat').textContent='No song loaded — play with the synth or band.';
-toast('✕ Song ejected')};
+toast('✕ Song ejected')};/* ═════ SHARE A TAB BY LINK (v2.13.28) ═════ */
+/* The tab travels in the hash: #tab=<base64url of a small JSON object>. Nothing leaves the device.
+   Only plain fields are packed, and each field is checked again on the way in. */
+const TABSIGS=['4/4','3/4','5/4','6/8','7/8'],TABSNAPS=['','8','16','T'];
+function tabShData(){
+ const edw=$('tabEditorWrap'),ed=$('tabEditor');
+ if(edw&&edw.style.display!=='none'&&ed&&ed.value.trim()){
+  const txt=ed.value.trim();if(txt.length>3000)return null;
+  const o=tabEditorOpts(),out={v:1,t:String(edMeta.title||'Custom tab').slice(0,80),tab:txt,bpm:cl(Math.round(TAB.bpm)||110,40,220),sig:o.sig,fit:!!o.fit,snap:o.snap};
+  if(edMeta.artist)out.a=String(edMeta.artist).slice(0,60);if(edMeta.desc)out.d=String(edMeta.desc).slice(0,240);
+  if(Array.isArray(o.tuning))out.tun=o.tuning.slice(0,6);return out}
+ const c=TAB.cur;if(c&&c.tab){const txt=String(c.tab).trim();if(!txt||txt.length>3000)return null;
+  const o=tabOptsOf(c),out={v:1,t:String(c.t||'Tab').slice(0,80),tab:txt,bpm:cl(Math.round(c.bpm||TAB.bpm)||110,40,220),sig:TABSIGS.indexOf(o.sig)>=0?o.sig:'4/4',fit:o.fit!==false,snap:TABSNAPS.indexOf(o.snap)>=0?o.snap:''};
+  if(c.a)out.a=String(c.a).slice(0,60);if(c.desc)out.d=String(c.desc).slice(0,240);if(Array.isArray(o.tuning))out.tun=o.tuning.slice(0,6);return out}
+ return null}
+function tabShB64(s){const u=new TextEncoder().encode(s);let b='';for(let i=0;i<u.length;i++)b+=String.fromCharCode(u[i]);return btoa(b)}
+function tabShUnb64(s){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new TextDecoder('utf-8',{fatal:true}).decode(u)}
+function tabShEncode(o){return tabShB64(JSON.stringify(o)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function tabShDecode(code){if(typeof code!=='string'||!/^[A-Za-z0-9_-]{8,6000}$/.test(code))return null;
+ try{let b=code.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';const j=tabShUnb64(b);if(j.length>5000)return null;
+  const o=JSON.parse(j);if(!o||typeof o!=='object'||Array.isArray(o)||o.v!==1)return null;
+  if(typeof o.tab!=='string'||!o.tab.trim()||o.tab.length>3000)return null;
+  const out={t:String(o.t||'Shared tab').slice(0,80),a:(typeof o.a==='string'?o.a.slice(0,60):'Shared link'),d:(typeof o.d==='string'?o.d.slice(0,240):''),tab:o.tab,bpm:cl(Math.round(+o.bpm)||110,40,220),sig:TABSIGS.indexOf(o.sig)>=0?o.sig:'4/4',fit:o.fit!==false,snap:TABSNAPS.indexOf(o.snap)>=0?o.snap:''};
+  if(Array.isArray(o.tun)&&o.tun.length===6&&o.tun.every(x=>typeof x==='number'&&Number.isFinite(x)))out.tun=o.tun.map(x=>cl(x,24,86));
+  return out}catch(e){return null}}
+function tabShLink(){const d=tabShData();if(!d){toast('Open a tab or write one in the editor first','warn');return ''}
+ return location.href.split('#')[0]+'#tab='+tabShEncode(d)}
+function tabShCopy(){const url=tabShLink();if(!url)return;
+ const done=()=>toast('🔗 Tab link copied — it opens this tab','ok');
+ const fb=()=>{const t=document.createElement('textarea');t.value=url;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;left:-9999px';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();ok?done():toast('✕ Could not copy the link','warn')};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done,fb);else fb()}
+function tabOpenShared(code){const o=tabShDecode(code);if(!o){toast('✕ That tab link is not valid','warn');return false}
+ const ev=parseTab(o.tab,{fit:o.fit,sig:o.sig,snap:o.snap,tuning:o.tun});if(!ev||!ev.length){toast('✕ That tab link has no playable notes','warn');return false}
+ stopPlucks();if(typeof tabStop==='function')tabStop();
+ edMeta={title:o.t,artist:o.a,desc:o.d};if(o.tun)edMeta.tuning=o.tun.slice();
+ const w=$('tabEditorWrap');if(w)w.style.display='block';
+ const ed=$('tabEditor');if(ed)ed.value=o.tab;
+ const sg=$('tabSig');if(sg)sg.value=o.sig;const ft=$('tabFit');if(ft)ft.value=o.fit?'1':'0';const sn=$('tabSnap');if(sn)sn.value=o.snap;
+ TAB.bpm=cl(o.bpm,60,200);const bp=$('tabBpm');if(bp){bp.value=TAB.bpm;fillRange(bp)}const bv=$('tabBpmV');if(bv)bv.textContent=TAB.bpm;
+ const opts={fit:o.fit,sig:o.sig,snap:o.snap};if(o.tun)opts.tuning=o.tun.slice();
+ const t={t:o.t,a:o.a,desc:o.d,tab:o.tab,bpm:TAB.bpm,tags:['custom','shared'],custom:true,opts:opts};
+ TAB.cur=t;TAB.events=ev;TAB.total=ev.length;TAB.cursor=0;TAB._lp=0;TAB.loopA=0;TAB.loopB=0;
+ const ti=$('tabTitle');if(ti)ti.textContent=o.t;const ar=$('tabArtist');if(ar)ar.textContent=o.a;const de=$('tabDesc');if(de)de.textContent=o.d;const pr=$('tabPre');if(pr)pr.textContent=o.tab;
+ const im=$('tabImportMsg');if(im)im.textContent='';
+ tabFitNoteUpdate(ev);
+ renderTabGrid(currentFilter());
+ secOpen($('tabs'));
+ toast('🔗 Shared tab loaded: '+o.t,'ok');tabFloatRefresh();return true}
+if(typeof window!=='undefined')window.__gtdTabShare={data:tabShData,encode:tabShEncode,decode:tabShDecode,link:tabShLink,copy:tabShCopy,open:tabOpenShared,state:()=>({on:!!TAB.on,cur:TAB.cur?{t:TAB.cur.t,a:TAB.cur.a,bpm:TAB.cur.bpm,tags:(TAB.cur.tags||[]).slice(),opts:TAB.cur.opts||null}:null,events:TAB.events?TAB.events.length:0,total:TAB.total||0})};
+const tabShBtn=$('tabEditorShare');if(tabShBtn)tabShBtn.onclick=tabShCopy;

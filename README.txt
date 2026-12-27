@@ -1,8 +1,37 @@
-GUITARED v2.13.27
+GUITARED v2.13.29
 ================
-A free guitar practice studio that runs in your browser. 36 lessons, chord sheets with auto-scroll,
+A free guitar practice studio that runs in your browser. 41 lessons, chord sheets with auto-scroll,
 a tuner, tabs, ear training and a Rhythm Highway that listens to you play. No ads, no accounts,
 no subscriptions.
+
+
+WHAT'S NEW IN 2.13.29
+----------------------
+- Resume card on the Learn tab: it shows where you stopped. One row shows the last lesson you opened
+  and did not master yet, with the step you stopped at (Rule, Watch, Prove or Play). One row shows the
+  last song in the song player, with its speed. Continue lesson opens that lesson at that step.
+  Open song player shows the song player at the saved speed and says to load the file again (the audio
+  is not stored). Clear removes both rows. Nothing shows until you open a lesson or load a song.
+- Riff of the day: the card now sits inside the Learn panel, so it no longer shows on the other tabs.
+- The offline cache name is now guitared-v2.13.29.
+- New smoke group p31 covers the resume card.
+
+
+WHAT'S NEW IN 2.13.28
+----------------------
+- Next Steps lessons 6 to 10 (Berklee plan): The 12-Bar Jam (count 12 bars in three groups of four
+  and change chord on beat 1, with a 12-bar grid you can tap and play), How You Hit It (one E5 chord
+  with a soft, medium and hard pick attack), Open D Tuning (D A D F# A D and one-finger chords at
+  frets 0, 2 and 3, plus an Open D preset in the tuner), Pluck a Chord (a drill: pluck the G chord up
+  and down) and Where You Strum (one strum near the sound hole, in the middle and near the bridge).
+  The app now has 41 lessons and 29 original lessons.
+- Share a tab by link: a 🔗 Share link button in the tab editor copies a link with the tab packed
+  into the part after #. Opening the link loads the tab into the editor with its title, timing and
+  tuning, ready to play. A tab loaded from the library can be shared too. Nothing is uploaded.
+  Bad or oversized link data is ignored with a message.
+- Riff of the day now draws from 42 riffs in 31 lessons.
+- The offline cache name is now guitared-v2.13.28.
+- New smoke group p30 covers sharing a tab by link; p29 covers lessons 6 to 10.
 
 
 WHAT'S NEW IN 2.13.27
@@ -311,18 +340,22 @@ Then open a terminal in this folder and run:
 WHAT'S IN IT
 ------------
 LEARN
-- 36 lessons in six tracks: Lead Guitar (7), Rhythm & Riffs (6), Chords & Ears (6), More Tools (6),
-  Advanced (6) and Next Steps (5). Lead Guitar opens with Day One (r0), the absolute beginner entry:
+- 41 lessons in six tracks: Lead Guitar (7), Rhythm & Riffs (6), Chords & Ears (6), More Tools (6),
+  Advanced (6) and Next Steps (10). Lead Guitar opens with Day One (r0), the absolute beginner entry:
   hold it, tune it, play one note (C on string 5, fret 3) and play one chord (E minor), with a
   small diagram for each part, a 4-count slow strum of E minor in the Full view, a 4-step practice
   widget that needs no mic or guitar, and a quiz of ten. The 12 Lead Guitar and Rhythm & Riffs lessons come from the two guitar
-  courses; the other 24 are originals (Scale Recipe: build a major scale on one string from the W W H W W W H
+  courses; the other 29 are originals (Scale Recipe: build a major scale on one string from the W W H W W W H
   recipe, then see it as a box across the neck; One Scale, Every Position: play C major or A minor
   pentatonic in first, second, fifth and seventh position, with the box and the first-finger fret shown;
   3-Note Chord Slide: slide one major triad shape on the top three strings from fret 1 to 12, and play
   it as a chord or an arpeggio; The 4th Wheel: tap the next note up a 4th around a 12-note wheel from
   any start note, and finish back on the start; Make It Groove: hear one A minor pentatonic phrase played six
-  ways and pick the rhythm tool you hear). Each one gives you the rule, why it matters, a demo you can hear, a quiz, and then
+  ways and pick the rhythm tool you hear; The 12-Bar Jam: count 12 bars in three groups of four and
+  change on beat 1, with a 12-bar grid you can tap and play; How You Hit It: hear one E5 chord with a
+  soft, medium and hard pick attack; Open D Tuning: D A D F# A D and one-finger chords at frets 0, 2
+  and 3; Pluck a Chord: a drill that plucks the G chord up and down; Where You Strum: strum one chord
+  near the sound hole, in the middle and near the bridge). Each one gives you the rule, why it matters, a demo you can hear, a quiz, and then
   a run on the Highway to prove you can play it.
 - Style filter: each lesson has 2 to 4 style tags (rock, metal, punk, blues, country, funk, pop, acoustic,
   jazz). Pick a style chip under the track chips to see only matching lessons. Pick a track and a style
@@ -331,8 +364,12 @@ LEARN
 - Pinned lessons: press 📌 beside a lesson to put it in My list at the top of the Lesson Studio.
   My list shows pinned lessons from every track; press 📌 again to remove one. The list is
   remembered in this browser (guitared_pinned).
-- Riff of the day: a card at the top of the Learn tab shows one lesson riff picked by today's date. The 41
+- Riff of the day: a card at the top of the Learn tab shows one lesson riff picked by today's date. The 42
   riffs take turns, one per day. Hear it plays the riff; Play it opens the lesson's Play step on that drill.
+- Resume card: at the top of the Learn tab, one row shows the last lesson you opened and did not master
+  yet, with the step you stopped at (Rule, Watch, Prove or Play). One row shows the last song in the song
+  player, with its speed. Continue lesson opens the lesson at that step; Open song player opens the player
+  at that speed and says to load the file again.
 - Today's 5 min: one lesson plus one Highway run, with a streak that forgives one missed day a week.
 - Mixed review: a 10-question round across the lessons you mastered. Wrong answers come back
   more often. 7 of 10 pays +5 XP until the daily cap; the state is saved in this browser
@@ -349,6 +386,9 @@ PLAY
 - First-run input calibration measures the delay of your mic or interface so hits line up, and remembers it for each input.
 - Tab library plus a tab editor: paste tab from anywhere or import a .txt/.tab file. Bars are fitted to the time signature
   (4/4, 3/4, 5/4, 6/8, 7/8), so tabs with uneven spacing still play evenly. Loop a section, slow it down, add a drum band.
+- Share a tab by link: press "🔗 Share link" in the tab editor to copy a link with the tab packed into the part
+  after #. Opening the link loads the tab into the editor with its title, timing and tuning, ready to play. A tab
+  loaded from the library can be shared too. Nothing is uploaded; bad or oversized link data is ignored with a message.
 - MusicXML import: open Custom tab and press "Import MusicXML" (or drop a file on the tab box) to bring in .xml, .musicxml or .mxl files from Guitar Pro, MuseScore, Songsterr and other notation software. Guitared reads the guitar part (preferring parts marked guitar or tab, and saying which part it picked), keeps the tuning from staff-tuning (for example Drop D, otherwise standard E A D G B e), and shows chords, rests, bars, ties, hammer-ons, pull-offs, simple repeats and the main voice. Imported tabs are saved as custom tabs with playback, the current-bar highlight in the floating window and the skeleton hint line. .mxl files need Chrome or Edge with DecompressionStream; without it, export an uncompressed .xml file. Files with no guitar part, more than 6 strings or frets above 24 show one plain message.
 - Floating tab window: the "Float tab window" button beside the tab controls opens the current tab in a small window
   that stays above other windows, for example beside a YouTube video. It needs Chrome or Edge with Document
@@ -437,7 +477,7 @@ FILES IN THIS FOLDER
 --------------------
 index.html      the built app, in one offline file (open this, or upload it to itch.io / GitHub Pages)
 src/            editable source in small files: head.html, foot.html, css/, html/, js/
-sw.js           offline support (service worker, cache guitared-v2.13.27)
+sw.js           offline support (service worker, cache guitared-v2.13.29)
 manifest.json   lets browsers install it as an app
 icon-*.png      app icons
 serve.bat, serve.sh, serve.js   tiny local web server helpers (port 8000)

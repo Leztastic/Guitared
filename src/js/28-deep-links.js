@@ -5,6 +5,7 @@
    stays one offline file and a copied URL works with no server. */
 const PHASES=['learn','watch','prove','play'];
 function hashParse(h){h=String(h||'').replace(/^#/,'');if(!h)return null;
+if(/^tab=/.test(h))return {type:'sharedtab',code:h.slice(4)};
 const m=/^studio\/([a-z0-9]+)(?:\/([a-z]+))?$/i.exec(h);
 if(!m)return{type:'section',id:h};
 const id=m[1].toLowerCase(),ph=(m[2]||'learn').toLowerCase();
@@ -35,6 +36,7 @@ addEventListener('load',again,{once:true});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(again)}
 function hashRestore(boot){const r=hashParse(location.hash);if(!r)return false;
 if(r.type==='lesson'){if(r.id!==LID||r.ph!==PH){openLesson(r.id,r.ph);secOpen($('studio'));place($('studio'));if(boot)settle($('studio'))}return true}
+if(r.type==='sharedtab'){const ok=typeof tabOpenShared==='function'&&tabOpenShared(r.code);if(ok){secOpen($('tabs'));place($('tabs'));if(boot)settle($('tabs'))}return true}
 const el=document.getElementById(r.type==='bad'?'studio':r.id);
 if(!el||!el.matches('section[id]'))return false;
 /* A link to a closed tool opens it, on load and on a later hash change alike. */

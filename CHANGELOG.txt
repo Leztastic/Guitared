@@ -1,6 +1,46 @@
 GUITARED — CHANGELOG
 ====================
 
+WHAT'S NEW IN 2.13.29
+=====================
+- Resume card on the Learn tab: a new card shows where you stopped. It has one row for the last lesson
+  you opened and did not master yet, with the step you stopped at (Rule, Watch, Prove or Play), and one
+  row for the last song loaded in the song player, with its speed. Continue lesson opens that lesson at
+  that step. Open song player opens the Play tab player with the saved speed and says to load the file
+  again (audio files are not stored). Clear removes both rows. The card saves the lesson id, the step,
+  the song name and the speed in localStorage (guitared_resume) and stays hidden until there is
+  something to resume. Changing the step in a lesson updates the row; mastering the lesson removes it.
+- Riff of the day card: it now lives inside the Learn panel, so it no longer shows on the other tabs.
+- Service worker: the cache name is now guitared-v2.13.29.
+- New smoke group p31 covers the resume card (lesson row, step tracking, reload, Continue lesson, song
+  row, Open song player, Clear, mastered lessons, hostile names, 390 px fit). p27 checks 2.13.29 docs.
+
+
+WHAT'S NEW IN 2.13.28
+=====================
+- Next Steps lessons 6 to 10 (Berklee plan), built as n6 to n10:
+  * n6 The 12-Bar Jam (blues, rock, punk): a 12-bar grid in three groups of four bars. Tap a bar to hear
+    its chord (E, A, B power chords) and press Play for a count-in and all 12 bars, with the chord changing
+    on beat 1. Quiz of ten on the form in E.
+  * n7 How You Hit It (rock, metal, punk): soft, medium and hard pick attack on the same E5 chord.
+  * n8 Open D Tuning (acoustic, blues, rock): Open D preset added to the tuner (D A D F# A D) and one-finger
+    chords at frets 0 (D), 2 (E) and 3 (F).
+  * n9 Pluck a Chord (acoustic, country, pop): a drill lesson, G chord plucked up and down (n9a).
+  * n10 Where You Strum (acoustic, country, rock): one E minor strum near the sound hole, in the middle
+    and near the bridge.
+  Lesson counts now say 41 lessons, 29 original lessons and Next Steps (10). Riff of the day now draws from
+  42 riffs in 31 lessons.
+- Share a tab by link: the tab editor has a Share link button. It copies a link with the tab packed as
+  base64url JSON after #: #tab=<data>. Opening the link checks every field, loads the tab into the editor
+  (title, time signature, bars, snap, tuning, BPM) and shows it in the Tabs panel. A tab loaded from the
+  library can be shared as well. Bad, empty or oversized link data is ignored with a toast; the onboarding
+  card stays closed on a shared tab link.
+- Riff of the day: Play it now opens the picked drill even when the lesson has more than one drill.
+  Before, it always opened the first drill of the lesson.
+- Service worker: the cache name is now guitared-v2.13.28.
+- New smoke group p29 covers lessons 6 to 10; p30 covers sharing a tab by link. p27 checks 2.13.28 docs.
+
+
 WHAT'S NEW IN 2.13.27
 =====================
 - Riff of the day: a card at the top of the Learn tab shows one riff from the lessons, picked by today's

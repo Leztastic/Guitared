@@ -73,7 +73,8 @@ dropd:{n:'Drop D',v:[38,45,50,55,59,64],d:'6th string E→D. Bottom three become
 half:{n:'Half step down',v:[39,44,49,54,58,63],d:'Eb standard. Add 1 fret to sound like standard tuning.'},
 full:{n:'Full step down',v:[38,43,48,53,57,62],d:'D standard. Shapes identical; add 2 frets to match a standard-tuned player.'},
 openg:{n:'Open G',v:[38,43,50,55,59,62],d:'D G D G B D — strum open for a G chord. Slide-friendly.'},
-dadgad:{n:'DADGAD',v:[38,45,50,55,57,62],d:'D A D G A D — drone tuning. Fourths and suspended colours for free.'}
+dadgad:{n:'DADGAD',v:[38,45,50,55,57,62],d:'D A D G A D — drone tuning. Fourths and suspended colours for free.'},
+opend:{n:'Open D',v:[38,45,50,54,57,62],d:'D A D F# A D — strings 6, 2 and 1 down a whole step. Open strings = D major; one flat finger = a chord.'}
 };
 const DEF={key:0,mode:'major',labs:'notes',frets:15,lefty:false,inlays:true,tone:'ac',vol:.8,tune:'std'};
 let st=Object.assign({},DEF,S.get('neck',{}));
