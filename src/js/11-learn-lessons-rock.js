@@ -1,6 +1,57 @@
+/* ═════ LESSON AND TRACK DISPLAY NAMES (v2.13.14) ═════ */
+/* One rename map: lesson id → new title, and the old title as an alias. This is a display change
+   only. Ids (r1, p1, c1, i1, a1, n1 ...) never change, so saved mastery, XP, review items,
+   assignments and reports keep working. The old title still finds the lesson (alias). */
+const LESSON_RENAME={
+ r1:{t:'Find Any Note',was:'Note Map & Warm-Up'},
+ r2:{t:'The 5-Note Scale',was:'The Pentatonic Engine'},
+ r3:{t:'Bend and Shake',was:'Bending & Vibrato'},
+ r4:{t:'Three Notes Per String',was:'Alternate Picking & 3NPS'},
+ r5:{t:'Seven Moods, One Scale',was:'Modes & Pitch Axis'},
+ r6:{t:'Swap Chords with Arpeggios',was:'7th Arpeggios & Substitution'},
+ p1:{t:'Power Chords',was:'Power Chords & Fragments'},
+ p2:{t:'Slide Into It',was:'Slides: Half, Whole, Chromatic'},
+ p3:{t:"Chug & the Devil's Chord",was:'Palm Mute & the Tritone Shock'},
+ p4:{t:'Play Off the Beat',was:'Ties, Syncopation & Stops'},
+ p5:{t:'The Surf Scale',was:'Surf & Phrygian Dominant'},
+ p6:{t:'Make the Song Lift',was:'Song Forms & the Lift'},
+ c1:{t:'Open Chords',was:'Open Chords & Triads'},
+ c2:{t:'Barre Chords, Any Key',was:'Barre Chords: Two Movable Shapes'},
+ c3:{t:'Count and Strum',was:'Rhythm: Subdivisions & Strumming'},
+ c4:{t:'Hear the Gap',was:'Ear Training: Intervals'},
+ c5:{t:'Chords That Fit the Key',was:'Diatonic Chords & Roman Numerals'},
+ c6:{t:'Capo & Key Change',was:'Capo & Transposing'},
+ i1:{t:'All Five Boxes',was:'Five Pentatonic Positions'},
+ i2:{t:'Hammer, Pull, Slide',was:'Hammer-ons, Pull-offs & Slides'},
+ i3:{t:'Major or Minor?',was:'Major vs Minor Pentatonic'},
+ i4:{t:'Small Chords on Top',was:'Triad Inversions on the Top Strings'},
+ i5:{t:'Chords That Float',was:'Suspended & Add9 Chords'},
+ i6:{t:'The Key Wheel',was:'The Circle of Fifths & Key Signatures'},
+ a1:{t:'The Tension Scale',was:'The Altered Scale over Dominant 7ths'},
+ a2:{t:'Sweep Picking',was:'Sweep & Economy Picking'},
+ a3:{t:'Smooth Chord Moves',was:'Voice Leading & Guide Tones'},
+ a4:{t:'Swap the 5 Chord',was:'Tritone Substitution'},
+ a5:{t:'Borrow Another Scale',was:'Pentatonic Substitutions'},
+ a6:{t:'Count to 5 and 7',was:'Odd Meters: 5/4 and 7/8'}
+};
+/* Old track labels → new labels. Used by the track buttons and the lesson source lines. */
+const TRACK_RENAME={'Rock Lead & Technique':'Lead Guitar','Punk Rhythm & Speed':'Rhythm & Riffs','Chords, Rhythm & Ears':'Chords & Ears','Level Up · Intermediate':'More Tools','Level Up: Intermediate':'More Tools','Level Up · Advanced':'Advanced','Level Up: Advanced':'Advanced'};
+/* Style tags (v2.13.15): the allowed styles, in the order the filter chips show them after All.
+   Each lesson carries its own 2 to 4 tags in its styles list (styles:[...] on the lesson object). */
+const STYLES=['rock','metal','punk','blues','country','funk','pop','acoustic','jazz'];
 /* ═════ LESSONS ═════ */
 const ROCK=[
-{id:'r1',e:'🗺️',t:'Note Map & Warm-Up',src:'Rock Lead & Technique · ch.1',
+{id:'r0',styles:['rock','pop','blues'],e:'🌅',t:'Day One',src:'First day with the guitar',widget:'dayOne',
+rule:'Four things come before any note finding: <span class="k">hold it, tune it, play one note, play one chord</span>.',
+why:'You do not need to know the notes on the neck to start. Sit with the guitar, tune the six strings, play one note and one chord. That is your first day.',
+pts:[['🤲 Hold it','Sit up. Guitar on your right leg, neck slightly up. Left thumb behind the neck. It is fine if it feels odd on day one.'],['🎛️ Tune it','Tap strings 6 to 1 in the Tuner tab, then match the peg. No mic and no cable needed.'],['🎸 One note, one chord','Play C on string 5, fret 3. Then strum E minor: index on string 5, fret 2; middle on string 4, fret 2.']],
+demo:{cfg:{key:4,mode:'free',labs:'notes',frets:4},steps:[
+{say:'Hold <b>E minor</b>: index on string 5, fret 2, middle on string 4, fret 2. All other strings stay open.',midis:[40,47,52,55,59,64]},
+{say:'Your first note is <b>C</b>: string 5, fret 3. Press it with your left index fingertip and pick the string.',midis:[48]},
+{say:'Strum all six strings down once. That is your first chord: <b>E minor</b>.',midis:[40,47,52,55,59,64]}]},
+quizFn:doQuizGen,quiz:[],drills:[],
+deep:{mistakes:['Wrapping the left thumb over the top of the neck. Keep the thumb behind the neck and press with your fingertips.','Pressing on top of the fret wire. Press just behind the fret, close to the wire, with your fingertip.','Strumming with a stiff arm. Rest your right hand over the sound hole or the pickups and move from the wrist.'],tips:['Say the four steps out loud: hold it, tune it, play one note, play one chord.','Tune before every session. Tap strings 6 to 1 in the Tuner tab and match each string with its peg.','Play C on string 5, fret 3, then strum E minor four times at 60 BPM: one strum on each count.']}},
+{id:'r1',styles:['rock','blues','country'],e:'🗺️',t:'Note Map & Warm-Up',src:'Lead Guitar · ch.1',
 rule:'Learn the E- and A-string note names by heart. Two octave <span class="k">triangles</span> from those strings find every other note. Warm up 20 minutes: note-location, chromatic, Spider, permutations.',
 why:'Foggy zones above the fifth fret are why players get stuck in one position. The triangle turns note-finding into a two-step lookup instead of a guess. Slow chromatic work is not a speed exercise — it trains economy of motion, and small movements are what later allow speed.',
 pts:[['🔺 The triangle','Same letter sits two strings over and two frets up — three frets if you cross the B string.'],['🐢 Slower is faster','Chromatic 1-2-3-4 at 45 BPM, fingers resting on the string.'],['🕷️ The Spider','Place the next finger before lifting the last. No flying fingers.']],
@@ -15,7 +66,7 @@ drills:[{id:'r1a',n:'Chromatic 1-2-3-4',oct:true,b:'6th string frets 1-2-3-4. Oc
 deep:{map:{title:'🗺️ The whole neck, one note at a time',body:'Every F on the guitar, all octaves. Click any dot to hear it. Notice the triangle: the same letter sits two strings over and two frets up — three frets if you cross the B string. That is how you find any note without guessing.',key:5,mode:'free',labs:'notes',frets:12,hiPc:5},
 mistakes:['Guessing instead of measuring — always find the nearest open E or A string first, then triangle up.','Practising chromatics at speed — this is a motion exercise, not a speed exercise. Slow is where the economy lives.','Lifting fingers high between notes — keep them resting on the string, millimetres off.'],
 tips:['20 minutes, five days a week beats two hours once. Short, focused, daily.','Metronome at 45 BPM, four reps per note, then three, two, one.','Rest the next finger before lifting the last — that is the Spider.']}},
-{id:'r2',e:'🍕',t:'The Pentatonic Engine',src:'Rock Lead & Technique · ch.2',theory:'c4',
+{id:'r2',styles:['rock','blues','metal','country'],e:'🍕',t:'The Pentatonic Engine',src:'Lead Guitar · ch.2',theory:'c4',
 rule:'Minor pentatonic = <span class="k">1 b3 4 5 b7</span>. Major pentatonic = <span class="k">1 2 3 5 6</span>. Five movable positions cover the neck — and A minor pentatonic is the same notes as C major pentatonic.',
 why:'Two notes per string, five shapes, twelve keys: one set of shapes does everything. Sequences — groups of three, groups of four, fourths — convert a scale into vocabulary, so you stop running it up and down and start saying something.',
 pts:[['🔁 Relative pair','A minor pentatonic = C major pentatonic. The root moves; the notes do not.'],['🔢 Sequences','Groups of 3, groups of 4, fourths. Same five notes, endless melodies.'],['🤸 Stretch shapes','Merge two adjacent boxes for three notes per string.']],
@@ -27,7 +78,7 @@ quiz:[{t:'mc',q:'A minor pentatonic contains…',o:['A C D E G','A B C D E','A C
 {t:'click',q:'Click the b3 of A.',iv:3,cfg:{key:9},w:'C, three semitones above A. That one note decides minor.'},
 {t:'ear',q:'🎧 Which pentatonic is playing?',play:9,set:'pentMaj',o:['A major pentatonic (bright)','A minor pentatonic (tough)'],a:0,w:'Major keeps C# and F#. Minor would give C and G.'}],
 drills:[{id:'r2a',n:'A minor pentatonic',b:'Any octave. Then reorder it.',notes:[57,60,62,64,67]}]},
-{id:'r3',e:'🎯',t:'Bending & Vibrato',src:'Rock Lead & Technique · ch.4',theory:'c4',
+{id:'r3',styles:['rock','blues','country'],e:'🎯',t:'Bending & Vibrato',src:'Lead Guitar · ch.4',theory:'c4',
 rule:'Play the <b>target note first</b>, then bend up to it from below. Support the bending finger with the fingers behind it, hook the thumb over the neck, mute the other strings with the index.',
 why:'A bend is only musical if it lands on a pitch the ear already expects — under- or over-shooting reads as a mistake, not expression. Vibrato is the same motion repeated: return fully to the original pitch every cycle or the note simply sounds out of tune.',
 pts:[['🎯 Target first','Fret the target, hear it, then bend from below and match it.'],['🤝 Support & mute','Ring finger backed by middle; thumb counters; index kills noise.'],['🌊 Four vibratos','Classical, circle, rock bend-and-return, slide-shake. Lock to the beat.']],
@@ -39,7 +90,7 @@ quiz:[{t:'mc',q:'Before practising a bend you should…',o:['play the target not
 {t:'mc',q:'Rock vibrato must always…',o:['return fully to the original pitch','stay above the pitch','use the elbow'],a:0,w:'If you never come back, the whole vibrato reads as out of tune.'},
 {t:'click',q:'Click the whole-step target above A.',iv:2,cfg:{key:9},w:'B, two semitones above A — the standard rock bend.'}],
 drills:[{id:'r3a',n:'Bend targets',oct:true,b:'Start note then target. Sing the target first.',notes:[69,71]}]},
-{id:'r4',e:'⚡',t:'Alternate Picking & 3NPS',src:'Rock Lead & Technique · ch.6',
+{id:'r4',styles:['rock','metal','jazz'],e:'⚡',t:'Alternate Picking & 3NPS',src:'Lead Guitar · ch.6',
 rule:'Strict down-up from the <b>wrist</b>. With three notes per string the pattern <b>mirrors</b>: <span class="k">D-U-D</span> on one string, then <span class="k">U-D-U</span> on the next — a cycle repeating every two strings.',
 why:'Your picking hand can usually move faster than your fretting hand; the gap is synchronisation, not speed. An odd count per string mirrors the cell — D-U-D becomes U-D-U on the next string — while an even count (2 or 4) repeats it identically. With three notes per string every string change lands on the opposite stroke, so the direction at each crossing is predictable instead of a guess.',
 pts:[['🖐️ Wrist, not elbow','Small relaxed strokes. Log your tempo and beat it next week.'],['🔁 Two-string cycle','D-U-D | U-D-U | D-U-D… never D-U-D on every string.'],['🔺 Rhythm pyramid','Whole → half → quarter → eighth → triplet → sixteenth, unbroken.']],
@@ -51,7 +102,7 @@ quiz:[{t:'mc',q:'Strict alternate picking, 3 notes per string. The strokes are�
 {t:'mc',q:'The picking motion should come from…',o:['the wrist','the elbow','the thumb joint'],a:0,w:'Wrist only, relaxed and even. Start near 72 BPM.'},
 {t:'click',q:'In the C box at fret 8, click the middle note on the 4th string.',iv:0,str:2,fret:10,cfg:{frets:16,zone:[8,13],key:0},w:'4th string runs 9 (B) · 10 (C) · 12 (D).'}],
 drills:[{id:'r4a',n:'3NPS run',oct:true,b:'Strings 6→4, nine notes. Strict alternate: DUD, UDU, DUD…',notes:[48,50,52,53,55,57,59,60,62]}]},
-{id:'r5',e:'🌈',t:'Modes & Pitch Axis',src:'Rock Lead & Technique · ch.7',theory:'c5',
+{id:'r5',styles:['rock','metal','jazz','funk'],e:'🌈',t:'Modes & Pitch Axis',src:'Lead Guitar · ch.7',theory:'c5',
 rule:'Same seven notes, different tonic = seven modes. To make a mode sound like itself, <b>pedal its tonic in the bass</b>. Each mode owns one characteristic note.',
 why:'Playing G major over Am7 does not sound like A dorian until the bass insists A is home. Modes are a mood, not a fingering. Pitch axis keeps one bass note and borrows chords from parallel modes — colour without losing the key.',
 pts:[['🎨 Character note','Dorian 6 · Phrygian b2 · Lydian #4 · Mixolydian b7 · Aeolian b6 · Locrian b5.'],['🔊 Pedal the tonic','A dorian = G, C and D triads over an A bass.'],['🧭 Pitch axis','One tonic, chords borrowed from parallel modes.']],
@@ -63,7 +114,7 @@ quiz:[{t:'mc',q:"Dorian's characteristic note is…",o:['the major 6','the b2','
 {t:'click',q:'Click the b2 of A — the phrygian colour note.',iv:1,cfg:{key:9},w:'Bb, one semitone above A. The Spanish/surf menace.'},
 {t:'ear',q:'🎧 Same tonic, one note different. Which mode?',play:9,set:'aeolian',o:['A aeolian — b6 makes it dark','A dorian — major 6 makes it funky'],a:0,w:'You heard F natural, not F#.'}],
 drills:[{id:'r5a',n:'A dorian',b:'Find the major 6 (F#) and lean on it.',notes:[57,59,60,62,64,66,67,69]}]},
-{id:'r6',e:'🧀',t:'7th Arpeggios & Substitution',src:'Rock Lead & Technique · ch.11',theory:'c5',chords:['Cmaj7','Em7','G7'],
+{id:'r6',styles:['jazz','funk','rock'],e:'🧀',t:'7th Arpeggios & Substitution',src:'Lead Guitar · ch.11',theory:'c5',chords:['Cmaj7','Em7','G7'],
 rule:'The major scale yields four 7th types: <span class="k">maj7 · m7 · dom7 · m7b5</span>. Play a familiar arpeggio over the chord to get its extensions free: <b>Em7 over Cmaj7 = Cmaj9</b>.',
 why:'Memorising separate 9th, 11th and 13th shapes never ends. Substitution is arithmetic: play a four-note arpeggio you already know whose notes sit on top of the chord you hear. Same fingerings, richer colour.',
 pts:[['4️⃣ Four types','maj7, m7, dom7, m7b5 — five positions each.'],['🧮 Substitution','Em7/Cmaj7 = Cmaj9 · Bm7b5/G7 = G9 · Dm7/G7 = G11.'],['🎯 Resolve','Land on a chord tone when the chord changes.']],

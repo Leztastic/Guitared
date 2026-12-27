@@ -60,7 +60,7 @@ function tabQuiet(prev,next){if(prev===next)return;
   if(prev==='practice'){gymStop();if(typeof hwStop==='function')hwStop();if(typeof rcStop==='function')rcStop();
    if(typeof STR!=='undefined'&&STR.on)strumOff()}
   if(prev==='play'){if(typeof TAB!=='undefined'&&TAB.on)tabStop();
-   const b=document.querySelector('[data-a="sg-stop"]');if(typeof SG!=='undefined'&&SG.on&&b)b.click();
+   if(typeof SG!=='undefined'&&SG.on&&typeof songStop==='function')songStop();
    if(typeof spPause==='function')spPause()}
   if(prev==='learn'){if(typeof DM!=='undefined'&&DM.on)demoStop();if(typeof CO!=='undefined'&&CO.on)coachStop(true)}
  }catch(e){console.warn('RGS tab:',e)}}
@@ -90,7 +90,7 @@ function qkPause(){try{stopPlucks()}catch(e){}
  try{if(typeof TAB!=='undefined'&&TAB.on)tabStop()}catch(e){}
  try{if(typeof HW!=='undefined'&&HW.on)hwStop()}catch(e){}
  try{if(typeof DM!=='undefined'&&DM.on)demoStop()}catch(e){}
- try{const b=document.querySelector('[data-a="sg-stop"]');if(typeof SG!=='undefined'&&SG.on&&b)b.click()}catch(e){}}
+ try{if(typeof SG!=='undefined'&&SG.on&&typeof songStop==='function')songStop()}catch(e){}}
 async function qkMicToggle(){if(QK.mic){QK.mic=false;micPut('mini');qkTuneInit();navNow();return}
  qkPause();
  try{await micGet('mini');QK.mic=true;markStep('tuner');qkTuneInit();navNow();toast('🎙 Quick tuner live','ok')}

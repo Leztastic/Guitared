@@ -4,8 +4,8 @@ var FS_FORCE=false;
 var FS_STEPS=[
  {t:'🎛️ Tune up',d:'~30 sec · Tap string 6 for a reference tone, then match it with the peg. No mic and no cable needed.',btn:'Open tuner',go:'#tuner',ear:true,done:()=>G.steps.has('tuner')},
  {t:'🧭 Count the beat',d:'~2 min · Count 1 2 3 4 with the pulse trainer.',btn:'Open Count the beat',go:'#pulse',done:()=>S.get('pulseDone',false)===true},
- {t:'🎵 First notes',d:'~60 sec · Play your first notes in Lesson 1: Note Map & Warm-Up.',btn:'Start lesson 1',lid:'r1',done:()=>mastered.has('r1')},
- {t:'🎸 First chord',d:'~2 min · Play your first chord in Power chords.',btn:'Open Power chords',lid:'p1',done:()=>mastered.has('p1')},
+ {t:'🎵 First notes',d:'~60 sec · Play your first notes in Lesson 1: '+byId('r0').t+'.',btn:'Start lesson 1',lid:'r0',done:()=>mastered.has('r0')},
+ {t:'🎸 First chord',d:'~2 min · Play your first chord in '+byId('p1').t+'.',btn:'Open '+byId('p1').t,lid:'p1',done:()=>mastered.has('p1')},
  {t:'🛣️ Slow Rhythm Highway run',d:'~90 sec · Play one run on the Rhythm Highway (a scrolling note lane).',btn:'Open highway',go:'#highway',done:()=>G.steps.has('highway')}
 ];
 function firstStepsDone(){return Array.isArray(FS_STEPS)&&FS_STEPS.every(s=>s.done())}
@@ -36,7 +36,6 @@ function firstStepsApply(){const c=$('startHere'),g=$('guide');if(!c)return;
  if(g)g.hidden=on;
  if(on)firstStepsDraw();
  const cb=$('startHereDont');if(cb)cb.checked=S.get('startHere',false)===true}
-function startHereShow(){firstStepsApply()}
 function startHereOpen(){FS_FORCE=true;firstStepsApply();const cbx=$('startHereDont');if(cbx)cbx.checked=false;const c=$('startHere');if(!c)return;secOpen(c);try{c.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}setTimeout(()=>{const cb=$('startHereDont');if(cb&&cb.focus)cb.focus()},350)}
 function startHereInit(){const cb=$('startHereDont'),lk=$('startHereLink'),ft=$('fTour');
  if(cb){cb.checked=S.get('startHere',false)===true;cb.onchange=()=>{S.set('startHere',cb.checked);FS_FORCE=false;firstStepsApply()}}

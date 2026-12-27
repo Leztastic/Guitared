@@ -27,7 +27,8 @@ function spTrackText(){if(!SP.name){$('spTrack').textContent='No song loaded —
 function spLoopText(){const a=$('spLoopTxt');if(!a)return;const sa=SP.a==null?'A —':'A '+spFmt2(SP.a),sb=SP.b==null?'B —':'B '+spFmt2(SP.b);let txt=sa+' · '+sb;if(SP.a!=null&&SP.b!=null&&SP.b<=SP.a)txt+=' (B must be after A)';a.textContent=txt}
 function spSetPlayBtn(){const playing=!spA.paused&&!spA.ended;$('spPlay').textContent=SP.counting?'⏹ Cancel count-in':playing?'⏸ Pause':'▶ Play';$('spPlay').classList.toggle('d',playing||SP.counting);$('spPlay').classList.toggle('p',!(playing||SP.counting))}
 function spApplyVol(){spA.volume=cl(SP.vol/100,0,1);spA.muted=SP.muted;$('spVol').value=SP.vol;$('spVolV').textContent=SP.vol+'%';try{fillRange($('spVol'))}catch(e){}const b=$('spMute');b.textContent=SP.muted?'🔇 Muted':'🔊 Mute';b.setAttribute('aria-pressed',String(SP.muted))}
-function spApplySpeed(){SP.speed=cl(Math.round(SP.speed/5)*5,50,120);$('spSpeed').value=SP.speed;$('spSpeedV').textContent=SP.speed+'%';try{fillRange($('spSpeed'))}catch(e){}spPitch(spA);const pos=spA.currentTime;spA.playbackRate=SP.speed/100;if(Math.abs(spA.currentTime-pos)>.01)try{spA.currentTime=pos}catch(e){}}
+function spMarkPresets(){document.querySelectorAll('.spdpre button').forEach(b=>{const on=SP.speed===+b.dataset.sp;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})}
+function spApplySpeed(){SP.speed=cl(Math.round(SP.speed/5)*5,50,120);$('spSpeed').value=SP.speed;$('spSpeedV').textContent=SP.speed+'%';try{fillRange($('spSpeed'))}catch(e){}spPitch(spA);const pos=spA.currentTime;spA.playbackRate=SP.speed/100;if(Math.abs(spA.currentTime-pos)>.01)try{spA.currentTime=pos}catch(e){}spMarkPresets()}
 function spWarn(){if(SP.warned)return;if(gymHp())return;SP.warned=true;const w=$('spCiWarn');if(w){w.hidden=false;w.textContent='No headphones detected. On speakers, the click stays silent so the mic only hears your guitar. Use headphones for audible clicks.'}}
 function spClick(t,i){try{const c=audio(),o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=i===0?1046:784;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.3,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+.06);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.07)}catch(e){}}
 function spCancelCount(){SP.ciToken++;if(SP.ciTimer){clearTimeout(SP.ciTimer);SP.ciTimer=null}SP.counting=false;$('spStatus').textContent='';spSetPlayBtn()}
@@ -63,7 +64,8 @@ spA.addEventListener('play',()=>{spSetPlayBtn();spKick()});
 spA.addEventListener('pause',()=>{spSetPlayBtn();spTimeText()});
 spA.addEventListener('ended',()=>{spSetPlayBtn();spTimeText()});
 spA.addEventListener('error',()=>{if(spA.getAttribute('src'))toast('That file could not be decoded — try an MP3 or WAV','bad')});
-$('spSpeed').oninput=e=>{SP.speed=+e.target.value;$('spSpeedV').textContent=SP.speed+'%';try{fillRange(e.target)}catch(x){}spPitch(spA);const pos=spA.currentTime;spA.playbackRate=SP.speed/100;if(Math.abs(spA.currentTime-pos)>.01)try{spA.currentTime=pos}catch(x){}spSave()};
+$('spSpeed').oninput=e=>{SP.speed=+e.target.value;spApplySpeed();spSave()};
+document.querySelectorAll('.spdpre button').forEach(b=>{b.onclick=()=>{SP.speed=+b.dataset.sp;spApplySpeed();spSave()}});
 $('spVol').oninput=e=>{SP.vol=cl(Math.round(+e.target.value),0,100);$('spVolV').textContent=SP.vol+'%';spApplyVol();spSave()};
 $('spMute').onclick=()=>{SP.muted=!SP.muted;spApplyVol()};
 $('spSetA').onclick=()=>{if(!spA.getAttribute('src')){toast('Load a song first','warn');return}SP.a=spSnap(spA.currentTime);spLoopText();spSaveSong();spSave()};

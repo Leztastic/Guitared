@@ -44,7 +44,7 @@ ZIP_FIRST = (
     'icon-maskable-512.png', 'tools/release-check.py', 'tools/build.py',
     'tools/release.py', 'tools/innerhtml-audit.js', 'tools/replay-capture.py',
     'icon-192.png', 'serve.js', 'serve.sh', 'RELEASING.md', 'serve.bat',
-    'icon-512.png', 'test.bat', 'test.sh',
+    'icon-512.png', 'test.bat', 'test.sh', 'docs/new-lessons-berklee.md',
 )
 
 

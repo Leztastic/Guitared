@@ -104,8 +104,6 @@ function bossDone(g){return bossStage(g).filter(id=>mastered.has(id)).length}
 function bossReady(g){const s=bossStage(g);return s.length>0&&bossDone(g)===s.length}
 function bossClearedCount(){return GATES.filter(g=>BOSS.gates[g.id]).length}
 function bossRankNow(){return RANKS[Math.min(bossClearedCount(),RANKS.length-1)]}
-/* The emblem is one badge per gate; the finish is written in words as well as colour. */
-function bossEmblem(g){const r=BOSS.gates[g.id];return '⚔ '+g.t+(r?' · '+TIERN[r.tier]:'')}
 function bossTabList(){
  const out=[];
  GATES.forEach(g=>{const r=BOSS.gates[g.id],t=BOSSTABS[g.id];if(!r||!t)return;
@@ -148,7 +146,7 @@ function bossCard(){
  }else if(res&&res.g===g.id&&!res.pass){
   k='⚔ ATTEMPT '+n+' OF 3 SPENT';
   t='Not yet — '+(res.acc||0)+'%';
-  b='75% clears the check. '+((3-n)>0?'<b>'+(3-n)+' attempt'+((3-n)>1?'s':'')+' left</b> — '+(3-n)>1?'the gold and the silver are still on the table.':'the silver is still there.':'Three attempts spent.');
+  b='75% clears the check. <b>'+(3-n)+' attempt'+((3-n)>1?'s':'')+' left</b> — '+((3-n)>1?'the gold and the silver are still on the table.':'the silver is still there.');
   a='<button class="btn p" type="button" data-a="boss-go">🎸 Try again</button><button class="btn s" type="button" data-a="boss-close">Not now</button>';
  }else{
   k='⚔ STAGE CHECK · ATTEMPT '+(n+1)+' OF 3';

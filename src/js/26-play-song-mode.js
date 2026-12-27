@@ -60,7 +60,7 @@ function sgTick(){if(!SG.on)return;sgSched();if(SGS.on){sgsPump();sgsDraw()}requ
 function songStart(){if(!SG.song)songOpen($('sgSong').value);const c=audio();SG.on=true;SG.idx=0;SG.step=0;sgGhostUpdate();if(SG.audio&&$('sgSync').checked){try{$('sgAudio').currentTime=0;$('sgAudio').play()}catch(e){}SG.next=$('sgAudio').currentTime+.06;SG.follow=true}else{SG.follow=false;SG.next=c.currentTime+.06}
 $('sgStart').classList.add('d');$('sgStart').classList.remove('p');$('sgMsg').textContent='Playing — strum each chord as it lights up.';
 songDraw();requestAnimationFrame(sgTick)}
-function songStop(nat){if(SGS.on)sgsStop(!!nat);SG.on=false;if(SG.audio){try{$('sgAudio').pause()}catch(e){}}$('sgStart').classList.remove('d');$('sgStart').classList.add('p');$('sgMsg').textContent='Stopped. Press Start to play again.';songDraw()}
+function songStop(nat){if(SGS.on)sgsStop(!!nat);SG.on=false;if(typeof GHOST!=='undefined'&&GHOST.on){GHOST.on=false;if(typeof drawNeck==='function')drawNeck()}if(SG.audio){try{$('sgAudio').pause()}catch(e){}}$('sgStart').classList.remove('d');$('sgStart').classList.add('p');$('sgMsg').textContent='Stopped. Press Start to play again.';songDraw()}
 $('sgStart').onclick=async()=>{if(SG.on){songStop();return}if(SGS.want()){if(!(await sgsArm()))return}songStart()};
 $('sgGhost').onchange=()=>{if($('sgGhost').checked)sgGhostUpdate();else{GHOST.on=false;if(typeof drawNeck==='function')drawNeck()}};
 $('sgStop').onclick=()=>songStop();

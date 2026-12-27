@@ -1,6 +1,343 @@
 GUITARED — CHANGELOG
 ====================
 
+WHAT'S NEW IN 2.13.27
+=====================
+- Riff of the day: a card at the top of the Learn tab shows one riff from the lessons, picked by today's
+  date. There are 41 riffs (the Play drills from the 30 lessons that have one), and the card cycles
+  through all of them, one per day. Hear it plays the riff on the app's guitar sound. Play it opens that
+  lesson's Play step with the drill ready. The pick works offline and saves nothing.
+- Service worker: the cache name is now guitared-v2.13.27.
+- README: notes the riff of the day card.
+- Tests: new smoke group p28 covers the card (today's pick, the 18-riff cycle, a new riff the next day,
+  Hear it, Play it opens the lesson drill, 390 px fit). p27 now checks the 2.13.27 version and docs.
+
+
+WHAT'S NEW IN 2.13.26
+=====================
+- Song player speed presets: three buttons (50%, 75% and 100%) sit beside the 50–120% speed slider.
+  A click sets the speed, keeps the pitch and saves it with the other song player settings. The button
+  for the current speed is highlighted; any other slider speed clears the highlight.
+- Home screen shortcuts: the web app manifest now lists two shortcuts for an installed app, Tune up
+  (opens the tuner) and Metronome (opens the metronome). They use the existing #tuner and #metro links.
+- Pinned lessons: a 📌 button beside each lesson adds it to My list at the top of the Lesson Studio.
+  My list shows pinned lessons from every track, survives the style filter, and is saved in this browser
+  (guitared_pinned). Press 📌 again to remove a lesson; the bar hides when the list is empty.
+- Service worker: the cache name is now guitared-v2.13.26, so installed apps pick up the new manifest
+  shortcuts and files.
+- README: notes the speed presets, the installed-app shortcuts and My list.
+- Tests: new smoke group p27 covers the speed presets (click, highlight, save, reload, slider clear,
+  390 px fit), the manifest shortcuts and the cards they land on, and pinned lessons (pin from two
+  tracks, My list with a style filter, reload, chip opens the lesson, unpin, unknown saved ids, 390 px fit).
+
+
+WHAT'S NEW IN 2.13.25
+=====================
+- Lesson count text: the hero, footer and tour now match README. The app has 12 lessons from the two
+  courses and 24 original lessons (Day One and Next Steps are in the 24).
+- README file list: removed two docs files that are not in the folder. The list now names only
+  docs/new-lessons-berklee.md.
+- Release zip: docs/new-lessons-berklee.md is now in the zip, so smoke tests from an unpacked zip can
+  read the lesson plan.
+- serve.sh: the browser opens only after the script finds Python 3, Python or Node, and right before the
+  server starts. If none is found, it shows the same error and does not open the browser. This matches
+  serve.bat.
+- Tests: new smoke group p26 covers the 2.13.24 fixes and the 2.13.25 checks: Song Mode stop on tab
+  switch, ghost notes clear on Stop and on a tab switch, a second song plays, Next Up offers n1 to n5,
+  the boss retry text and third-fail bronze, Day One demo neck and frets, Drop D case, the count text,
+  the docs file in the zip list, and the serve script timing.
+
+
+WHAT'S NEW IN 2.13.24
+=====================
+- Song Mode stops when you leave the Play tab or open the quick tuner, even if the Stop button is not in
+  the page: both paths now call songStop() directly. When a song stops, ghost notes on the neck turn off
+  and the neck redraws.
+- Stage check retry message: fixed the missing parentheses in the attempts-left line. Two attempts left
+  shows "the gold and the silver are still on the table.", and one attempt left shows "the silver is
+  still there." The third failed attempt opens the gate with bronze ("The gate opened on the third
+  attempt").
+- Next Up: the recommended spine now has all 36 lessons, with the five Next Steps lessons (n1 to n5) at
+  the end.
+- Day One demo: the neck shows the open strings and frets 1 to 4, so the E minor chord and the C note are
+  easier to see. The three steps are unchanged.
+- Drop D tab import: a lowercase d| header now also sets string 6 to low D.
+- README: the original lesson count is now 24.
+- serve.bat: the browser opens one second after the script confirms that py, node or python exists, and
+  only right before the server starts. If none is found, the same error shows and no browser opens.
+
+
+WHAT'S NEW IN 2.13.23
+=====================
+- Mixed review round: a 10-question round across the lessons you mastered. It mixes the question
+  types of those lessons (multiple choice, tap the note on the neck, ear, string and chord taps,
+  and the Next Steps widgets). One question from each mastered lesson comes first, then the rest
+  of the ten fill from the whole pool. Questions you got wrong in an earlier mixed round come
+  back more often: each miss adds weight (1 + 3 x misses), and a right answer lowers it again.
+- Where: the Today card (Learn tab) has a new "🔁 Mixed review · 10 questions" button, with a line
+  that shows how many mastered lessons and comeback questions you have. The Continue card's
+  tools row has a "🔁 Mixed review" button too. The round opens in the Lesson Studio and uses the
+  same quiz look as a lesson. The results show Correct, Score and Best, with New round and Close.
+- XP and progress: 7 of 10 or more pays +5 XP from the same daily rerun cap as a lesson rerun
+  (earn('rep',5)). A mixed round never changes lesson mastery, the lesson "missed" list or the
+  Today review queue. The saved state is in this browser under guitared_mixed: per-question miss
+  counts and your best score. A wrong answer raises a question's miss count; a right answer
+  lowers it. Opening a lesson or closing the studio ends the round.
+- Tests: new smoke group p25 covers the button and info line, the round of ten across mastered
+  lessons, a click question answered on the neck, 7 of 10 pays +5 XP, a failed round pays
+  nothing, the daily rerun cap, wrong questions returning more often, a right answer lowering
+  the weight, saved state and reload, 390 px fit and no JS errors.
+
+
+WHAT'S NEW IN 2.13.22
+=====================
+- Absolute beginner entry lesson: Day One (lesson id r0, source line "First day with the
+  guitar"). Style tags: rock, pop, blues. It is first in the Lead Guitar track, before Find Any
+  Note (r1), so it is lesson 1 in the app; Find Any Note stays and is now lesson 2.
+- Day One teaches the four things a new player needs before any note finding: hold it, tune it,
+  play one note, play one chord. The Rule view has four short parts, each with a small diagram:
+  a player holding the guitar (right leg, neck slightly up, left thumb behind the neck, right hand
+  over the sound hole or pickups), six strings numbered 6 to 1, a small neck with the C spot on
+  string 5 fret 3 marked, and a 6-string chord box with the two E minor dots and finger numbers 1
+  and 2. The tune part has an "Open tuner" button. The note and chord parts have Play buttons
+  (C, and a down strum of E minor). The lesson ends with "Next: Find Any Note." The Full view
+  adds a 4-count slow strum of E minor at 60 BPM with the click (down on each count, 4 strums)
+  and a tip on tuning by ear from string 6.
+- Day One practice widget: a 4-step list with the same four names (Hold it, Tune it, Your first
+  note, Your first chord). "I am holding it" ticks Hold it. "Hear a string" plays the reference
+  tone of the next string, 6 to 1, and Tune it ticks after all 6 string tones were heard. "Play
+  the note" plays C and ticks the note step. "Hear the chord" strums E minor down once and
+  ticks the chord step. Finishing all four pays +2 XP once and ticks the Play tab. No mic, cable
+  or real guitar is needed. The state is saved in this browser (guitared_dayOne).
+- Day One quiz: ten questions of four types, all from the lesson text: multiple choice (the
+  thickest string, the two E minor fingers and where they go, the string and fret of the first C,
+  true or false on the left thumb behind the neck, what to do before you play, where the guitar
+  sits), tap the note on the neck (the first C), an ear question (E minor or E major), and tap
+  the spots on a chord box (the two E minor spots, and the C spot). 7 of 10 masters the lesson.
+- First-run wiring: step 3 ("First notes") of the "Your first steps" card now opens Day One and
+  reads its title from the lesson data. The card keeps 5 steps and the +10 XP. The "New to
+  guitar" path starts with Day One, then Find Any Note, Power Chords, the metronome and the
+  Rhythm Highway. The three beginner primer cards stay.
+- Counts: the app now has 36 lessons (Lead Guitar has 7, Next Steps has 5). The Learn list,
+  track chip counts, style filter, lesson count line, mastered chip, lesson search, hero line,
+  footer, tour text, first-run message and the studio intro all show the new totals. Style
+  totals with r0: rock 27, pop 15, blues 14; metal 13, country 10, funk 9, acoustic 4, jazz 14,
+  punk 6 are unchanged. The page description for search engines now says 36 lessons. Lessons r1
+  to n5 keep their content; old saved progress still loads.
+- Tests: new smoke group p24 covers the Day One lesson text and diagrams, Simple and Full view,
+  the four widget steps, +2 XP, the quiz types and the 7-of-10 pass, the first-lesson position,
+  step 3 of the first steps card, the New to guitar path, reload, 390 px fit and no JS errors.
+  Groups p15, p18, p19, p20, p21, p22 and p23 are updated for 36 lessons and Lead Guitar 7.
+
+
+WHAT'S NEW IN 2.13.21
+=====================
+- Next Steps lesson 5: Make It Groove (lesson id n5, from Berklee, Rhythmic Variation and
+  Development). Style tags: funk, rock, pop. The lesson has the rule, why it matters, three key
+  points, four extra examples (plain, rests, long-short-short and the held note), a three-step
+  Watch demo (the plain phrase, the same phrase with a rest, and the held last A) and the
+  deep-dive tips. All lesson content and quiz questions are new to this lesson; lessons n1 to
+  n4 and the first 30 lessons are unchanged.
+- Play tab widget: the same A minor pentatonic phrase (A C D E G A) with six presets: plain,
+  rests (a rest after every four notes), a long-short-short pattern, a triplet, a repeated note
+  and a held chord tone. Each version has its own play button, with a soft metronome click on
+  every beat. A small roll shows the timing of the chosen version. 🎲 Play a mystery version
+  plays a random version and the student taps the version they heard; a right guess pays +2 XP
+  the first time. The last version and best quiz score are saved (guitared_makeItGroove).
+- Make It Groove quiz: ten questions with five new types, two of each, in random order: listen
+  and name the version (includes a rests version), tap the beat where the rest goes after
+  every four notes (includes beat 3), which note of the phrase is best to hold over an A minor
+  chord (includes A, the root), true or false (includes: rhythm alone can make a plain scale
+  sound musical), and name the tool from its job (includes long, short, short = a rhythm
+  pattern).
+- Counts: the app now has 35 lessons (Next Steps has 5). The Learn tab list, track chip counts,
+  style filter, lesson count line and mastered chip include lesson n5. Style totals with n5:
+  funk 9, rock 26, pop 14; metal 13, blues 13, country 10, acoustic 4, jazz 14, punk 6 are
+  unchanged.
+- Tests: new smoke group p23 covers the Next Steps list, the n5 lesson text and examples, the
+  Watch demo, the widget (six versions, roll, mystery guess, wrong guess, +2 XP, saved state),
+  the five new quiz types, a perfect quiz of ten, the best score, small-window fit and no JS
+  errors. Groups p17 to p22 are updated for 35 lessons and the new tags.
+
+
+WHAT'S NEW IN 2.13.20
+=====================
+- Next Steps lesson 4: The 4th Wheel (lesson id n4, from Berklee, Playing and Understanding
+  Triads, cycle of 4ths). Style tags: jazz, country, pop. The lesson has the rule, why it
+  matters, three key points, four extra examples (the wheel from C, F and D, and the string rule
+  on the neck), a three-step Watch demo (F major at fret 1, then Bb major at fret 6, then Eb
+  major at fret 11) and the deep-dive tips. All lesson content and quiz questions are new to
+  this lesson; lessons n1 to n3 and the first 30 lessons are unchanged.
+- Play tab widget: a wheel of 12 notes (C at the top, then clockwise in semitone order). Pick a
+  start note from C to B. Tap the next note up a 4th: a correct tap fills the note green, draws
+  the jump line, plays the note and moves the centre note. A wrong tap marks red and says which
+  note is not a 4th up. After 12 jumps the wheel fills in, closes back on the start and pays +2
+  XP. The start note and best quiz score are saved (guitared_fourthWheel).
+- The 4th Wheel quiz: ten questions with five new types, two of each, in random order: what note
+  is up a 4th from a named note (includes D to G), tap the next chord on a 12-note wheel
+  (includes A to D), which list is the correct cycle of 4ths (includes C, F, Bb, Eb, Ab), fill
+  the gap in the cycle (includes C, F, Bb, ?, Ab), and two guitar questions (same fret on the
+  next string for strings 6, 5 and 4; one fret higher across the B string from string 3 to
+  string 2).
+- Counts: the app now has 34 lessons (Next Steps has 4). The Learn tab list, track chip counts,
+  style filter, lesson count line and mastered chip include lesson n4. Style totals with n4:
+  jazz 14, country 10, pop 13; rock 25, metal 13, blues 13, punk 6, funk 8, acoustic 4 are
+  unchanged.
+- Tests: new smoke group p22 covers the Next Steps list, the n4 lesson text and examples, the
+  Watch demo, the widget (start picker, wrong tap, the full 12-jump cycle, +2 XP, saved state),
+  the five new quiz types, a perfect quiz of ten, the best score, small-window fit and no JS
+  errors. Groups p17 to p21 are updated for 34 lessons and the new tags.
+
+
+WHAT'S NEW IN 2.13.19
+=====================
+- Next Steps lesson 3: 3-Note Chord Slide (lesson id n3, from Berklee, Playing and Understanding
+  Triads). Style tags: rock, pop, blues. The lesson has the rule, why it matters, three key points,
+  four extra examples (F major at fret 1, A major at fret 5, C major at fret 8, E major at fret
+  12), a three-step Watch demo and the deep-dive tips. All lesson content and quiz questions are
+  new to this lesson; lessons n1, n2 and the first 30 lessons are unchanged.
+- The shape: a major triad on strings 3, 2 and 1 takes the root on string 1 at fret N, the 5th on
+  string 2 at fret N, and the 3rd on string 3 at fret N + 1. Fret 1 gives F major, fret 5 gives A
+  major, fret 8 gives C major and fret 12 gives E major.
+- Play tab widget: a fret slider from 1 to 12 slides the shape up the neck. The fretboard shows
+  the shape on the top three strings with the root, 3rd and 5th named and in their degree colours;
+  each step names the chord and plays it. The view switch picks Chord (the three notes sound
+  together) or Arpeggio (the notes play one at a time, low to high). A Play it button repeats the
+  current chord or arpeggio. The last fret, view and best quiz score are saved in this browser
+  (guitared_chordSlide).
+- 3-Note Chord Slide quiz: ten questions with five new types, two of each, in random order: which
+  chord is this shape (a small three-string diagram, includes A major at fret 5), tap the 3rd of
+  the chord, tap the 5th of the chord, slide the shape to make a named chord (includes A major),
+  and two concept questions (chord or arpeggio; which three notes make a major triad). It masters
+  the lesson on 7 of 10 or more and pays XP from the same pool.
+- Counts: the app now has 33 lessons (Next Steps has 3). The Learn tab list, track chip counts,
+  style filter, lesson count line and mastered chip include lesson n3. Style totals with n3:
+  rock 25, pop 12, blues 13; the other styles are unchanged.
+- Tests: new smoke group p21 covers the Next Steps list, the n3 lesson text and examples, the
+  Watch demo, the widget (slider, chord names, chord and arpeggio views, the dot flash order,
+  fret 12, saved state), the five new quiz types, a perfect quiz of ten, the best score,
+  small-window fit and no JS errors. Groups p17, p18, p19 and p20 are updated for 33 lessons and
+  the new tags.
+
+WHAT'S NEW IN 2.13.18
+=====================
+- Next Steps lesson 2 review pass (no new features). The position widget and quiz code is smaller,
+  and the box and first-finger mark are clearer.
+- The first-finger fret keeps its dashed border and now has the label "First finger". Before, the
+  label said "5th finger", which is wrong: a hand has no fifth finger. The box notes stay
+  highlighted only inside the box; same-pitch notes elsewhere on the neck fade, in the Play tab
+  widget and in the Watch demo.
+- The box clip is now a board option (hiZone) instead of an HTML text replace, so board() does the
+  work for the widget and the demo. The widget now follows the left-handed setting. Unused state
+  (the tap list) and unused debug hook parts are removed.
+- Quiz and hint text says "Play C major in the fifth position" instead of "the C major".
+- Tests: smoke group p20 is updated for the new first-finger label; group p17 checks the 2.13.18
+  note on top.
+
+WHAT'S NEW IN 2.13.17
+=====================
+- Next Steps lesson 2: One Scale, Every Position (lesson id n2, from Berklee, Guitar Scale Basics:
+  positions). Style tags: rock, blues, metal. The lesson has the rule, why it matters, three key
+  points, three extra examples, a three-step Watch demo (fifth, seventh and second position) and
+  the deep-dive tips. All lesson content and quiz questions are new to this lesson; lesson n1 and
+  the first 30 lessons are unchanged.
+- Play tab widget: pick a scale (C major or A minor pentatonic) and a position (1st, 2nd, 5th or
+  7th). The fretboard draws the box (four frets from the first-finger fret, with the first-finger
+  fret marked) and the notes of the scale inside it. Tap the scale up the box and back down; a
+  right note marks green, a wrong note marks red and says which note was next. Finishing pays +2 XP
+  from the same pool as the other practice runs. The last scale, position and best quiz score are
+  saved in this browser (guitared_scalePositions).
+- One Scale, Every Position quiz: ten questions with five types, two of each, in random order:
+  which position is this box (a small box diagram), which fret does your first finger cover, tap
+  the major scale in a position (includes C major in fifth position), tap the minor pentatonic in
+  a position, and tap any note on the first-finger fret. It masters the lesson on 7 of 10 or more
+  and pays XP from the same pool.
+- Counts: the app now has 32 lessons (Next Steps has 2). The Learn tab list, track chip counts,
+  style filter, lesson count line and mastered chip include lesson n2. Style totals with n2:
+  rock 23, metal 13, blues 12; the other styles are unchanged.
+- Tests: new smoke group p20 covers the Next Steps list, the n2 lesson text and examples, the
+  Watch demo, the widget (pickers, box highlight, first-finger marker, wrong note, up-and-down
+  completion, XP, saved scale and position), the five new quiz types, a perfect quiz of ten, the
+  best score, small-window fit and no JS errors. Groups p17, p18 and p19 are updated for 32
+  lessons and the new style tags.
+
+WHAT'S NEW IN 2.13.16
+=====================
+- Style filter review pass (no new features). The filter code is smaller: one cleanStyle check for
+  the saved value, one list() draw that also updates the style chips, track chip counts, the lesson
+  count line and the mastered chip, and both the style chip and the track chips reuse closeStudio()
+  to close a hidden lesson.
+- Fixed: opening a lesson that the style filter hides (from the guide, a next-lesson button or a
+  link) now clears the style filter to All and saves it, so the open lesson is in the list.
+- Counts with track and style together: the track chip numbers split the style total (they add up
+  to the denominator of the lesson count line and the mastered chip). The lesson count line and the
+  mastered chip show mastered / total for the whole style set, and All gives the old X / 31 numbers.
+- Tests: p19 adds the count-sum check and the open-hidden-lesson check, and keeps the chip, tag,
+  track+style, empty track, saved style, fallback and docs checks.
+
+
+WHAT'S NEW IN 2.13.15
+=====================
+- Learn tab style filter. Every lesson has 2 to 4 style tags from one list: rock, metal, punk, blues,
+  country, funk, pop, acoustic, jazz. The tags sit on the lesson object (styles:[...]) in the lesson
+  data files, one place per lesson (for example Power Chords: rock, metal, punk; Open Chords: rock,
+  pop, country, acoustic; Scale Recipe: pop, rock, country). Lesson titles, content, quiz questions
+  and sound are unchanged.
+- A row of style chips under the track chips: All, Rock, Metal, Punk, Blues, Country, Funk, Pop,
+  Acoustic, Jazz. All is the default and shows every lesson. A style chip shows only the lessons in
+  the selected track with that tag, so style and track work together. An empty track shows a short
+  note instead of a blank list.
+- The last picked style is saved in localStorage (guitared_style). A missing or unknown saved value
+  falls back to All. Old saved data is not touched.
+- Counts follow the style filter: the track chip counts, the Lesson Studio count line and the
+  mastered chip in the header show the filtered totals. With All they show the same numbers as before.
+- docs/new-lessons-berklee.md lists style tags for lessons 1 to 10 (lesson 1 is built; 2 to 10 are
+  the plan).
+- Tools reference: an invalid saved refview value now falls back to degrees, and the "Showing …"
+  label is escaped (found by the fuzz pass).
+- Tests: new smoke group p19 covers the chips, every lesson's tags (2 to 4, valid), the given
+  examples, track plus style filtering, the empty track note, saved style and reload, an unknown
+  saved style, unchanged saved progress, the filtered counts, the close rule and the docs text.
+
+
+WHAT'S NEW IN 2.13.14
+=====================
+- Lesson titles and track labels renamed (display only). Track labels: Rock Lead & Technique → Lead
+  Guitar, Punk Rhythm & Speed → Rhythm & Riffs, Chords, Rhythm & Ears → Chords & Ears, Level Up ·
+  Intermediate → More Tools, Level Up · Advanced → Advanced. Next Steps keeps its name.
+- All 30 existing lessons got a shorter title (for example Note Map & Warm-Up → Find Any Note, Power
+  Chords & Fragments → Power Chords, The Altered Scale over Dominant 7ths → The Tension Scale). One
+  map at the top of the lesson data (LESSON_RENAME in src/js/11-learn-lessons-rock.js) holds lesson
+  id → new title and the old title as an alias; the app applies the new title when it loads the
+  lesson data. Lesson ids (r1, p1, c1, i1, a1 ...) do not change. Lesson content, quiz questions,
+  progress, mastery, review items and XP are untouched, and no saved setting stores a lesson title.
+  Search by an old title still finds the lesson: window.__gtdLessonNames.find(q) matches new and old
+  titles, each list item carries the old title as data-alias, and the map keeps the alias.
+- The src line on each lesson and the track buttons use the new track names. The hero, footer, tour
+  text, the studio intro button and the first-run card read the shown titles from the lesson data.
+- docs/new-lessons-berklee.md uses the new titles for lessons 2–10 (not built yet).
+- Tests: new smoke group p18 covers the new titles and track labels, the alias lookup, old-title
+  search, unchanged ids and saved progress, the hero and footer, first-run card, tour next-up, the
+  quiz next-lesson line, and the README and docs text.
+
+
+WHAT'S NEW IN 2.13.13
+=====================
+- New "Next Steps" track in the Learn tab starts after the first 30 lessons. Lesson 1, Scale Recipe
+  (from Berklee, Guitar Scale Basics), teaches the major scale as a recipe of steps: W W H W W W H.
+  It has the rule, a demo, extra examples, a quiz of ten and a tap practice widget. The widget picks a
+  start note (A to G, or Random), shows one string of the fretboard, and you tap the next fret of the
+  scale. A right fret marks green and a wrong one marks red. After the 8th note the same scale shows
+  as a box shape across the neck.
+- Scale Recipe quiz: ten questions with five types: tap the 7 frets of the scale from a named start
+  note, fill the gap (W W ? W W W H), tap the wrong note in a short scale, tap the next note, and tap
+  a named scale step. It pays XP from the same pool as the other lessons and masters the lesson on
+  7 of 10 or more. The best quiz score and the last start note are saved in this browser.
+- Tests: smoke checks cover the Next Steps track, the lesson text and examples, the single-string
+  widget (right and wrong frets, box reveal, XP), Random, the five quiz types and a perfect quiz of
+  ten. docs/new-lessons-berklee.md holds the full 10-lesson pack plan.
+
+
 WHAT'S NEW IN 2.13.12
 =====================
 - Play tab song player: a seek bar under the Play and Restart buttons jumps to any spot in the song.

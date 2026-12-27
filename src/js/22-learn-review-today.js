@@ -85,6 +85,7 @@ function rqRender(){
       '<button class="btn s" data-a="rq-open" data-k="'+esc(it.kind)+'" data-r="'+esc(it.ref)+'">Open</button>'+
       (d?'<button class="btn s p" data-a="rq-done" data-k="'+esc(it.kind)+'" data-r="'+esc(it.ref)+'">Done</button>':'')+'</div>'}).join('')+'</div>';
   if(RQ.ses&&RQ.ses.on)rqDrawSes();
+  if(typeof mixInfo==='function')mixInfo();
 }
 function rqBuild(){
   const items=[],seen={};
@@ -177,4 +178,80 @@ function rqSeed(){
   });
   rqSave();
 }
-function rqInit(){rqSeed();rqRender()}
+function rqInit(){rqSeed();rqRender();mixInfo()}
+/* ═════ MIXED REVIEW (10 questions from mastered lessons) ═════ */
+const MIXS={miss:{},best:0};
+(function(){
+  const sv=S.get('mixed',null);if(!sv||typeof sv!=='object'||Array.isArray(sv))return;
+  if(sv.miss&&typeof sv.miss==='object'&&!Array.isArray(sv.miss))Object.keys(sv.miss).forEach(k=>{
+    const n=Math.max(0,Math.round(+sv.miss[k])||0);if(k.length<=40&&n>0)MIXS.miss[k]=Math.min(20,n);
+  });
+  if(Number.isFinite(+sv.best))MIXS.best=cl(Math.round(+sv.best),0,10);
+})();
+function mixSave(){S.set('mixed',{miss:MIXS.miss,best:MIXS.best})}
+function mixKey(l,q){let s='';try{s=JSON.stringify(q)}catch(e){s=String(q.q||'')}return l.id+'|'+fnv1a(s).toString(36)}
+function mixWeight(k){return 1+3*((MIXS.miss&&MIXS.miss[k])||0)}
+/* One question pool from every mastered lesson. A lesson with a quiz generator gives a fresh set. */
+function mixPool(){const out=[];
+  for(const l of ALL){if(!mastered.has(l.id))continue;let qs=[];
+    try{qs=typeof l.quizFn==='function'?l.quizFn():(Array.isArray(l.quiz)?l.quiz:[])}catch(e){qs=[]}
+    for(const q of qs)if(q&&q.t&&q.q)out.push({l:l,q:q,k:mixKey(l,q)});
+  }
+  return out;
+}
+/* One question from each mastered lesson first, then the rest of the ten weighted from the whole pool.
+   Weight is 1 + 3 x misses, so a question missed in an earlier round comes back more often. */
+function mixPick(pool,n){
+  const out=[],used={},byL={};
+  const draw=list=>{let sum=0;for(let i=0;i<list.length;i++)sum+=mixWeight(list[i].k);
+    if(!sum)return null;let r=Math.random()*sum;
+    for(let i=0;i<list.length;i++){r-=mixWeight(list[i].k);if(r<=0)return list[i]}
+    return list[list.length-1];
+  };
+  for(let i=0;i<pool.length;i++){const e=pool[i];(byL[e.l.id]=byL[e.l.id]||[]).push(e)}
+  const lids=Object.keys(byL);for(let i=lids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=lids[i];lids[i]=lids[j];lids[j]=t}
+  for(const id of lids){if(out.length>=n)break;const e=draw(byL[id]);if(e&&!used[e.k]){used[e.k]=1;out.push(e)}}
+  while(out.length<n){const e=draw(pool.filter(x=>!used[x.k]));if(!e)break;used[e.k]=1;out.push(e)}
+  while(out.length<n&&pool.length){const e=draw(pool);if(!e)break;out.push(e)}
+  const qs=out.slice(0,n).map(e=>{const c=Object.assign({},e.q);c._mk=e.k;c._lid=e.l.id;return c});
+  return nsShuffle(qs);
+}
+function mixMark(q,ok){const k=q&&q._mk;if(!k)return;
+  if(ok){if(MIXS.miss[k]){MIXS.miss[k]--;if(MIXS.miss[k]<=0)delete MIXS.miss[k]}}
+  else MIXS.miss[k]=Math.min(20,(MIXS.miss[k]||0)+1);
+  mixSave();
+}
+function mixReset(){if(!QZ.mix)return;QZ.mix=false;QZ.qs=[];QZ.i=0;QZ.marks=[];QZ.done=false;QZ.answered=false;QZ.await=null;QZ.str=null}
+function mixClose(){if(!QZ.mix)return;mixReset();closeStudio()}
+function mixInfo(){const el=$('mixInfo');if(!el)return;const m=Object.keys(MIXS.miss).length,n=mastered.size;
+  if(!n){el.textContent='Master a lesson first — the mixed round pulls questions from the lessons you mastered.';return}
+  el.textContent='From '+n+' mastered lesson'+(n===1?'':'s')+' · '+m+' question'+(m===1?'':'s')+' marked to come back · 7 of 10 pays +5 XP until the daily cap.';
+}
+function mixStart(){
+  if(typeof QON!=='undefined'&&QON){toast('Finish the recall run first 🔥','warn');return}
+  const pool=mixPool();if(!pool.length){toast('Master at least one lesson to start a mixed review.','warn');return}
+  const qs=mixPick(pool,10);if(!qs.length)return;
+  if(typeof demoStop==='function')demoStop();if(typeof coachStop==='function')coachStop(true);
+  LID=null;QZ.mix=true;QZ.qs=qs;QZ.i=0;QZ.marks=[];QZ.done=false;QZ.answered=false;QZ.await=null;QZ.str=null;
+  if(typeof tabShow==='function')tabShow($('studio'));
+  $('studio').classList.add('open');$('stuio').hidden=false;
+  setFocusMode(!TOURST.on && S.get('lessonFocus',true));
+  $('stage').innerHTML='<div class="lh"><em>🔁</em><div><span class="src">Mixed review · 10 questions from your mastered lessons</span><div class="lhr"><h3>Mixed review</h3></div><p class="sub" style="margin-top:3px">Wrong answers come back more often. A right answer lowers a question\'s weight again.</p></div><span class="badge">7 of 10 pays +5 XP</span></div><div id="qin"></div>';
+  list();qShow();qFocus();mixInfo();
+  $('studio').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>pulse('#studio'),420);
+}
+function mixRes(right,total){
+  const need=Math.max(1,Math.round(total*.7)),pass=right>=need;
+  if(right>MIXS.best)MIXS.best=right;
+  const xp=pass?earn('rep',5):0;if(xp>0){saveP();prof()}
+  mixSave();mixInfo();
+  const b=$('qin');if(!b)return;
+  if(pass){good();setTimeout(win,60);toast('🔁 Mixed review done · '+right+' / '+total+(xp>0?' · +'+xp+' XP':''),'ok')}else setTimeout(lose,60);
+  b.innerHTML='<div class="res"><div class="conf" id="mixConf"></div><h3 tabindex="-1">'+(pass?'MIXED REVIEW DONE 🔁':'KEEP GOING — RUN IT BACK')+'</h3><p>'+
+   (pass?'You got '+right+' of '+total+'. '+(xp>0?'+'+xp+' XP. ':'')+'Questions you missed will come back more often.':'You need '+need+' of '+total+'. The questions you missed will come back more often — try again.')+'</p>'+
+   '<div class="rstats"><div class="rs"><b>'+right+'/'+total+'</b><span>Correct</span></div><div class="rs"><b>'+Math.round(right/total*100)+'%</b><span>Score</span></div><div class="rs"><b>'+MIXS.best+'/'+total+'</b><span>Best</span></div></div>'+
+   '<div class="cio" style="justify-content:center"><button class="btn '+(pass?'':'p')+'" data-a="mix-start">↻ New round</button><button class="btn" data-a="mix-close">✕ Close</button></div></div>';
+  if(pass)conf($('mixConf'));
+  const h=b.querySelector('h3');if(h)h.focus();
+}
+if(typeof window!=='undefined')window.__gtdMixed={start:mixStart,state:()=>({miss:Object.assign({},MIXS.miss),best:MIXS.best,on:QZ.mix,i:QZ.i,done:QZ.done,marks:QZ.marks.slice(),n:QZ.qs.length}),cur:()=>{const q=QZ.mix&&QZ.qs[QZ.i]?QZ.qs[QZ.i]:null;return q?JSON.parse(JSON.stringify(q)):null}};

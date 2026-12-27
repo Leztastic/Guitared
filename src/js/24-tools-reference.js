@@ -1,6 +1,6 @@
 /* ═════ REFERENCE ═════ */
 let REFT='form';
-let REFVIEW=S.get('refview','deg');
+let REFVIEW=S.get('refview','deg');if(['deg','roman','nashville'].indexOf(REFVIEW)<0)REFVIEW='deg';
 function refDraw(){const b=$('refbody');
 if(REFT==='form'){let rows='',n=0;Object.keys(SETS).forEach(k=>{const s=SETS[k];if(!s.v)return;n++;
 const fLab=i=>{const d=degLab(i,k);return REFVIEW==='roman'?degToRoman(d):d};
@@ -14,7 +14,7 @@ else if(REFT==='sub'){const rows=[['Cmaj7','Em7 (E G B D)','Cmaj9','adds D = 9']
 ['G7alt','Ab melodic minor','G altered','half step above'],['A7b9','Bb diminished','A7b9 #9 #11','half step above','D minor'],
 ['E7 → Am','A harmonic minor from E','E phrygian dominant','also the surf scale','A minor']];
 function refChordLab(c,key){key=key||'C major';if(REFVIEW==='deg')return c;if(REFVIEW==='roman')return toRoman(c,key);if(REFVIEW==='nashville')return toNashville(c,key);return c}
-b.innerHTML='<p class="sub" style="line-height:1.55">Play a shape you already know <b>on top of</b> the chord you hear. The last column shows exactly what gets added, so you can verify the arithmetic.'+(REFVIEW!=='deg'?' <b style="color:var(--br)">Showing '+REFVIEW+'.</b>':'')+'</p><table class="tbl plain"><thead><tr><th>Chord you hear</th><th>Play this</th><th>Result</th><th>Adds</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(refChordLab(r[0],r[4]))+'</td><td style="font-weight:600">'+esc(refChordLab(r[1],r[4]))+'</td><td style="color:var(--br);font-weight:900">'+esc(refChordLab(r[2],r[4]))+'</td><td style="color:var(--mut);font-weight:600">'+esc(r[3])+'</td></tr>').join('')+'</tbody></table>'}
+b.innerHTML='<p class="sub" style="line-height:1.55">Play a shape you already know <b>on top of</b> the chord you hear. The last column shows exactly what gets added, so you can verify the arithmetic.'+(REFVIEW!=='deg'?' <b style="color:var(--br)">Showing '+esc(REFVIEW)+'.</b>':'')+'</p><table class="tbl plain"><thead><tr><th>Chord you hear</th><th>Play this</th><th>Result</th><th>Adds</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(refChordLab(r[0],r[4]))+'</td><td style="font-weight:600">'+esc(refChordLab(r[1],r[4]))+'</td><td style="color:var(--br);font-weight:900">'+esc(refChordLab(r[2],r[4]))+'</td><td style="color:var(--mut);font-weight:600">'+esc(r[3])+'</td></tr>').join('')+'</tbody></table>'}
 else{const sy=[['H','Hammer-on — fretting hand sounds a higher note'],['P','Pull-off — lift sideways to sound a lower note'],['SL','Slide — keep pressure and move'],['BU / RB','Bend up / release back down'],['T','Tap — hammer the fret with a pick-hand finger'],['P.M.','Palm mute at the bridge'],['>','Accent — louder or shorter'],['staccato','Short, detached; attack then damp'],['W/B','Whammy / tremolo bar'],['( )','Ghost note, tie, or barely audible'],['8va','One octave higher than written'],['3 / 5 / 6','Triplet / quintuplet / sextuplet'],['D.S. al Coda','Back to the sign, then jump to the coda'],['simile','Keep repeating the same pattern']];
 b.innerHTML='<p class="sub" style="line-height:1.55">Both books use the same tab vocabulary. Here it is in one place.</p><div class="syms">'+sy.map(s=>'<div class="sym"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>').join('')+'</div>'}}
 $('reftabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;REFT=b.dataset.r;

@@ -30,7 +30,7 @@ if(!lines.length||lines.length%6!==0)return null;
 const _st=(typeof st!=='undefined')?st:null;
 const _tune=(_st&&_st.tune&&typeof TUNE!=='undefined'&&TUNE[_st.tune])?_st.tune:'std';
 const tn=(typeof TUNE!=='undefined'&&TUNE[_tune])?TUNE[_tune].v.slice().reverse():[64,59,55,50,45,40];
-if(_tune==='std'&&/^D\|/.test(lines[5]))tn[5]=38;
+if(_tune==='std'&&/^D\|/i.test(lines[5]))tn[5]=38;
 let base=tn;if(Array.isArray(opts.tuning)&&opts.tuning.length===6&&opts.tuning.every(x=>Number.isFinite(+x)))base=opts.tuning.map(Number);
 const fit=!!opts.fit,B=sigBeats(opts.sig),cpb=Math.round(B*6);
 const mxArt=Array.isArray(opts.tuning),str=['','','','','',''],artStr=['','','','','',''],bars=[];let off=0;

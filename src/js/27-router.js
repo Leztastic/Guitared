@@ -12,22 +12,25 @@ else if(a==='gym-go'){gymTab('ear');earOpen(d.et,true);jump('#gym')}
 else if(a==='stu-close'){closeStudio();$('studio').scrollIntoView({behavior:'smooth',block:'start'})}
 else if(a==='lesson-focus'){const p=$('panel-learn');if(!p)return;const on=!p.classList.contains('lesson-focus');setFocusMode(on,true)}
 else if(a==='copy-link')copyLink();
+else if(a==='pin')pinToggle(d.id);
 else if(a==='phase')setPhase(d.p);
 else if(a==='demo-play')demoPlay();
 else if(a==='demo-next'){demoStop();demoShow(DM.i+1,true);markStep('demo')}
 else if(a==='demo-prev'){demoStop();demoShow(DM.i-1,true)}
 else if(a==='demo-rep')demoShow(DM.i,true);
-else if(a==='qmc')qMC(+d.i);else if(a==='qnext')qNext();else if(a==='qretry'){renderProve();qFocus()}
-else if(a==='ear'){if(!LID)return;const q=byId(LID).quiz[QZ.i];if(q&&q.t==='ear'){stopPlucks();const t0=audio().currentTime+.05;
+else if(a==='qmc')qMC(+d.i);else if(a==='qnext')qNext();else if(a==='qretry'){if(QZ.mix){mixStart()}else{renderProve();qFocus()}}
+else if(a==='ear'){const q=typeof qCur==='function'?qCur():null;if(q&&q.t==='ear'){stopPlucks();if(q.ng){ngPlay(q.ng);toast('🎧 Listen: which version is this?');return}const t0=audio().currentTime+.05;
 (SETS[q.set]||SETS.major).v.concat([12]).forEach((iv,i)=>pluck(60+q.play+iv,t0+i*.26,.9));toast('🎧 Listen for the colour note')}}
 else if(a==='ctog'){CO.on?coachStop():coachStart()}
 else if(a==='cdemo')coachDemo();
+else if(a==='rotw-hear')rotdHear();
+else if(a==='rotw-play')rotdPlay();
 else if(a==='hw-start')hwStart();else if(a==='hw-reset')hwReset();
 else if(a==='hw-clear'){const au=$('hwAudio');au.pause();au.removeAttribute('src');au.load();
 if(HW.url){URL.revokeObjectURL(HW.url);HW.url=''}$('hwFile').value='';HW.sync=false;$('hwSync').checked=false;au.onplay=au.onpause=null;
 $('hwTrack').textContent='No track loaded — the highway runs on its own clock.';toast('✕ Track ejected')}
 else if(a==='pm'){const i=+d.i;PLAN[i]=cl(PLAN[i]+ +d.d,0,90);planDraw()}
-else if(a==='rc-monthly')rcStart(true);else if(a==='rc-daily')rcStart(true);else if(a==='rc-prac')rcStart(false);
+else if(a==='rc-monthly')rcStart(true);else if(a==='rc-prac')rcStart(false);
 else if(a==='loadset'){if(RC.on){toast('Locked during a recall run 🔥','warn');return}
 st.mode=d.k;apply();hwInvalidate();markStep('mode');refDraw();
 secOpen($('board'));$('board').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>pulse('#board'),420);toast('🔦 '+SETS[d.k].n+' loaded')}
@@ -46,7 +49,6 @@ else if(d.k==='recall'){if(!RC.on)rcStart(true);jump('#recall')}
 else if(d.k==='tool'){jump(d.go||'#guide')}
 else if(d.id){openLesson(d.id,'learn');jump('#studio')}}
 else if(a==='nup-daily'){rqStart();jump('#review')}
-else if(a==='nav-now')jump(d.go||'#metro');
 else if(a==='nup-plan')jump('#plan');
 else if(a==='learn-toggle'){const nowCollapsed=learnShouldCollapse();S.set('learnExpanded',nowCollapsed);learnApplyDisclosure()}
 else if(a==='nup-recall')jump('#recall');
@@ -55,6 +57,8 @@ const b=$('nupToolsBtn');if(b)b.setAttribute('aria-expanded',String(open));if(op
 else if(a==='adv'){const t=document.getElementById(d.target||'');if(!t)return;const open=t.hidden;t.hidden=!open;
 S.set('adv.'+d.target,open);
 document.querySelectorAll('[data-a="adv"]').forEach(b=>{if(b.dataset.target===d.target)b.setAttribute('aria-expanded',String(open))})}
+else if(a==='mix-start')mixStart();
+else if(a==='mix-close')mixClose();
 else if(a==='rq-start')rqStart();
 else if(a==='rq-stop')rqStop();
 else if(a==='rq-ses-open')rqSesOpen();

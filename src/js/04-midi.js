@@ -58,7 +58,7 @@ s+='<line class="gs" data-s="'+k+'" x1="'+X(40)+'" y1="'+y+'" x2="'+X(end)+'" y2
 s+='<text class="si" x="'+X(10)+'" y="'+(y+3)+'" text-anchor="'+an+'">'+(6-k)+'</text><text class="sn" x="'+X(34)+'" y="'+(y+4)+'" text-anchor="'+an+'">'+spell(tn[k]%12,c.key)+'</text>'}
 for(let n=1;n<=F;n++)s+='<text class="fn'+(n%12===0?' o':'')+'" x="'+X(dx(n))+'" y="238" text-anchor="middle">'+n+'</text>';
 for(let k=0;k<6;k++)for(let f=0;f<=F;f++){const m=tn[k]+f,p=m%12,iv=(p-c.key+12)%12;let k2=c.neutral?'kq':cls(iv,c.mode);
-const hit=(hiM&&hiM.has(m))||(hiI&&hiI.has(iv));if(hit)k2+=' '+(c.hiCls||'hi');else if(has&&c.dim)k2+=' faint';
+const hit=((hiM&&hiM.has(m))||(hiI&&hiI.has(iv)))&&(!c.hiZone||!c.zone||(f>=c.zone[0]&&f<=c.zone[1]));if(hit)k2+=' '+(c.hiCls||'hi');else if(has&&c.dim)k2+=' faint';
 const cell=f===0?60:fx(f)-fx(f-1),root=k2.indexOf('k0')===0,gh=k2.indexOf('gh')===0,fr=k2.indexOf('kf')===0;
 const r=Math.min(c.neutral?13:root?16:gh?5:fr?11.5:13.5,cell*.44),fs=cl(r*.82,8,12.5);
 let lab='';if(c.labs!=='off'&&!gh)lab=c.labs==='notes'?spellIn(p,c.key,c.mode):degLab(iv,c.mode);

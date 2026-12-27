@@ -1,6 +1,6 @@
-for(const arr of [ROCK,PUNK,CRAFT,MID,ADV]){
+for(const arr of [ROCK,PUNK,CRAFT,MID,ADV,NEXT]){
   for(const l of arr){if(DEEP[l.id])l.deep=DEEP[l.id];}
-}const TRK={rock:ROCK,punk:PUNK,craft:CRAFT,mid:MID,adv:ADV};
+}const TRK={rock:ROCK,punk:PUNK,craft:CRAFT,mid:MID,adv:ADV,next:NEXT};
 /* Cross-track hints: the prerequisite for a Level Up lesson, the Craft theory behind a Rock or Punk
    technique, and the ear drill that tests it. Each one is a button that jumps to that lesson or tool. */
 const EARNAME={int:'Intervals',chd:'Chord quality',prg:'Progressions'};
@@ -10,26 +10,50 @@ function lhint(l){const mk=(label,id)=>{const r=lref(id);return r?'<button class
  const a=l.pre?mk('📏 Recommended first:',l.pre):'',b=l.theory?mk('🎼 Theory behind this:',l.theory):'',
   g=l.gym?'<button class="btn s" data-a="gym-go" data-et="'+l.gym+'">'+gymPill(l.gym)+'</button>':'';
  return a||b||g?'<div class="lhint">'+a+b+g+'</div>':''}
-const ALL=ROCK.concat(PUNK,CRAFT,MID,ADV),byId=i=>ALL.find(l=>l.id===i);
+const ALL=ROCK.concat(PUNK,CRAFT,MID,ADV,NEXT),byId=i=>ALL.find(l=>l.id===i);
+/* Apply the display names from LESSON_RENAME (top of the lesson data) and the new track labels.
+   The old title stays on the lesson as l.was and in LES_ALIAS (old title → lesson id). */
+const LES_ALIAS={};
+for(const l of ALL){const rn=LESSON_RENAME[l.id];if(rn){if(rn.was){LES_ALIAS[rn.was]=l.id;l.was=rn.was}if(rn.t)l.t=rn.t}
+ if(!l.was)l.was=l.t;
+ if(l.src){for(const a in TRACK_RENAME){if(l.src.indexOf(a)===0){l.src=TRACK_RENAME[a]+l.src.slice(a.length);break}}}}
+function lessonFind(q){q=String(q==null?'':q).trim().toLowerCase();if(!q)return[];return ALL.filter(l=>l.t.toLowerCase().indexOf(q)>=0||(l.was&&l.was.toLowerCase().indexOf(q)>=0))}
+if(typeof window!=='undefined')window.__gtdLessonNames={title:id=>{const l=byId(id);return l?l.t:''},old:id=>{const l=byId(id);return l&&l.was?l.was:''},find:q=>lessonFind(q).map(l=>l.id),alias:LES_ALIAS,all:()=>ALL.map(l=>({id:l.id,t:l.t,was:l.was||'',src:l.src||'',styles:l.styles.slice()}))};
 const DIDS=new Set(ALL.reduce((a,l)=>a.concat((l.drills||[]).map(d=>d.id)),[]));
 const mastered=new Set(ar('mastered').filter(i=>byId(i))),watched=new Set(ar('watched').filter(i=>byId(i)));
-let TRACK='rock',LID=null,PH='learn';
+/* Lessons pinned to My list, saved in localStorage under 'pinned'. Unknown old ids are dropped. */
+const PINNED=new Set(ar('pinned').filter(i=>byId(i)));
+function pinDraw(){const bar=$('pinBar'),box=$('pinList');if(!bar||!box)return;const ids=[...PINNED].filter(i=>byId(i));bar.hidden=!ids.length;
+box.innerHTML=ids.map(id=>{const l=byId(id);return '<button class="btn s'+(id===LID?' p':'')+'" type="button" data-a="lesson" data-id="'+l.id+'">'+l.e+' '+esc(l.t)+'</button>'}).join('')}
+function pinToggle(id){const l=byId(id);if(!l)return;const was=PINNED.has(id);if(was)PINNED.delete(id);else PINNED.add(id);S.set('pinned',[...PINNED]);toast(was?'📍 Removed from My list':'📌 Pinned to My list',was?'':'ok');list()}
+/* Last picked style filter, saved in localStorage under 'style'. An unknown old value falls back to All. */
+const cleanStyle=v=>(v==='all'||STYLES.indexOf(v)>=0)?v:'all';
+let STYLESEL=cleanStyle(S.get('style','all')),TRACK='rock',LID=null,PH='learn';
 /* Centralised focus-mode toggle: keeps the class, button label and persisted preference in sync. */
 function setFocusMode(on,save){const p=$('panel-learn');if(p)p.classList.toggle('lesson-focus',on);
 const b=$('focusTog');if(b){b.textContent=on?'🔍 Focused':'🔍 Focus';b.classList.toggle('on',on)}
 if(save)S.set('lessonFocus',on)}
 const DM={i:0,on:false,t:null,cfg:null,pos:{},tok:0};
-const QZ={i:0,marks:[],done:false,answered:false,await:null,cfg:null};
+const QZ={i:0,marks:[],done:false,answered:false,await:null,cfg:null,mix:false,qs:[]};
 const CO={on:false,idx:0,ex:null,di:0,oct:false,wrong:0,st:stable(380,true),passed:new Set(ar('drills').filter(i=>DIDS.has(i))),err:''};
-function list(){const a=TRK[TRACK]||ROCK;
-$('llist').innerHTML=a.map((l,i)=>'<button class="li'+(l.id===LID?' on':'')+(mastered.has(l.id)?' done':'')+'" data-a="lesson" data-id="'+l.id+'"><b>'+(i+1)+'</b><span>'+l.e+' '+l.t+'</span><s>'+(mastered.has(l.id)?'✅':watched.has(l.id)?'◐':'○')+'</s></button>').join('');
-$('lprog').textContent=mastered.size+' / '+ALL.length+' mastered';$('mchip').textContent='🎓 '+mastered.size+'/'+ALL.length+' mastered'}
-function intro(){return '<div class="intro"><h3>🎓 How the Studio works</h3><p>Five tracks, one format. Pick a track above, then a lesson — it opens here at full size and walks you through four phases. No blues chapters, no scene history: just the playing concepts, compressed.</p><div class="flow">'+
+function stylePass(l){return STYLESEL==='all'||l.styles.indexOf(STYLESEL)>=0}
+function setStyle(s){STYLESEL=cleanStyle(s);S.set('style',STYLESEL);
+ /* A lesson that is not in the new filter closes, the same way a track change closes it. */
+ if(LID&&!stylePass(byId(LID)))closeStudio();else list()}
+function list(){const a=(TRK[TRACK]||ROCK).filter(stylePass);
+$('llist').innerHTML=a.length?a.map((l,i)=>{const pin=PINNED.has(l.id);return '<div class="lirow"><button class="li'+(l.id===LID?' on':'')+(mastered.has(l.id)?' done':'')+'" data-a="lesson" data-id="'+l.id+'" data-alias="'+esc(l.was||'')+'"><b>'+(i+1)+'</b><span>'+l.e+' '+l.t+'</span><s>'+(mastered.has(l.id)?'✅':watched.has(l.id)?'◐':'○')+'</s></button><button class="lipin'+(pin?' on':'')+'" type="button" data-a="pin" data-id="'+l.id+'" aria-pressed="'+pin+'" aria-label="'+(pin?'Unpin ':'Pin ')+esc(l.t)+(pin?' from My list':' to My list')+'" title="'+(pin?'Unpin from My list':'Pin to My list')+'">📌</button></div>'}).join(''):'<div class="lempty">No lessons in this track with this style. Pick All or another track.</div>';
+/* Style chips and every count follow the style filter: the track chip numbers split the style total
+   (they add up to the denominator of the count line and the mastered chip). */
+[...$('styles').children].forEach(b=>b.classList.toggle('on',b.dataset.s===STYLESEL));
+[...$('tracks').children].forEach(b=>{const u=b.querySelector('u');if(u)u.textContent=(TRK[b.dataset.t]||[]).filter(stylePass).length});
+const fl=ALL.filter(stylePass),fm=fl.filter(l=>mastered.has(l.id)).length;
+$('lprog').textContent=fm+' / '+fl.length+' mastered';$('mchip').textContent='🎓 '+fm+'/'+fl.length+' mastered';if(typeof mixInfo==='function')mixInfo();pinDraw()}
+function intro(){const r0=byId('r0');return '<div class="intro"><h3>🎓 How the Studio works</h3><p>Six tracks, one format. Pick a track above, then a lesson — it opens here at full size and walks you through four phases. Lead Guitar starts with Day One, for your first day with the guitar. No blues chapters, no scene history: just the playing concepts, compressed. The last track, Next Steps, adds extra lessons after the first thirty-one.</p><div class="flow">'+
 '<div class="fc"><em>📏</em><b>1 · Rule</b><p>One sentence you can act on, plus <b>why it matters</b>.</p></div>'+
 '<div class="fc"><em>▶</em><b>2 · Watch</b><p>A narrated demo on its own sounding fretboard.</p></div>'+
 '<div class="fc"><em>✅</em><b>3 · Prove</b><p>Choice, click-the-note and ear questions, all explained.</p></div>'+
 '<div class="fc"><em>🎤</em><b>4 · Play</b><p>The mic listens to your guitar and ticks off notes.</p></div></div>'+
-'<button class="btn w p" data-a="lesson" data-id="r1">🤘 Start with Note Map &amp; Warm-Up</button></div>'}
+'<button class="btn w p" data-a="lesson" data-id="r0">'+(r0?r0.e+' Start with '+esc(r0.t):'Start')+'</button></div>'}
 function renderStage(){if(!LID){$('stage').innerHTML=intro();return}
 const l=byId(LID),n=(TRK[TRACK]||ROCK).indexOf(l)+1,hint=lhint(l);
 $('stage').innerHTML='<div class="lh"><em>'+l.e+'</em><div><span class="src">'+esc(l.src)+' · lesson '+n+'</span><div class="lhr"><h3>'+l.t+'</h3><button class="btn s cpy" data-a="copy-link" title="Copy a link to this lesson" aria-label="Copy a link to this lesson">🔗</button></div>'+hint+'</div><span class="badge'+(mastered.has(l.id)?' on':'')+'">'+(mastered.has(l.id)?'✅ Mastered':'○ Not mastered yet')+'</span></div>'+
@@ -54,13 +78,15 @@ h+='</div>';return h}
 function refreshDeep(){if(!LID)return;const w=$('pLearn')&&$('pLearn').querySelector('.deep');if(w)w.outerHTML=renderDeep(byId(LID))}
 /* Chord shape strip for lessons that teach chords; lessons with no chords show none. */
 function lessonShapes(l){if(!l||!l.chords||!l.chords.length||!CS_READY||typeof csShapesFor!=='function')return '';return csShapesFor(l.chords,'lessonShapes','Chord shapes for this lesson')}
+function lessonExtra(l){if(!l||!l.extra||!l.extra.length)return '';return '<div class="deep" id="lessonExtra"><details open><summary>🧩 Extra examples</summary><div class="dbody">'+l.extra.map(x=>'<div class="tip"><b>'+x[0]+'</b> '+x[1]+'</div>').join('')+'</div></details></div>'}
 function renderLearn(){const b=$('pLearn');if(!b||!LID)return;const l=byId(LID);
+if(l.id==='r0'&&typeof doLearn==='function'){b.innerHTML=doLearn(l);return}
 b.innerHTML='<div class="rule"><h4>📏 The rule</h4><p>'+l.rule+'</p></div><div class="why"><h4>💡 Why it matters</h4><p>'+l.why+'</p></div>'+
 '<div class="pts">'+l.pts.map(p=>'<div class="pt"><b>'+p[0]+'</b><p>'+p[1]+'</p></div>').join('')+'</div>'+
-lessonShapes(l)+renderDeep(l)+
+lessonExtra(l)+lessonShapes(l)+renderDeep(l)+
 '<div class="foot"><button class="btn p" data-a="phase" data-p="watch">▶ Watch the live demo →</button><span class="sub">Condensed from '+esc(l.src)+'.</span></div>'}
 function dcfg(s){const l=byId(LID),c=Object.assign({key:0,mode:'major',labs:'notes',frets:15,tune:'std',inlays:true,lefty:st.lefty},l.demo.cfg||{});
-if(s.key!==undefined)c.key=s.key;if(s.mode)c.mode=s.mode;return c}
+if(s.key!==undefined)c.key=s.key;if(s.mode)c.mode=s.mode;if(s.zone)c.zone=s.zone;if(c.zone)c.hiZone=true;return c}
 function renderWatch(){const b=$('pWatch');if(!b||!LID)return;
 b.innerHTML='<div class="dtop"><span class="cnt" id="dcnt"></span><span class="sub">Its own neck — the main one stays as you left it</span></div>'+
 '<div class="dbar"><i id="dbar"></i></div><div class="say" id="dsay"></div><div class="mini"><svg id="dneck" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Lesson demo fretboard — arrow keys move, Enter plays"></svg></div>'+
@@ -97,26 +123,35 @@ const q=e.target.closest('#qneck .dg');if(q&&QZ.await)qClick(+q.dataset.s,+q.dat
 function topMistake(l){const d=l&&l.deep;return d&&d.mistakes&&d.mistakes.length?d.mistakes[0]:''}
 function cmissShow(lead){const e=$('cmiss');if(!e)return;const mk=topMistake(byId(LID)),l=lead||'';e.hidden=!(mk||l);e.innerHTML=(l?'<span>'+esc(l)+'</span> ':'')+(mk?'<b>⚠️ Top mistake</b>'+esc(mk):'')}
 function cmissClear(){const e=$('cmiss');if(e){e.textContent='';e.hidden=true}}
-function renderProve(){const b=$('pProve');if(!b||!LID)return;QZ.i=0;QZ.marks=[];QZ.done=false;QZ.answered=false;QZ.await=null;b.innerHTML='<div id="qin"></div>';qShow()}
+function renderProve(){const b=$('pProve');if(!b||!LID)return;const l=byId(LID);if(l&&typeof l.quizFn==='function')l.quiz=l.quizFn();QZ.mix=false;QZ.qs=[];QZ.i=0;QZ.marks=[];QZ.done=false;QZ.answered=false;QZ.await=null;QZ.str=null;b.innerHTML='<div id="qin"></div>';qShow()}
+function qList(){return QZ.mix?QZ.qs:(LID&&byId(LID)?byId(LID).quiz:[])}
+function qCur(){return qList()[QZ.i]||null}
 function qOrder(n){const a=[];for(let i=0;i<n;i++)a.push(i);for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
-function qShow(){const b=$('qin');if(!b||!LID)return;const l=byId(LID),qs=l.quiz;if(QZ.done){qRes();return}
+function qShow(){const b=$('qin');if(!b)return;const qs=qList();if(!qs.length)return;if(QZ.done){qRes();return}
 const q=qs[QZ.i];QZ.answered=false;QZ.await=null;
 const dots=qs.map((_,i)=>'<i class="'+(i===QZ.i?'now':QZ.marks[i]===true?'good':QZ.marks[i]===false?'bad':'')+'"></i>').join('');
 let body='';
 if(q.t==='mc'||q.t==='ear'){body=(q.t==='ear'?'<div class="hint">🎧 Ear question — press play, listen, then answer.<div style="margin-top:7px"><button class="btn s p" data-a="ear">🔊 Play it</button></div></div>':'')+
 '<div class="opts">'+qOrder(q.o.length).map((oi,i)=>'<button class="opt" data-a="qmc" data-i="'+oi+'"><u>'+String.fromCharCode(65+i)+'</u><span>'+q.o[oi]+'</span></button>').join('')+'</div>'}
+else if(q.t==='sstr'&&typeof qStrBody==='function'){QZ.await=q;QZ.str=null;body=qStrBody(q)}
+else if(q.t==='npos'&&typeof qPosBody==='function'){QZ.await=q;QZ.str=null;body=qPosBody(q)}
+else if(q.t==='nchord'&&typeof qChordBody==='function'){QZ.await=q;QZ.str=null;body=qChordBody(q)}
+else if(q.t==='nwheel'&&typeof qWheelBody==='function'){QZ.await=q;QZ.str=null;body=qWheelBody(q)}
+else if(q.t==='ngrid'&&typeof qGridBody==='function'){QZ.await=q;QZ.str=null;body=qGridBody(q)}
+else if(q.t==='dchord'&&typeof doChordBody==='function'){QZ.await=q;QZ.str=null;body=doChordBody(q)}
 else{const c=Object.assign({key:0,mode:'major',labs:'off',frets:15,tune:'std',inlays:true,lefty:st.lefty,neutral:true},q.cfg||{});
 const bb=board(Object.assign({uid:'q',dim:false},c));QZ.cfg=c;QZ.await=q;
 body='<div class="hint">🎯 Answer on the neck — no labels, no colours. '+(q.str!==undefined?'Use string <b>'+(6-q.str)+'</b>.':'Any string counts.')+'</div><div class="mini"><svg id="qneck" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+bb.W+' '+VH+'" role="group" aria-label="Quiz fretboard — arrow keys move, Enter answers">'+bb.html+'</svg></div>'}
 b.innerHTML='<div class="dtop"><span class="cnt">QUESTION '+(QZ.i+1)+' / '+qs.length+'</span><div class="qdots">'+dots+'</div></div><div class="qq" tabindex="-1">'+q.q+'</div>'+body+'<div class="fb" id="fb" role="status"></div><div class="foot" id="qfoot" hidden><button class="btn p" data-a="qnext">Next question →</button></div>'}
-function qFeed(ok,extra){const l=byId(LID),q=l.quiz[QZ.i];QZ.marks[QZ.i]=ok;QZ.answered=true;QZ.await=null;
-if(!ok){const m=[...ar('missed')];if(m.indexOf(LID)<0)m.push(LID);S.set('missed',m);rqMiss('quiz',LID)}
-const f=$('fb');if(f){f.className='fb on '+(ok?'good':'bad');f.innerHTML='<b>'+(ok?'✅ Correct':'✘ Not quite')+'</b>'+q.w+(extra?'<br><br>'+extra:'')}
+function qFeed(ok,extra){const q=qCur(),qs=qList();if(!q)return;QZ.marks[QZ.i]=ok;QZ.answered=true;QZ.await=null;
+if(QZ.mix){if(typeof mixMark==='function')mixMark(q,ok)}
+else if(!ok){const m=[...ar('missed')];if(m.indexOf(LID)<0)m.push(LID);S.set('missed',m);rqMiss('quiz',LID)}
+const root=$('qin'),f=$('fb');if(f){f.className='fb on '+(ok?'good':'bad');f.innerHTML='<b>'+(ok?'✅ Correct':'✘ Not quite')+'</b>'+q.w+(extra?'<br><br>'+extra:'')}
 /* Park focus on the revealed Next before the answered option is disabled, so it never falls to <body>. */
-const ft=$('qfoot');if(ft){ft.hidden=false;const nb=ft.querySelector('button');nb.textContent=QZ.i>=l.quiz.length-1?'See results →':'Next question →';nb.focus()}
-document.querySelectorAll('#qin .opt').forEach(b=>b.disabled=true);ok?good():bad();
-const d=document.querySelectorAll('#qin .qdots i');if(d[QZ.i])d[QZ.i].className=ok?'good':'bad'}
-function qMC(i){if(QZ.answered)return;const q=byId(LID).quiz[QZ.i],ok=i===q.a;
+const ft=$('qfoot');if(ft){ft.hidden=false;const nb=ft.querySelector('button');nb.textContent=QZ.i>=qs.length-1?'See results →':'Next question →';nb.focus()}
+if(root)root.querySelectorAll('.opt').forEach(b=>b.disabled=true);ok?good():bad();
+const d=root?root.querySelectorAll('.qdots i'):[];if(d[QZ.i])d[QZ.i].className=ok?'good':'bad'}
+function qMC(i){if(QZ.answered)return;const q=qCur();if(!q)return;const ok=i===q.a;
 document.querySelectorAll('#qin .opt').forEach(b=>{const j=+b.dataset.i;if(j===q.a)b.classList.add('right');else if(j===i&&!ok)b.classList.add('wrong')});
 qFeed(ok,ok?'':'The answer was <b>'+q.o[q.a]+'</b>.')}
 function qClick(s,f,m){if(QZ.answered||!QZ.await)return;const q=QZ.await,iv=(m%12-QZ.cfg.key+12)%12;
@@ -128,9 +163,11 @@ if(v===q.iv&&(q.str===undefined||k===q.str)&&(q.fret===undefined||x===q.fret)){
 const el=ping('qneck',k,x,'good');if(el){const t=el.querySelector('.dt');if(t)t.textContent=spellIn(mm%12,QZ.cfg.key,QZ.cfg.mode)}}}
 qFeed(ok,'You played <b>'+mname(m)+'</b>, string '+(6-s)+' fret '+f+'.')}
 function qFocus(){const q=$('qin')&&$('qin').querySelector('.qq');if(q)q.focus()}
-function qNext(){const qs=byId(LID).quiz;if(QZ.i>=qs.length-1){QZ.done=true;qRes();return}QZ.i++;qShow();qFocus()}
-function drillDone(l){return !!l&&(l.drills||[]).some(d=>CO.passed.has(d.id))}
-function qRes(){const l=byId(LID),qs=l.quiz,right=QZ.marks.filter(Boolean).length,need=Math.max(1,Math.round(qs.length*.7)),pass=right>=need,mk=topMistake(l);
+function qNext(){const qs=qList();if(!qs.length)return;if(QZ.i>=qs.length-1){QZ.done=true;qRes();return}QZ.i++;qShow();qFocus()}
+function drillDone(l){return !!l&&((l.drills||[]).some(d=>CO.passed.has(d.id))||(l.id==='r0'&&typeof DO!=='undefined'&&DO.done))}
+function qRes(){if(QZ.mix){if(typeof mixRes==='function')mixRes(QZ.marks.filter(Boolean).length,qList().length);return}
+const l=byId(LID),qs=l.quiz,right=QZ.marks.filter(Boolean).length,need=Math.max(1,Math.round(qs.length*.7)),pass=right>=need,mk=topMistake(l);
+if(typeof nextQuizResult==='function')nextQuizResult(l,right,qs.length);
 const b=$('qin');if(!b)return;let xp=0;
 if(pass){const first=!mastered.has(l.id);mastered.add(l.id);S.set('mastered',[...mastered]);xp=first?(P.xp+=30,30):earn('rep',5);saveP();prof();list();markStep('quiz');if(typeof nupDraw==='function')nupDraw();try{dailyHook('lesson')}catch(e){}try{storageAsk()}catch(e){}if(mastered.size===5){try{supportMile('lessons5')}catch(e){}}if(first&&mastered.size===1){S.set('learnExpanded',true);if(typeof learnApplyDisclosure==='function')learnApplyDisclosure()}
 const missed=ar('missed').filter(i=>i!==l.id);S.set('missed',missed);rqPass('quiz',l.id);
@@ -148,7 +185,7 @@ b.innerHTML='<div class="res"><div class="conf" id="qconf"></div><h3 tabindex="-
 (pass&&nx?'<button class="btn p" data-a="lesson" data-id="'+nx.id+'">Next lesson →</button>':'')+'</div></div>';
 if(pass)conf($('qconf'));
 const h=b.querySelector('h3');if(h)h.focus()}
-function renderPlay(){const b=$('pPlay');if(!b||!LID)return;const l=byId(LID),ds=l.drills||[];if(!ds.length)return;
+function renderPlay(){const b=$('pPlay');if(!b||!LID)return;const l=byId(LID);if(l.widget==='scaleRecipe'&&typeof nextRenderScale==='function'){nextRenderScale(l);return}if(l.widget==='scalePositions'&&typeof npRender==='function'){npRender();return}if(l.widget==='chordSlide'&&typeof ntRender==='function'){ntRender();return}if(l.widget==='fourthWheel'&&typeof nwRender==='function'){nwRender();return}if(l.widget==='groovePhrase'&&typeof ngRender==='function'){ngRender();return}if(l.widget==='dayOne'&&typeof doRender==='function'){doRender();return}const ds=l.drills||[];if(!ds.length)return;
 CO.di=cl(CO.di,0,ds.length-1);CO.ex=ds[CO.di];CO.idx=0;CO.oct=!!CO.ex.oct;CO.err='';cmissClear();
 b.innerHTML='<div class="coach" id="coach"><div class="conf" id="cconf"></div><div class="ch" style="margin-bottom:8px"><h2 style="font-size:13.5px">🎤 Play the notes</h2><span class="pill" id="cstat">mic off</span><span class="pill" id="cmidi">MIDI off</span><span class="pill" id="midiStatus">MIDI off</span><span class="pill" id="midi">MIDI off</span></div>'+
 '<p class="sub" id="cblurb" style="margin-bottom:4px;line-height:1.5"></p>'+
@@ -233,16 +270,18 @@ a.classList.toggle('ok',ok);if(ok&&!CO.st.fired)cmsg('Hold it… locking in.','h
 else{no.textContent='—';ce.textContent='play a note…';a.style.strokeDashoffset=163.4;a.classList.remove('ok')}}
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='coct'){CO.oct=e.target.checked;
 if(CO.on){const t=coachTarget();CM=CO.oct?t:null;drawNeck()}coachDraw()}});
-function openLesson(id,ph){const l=byId(id);if(!l)return;demoStop();coachStop(true);
+function openLesson(id,ph){const l=byId(id);if(!l)return;if(typeof mixReset==='function')mixReset();demoStop();coachStop(true);
 /* Every route into a lesson lands in the same panel, so the switch lives here rather than in
    each caller: a cross-track hint, a deep link and a next-step card all arrive the same way. */
 if(typeof tabShow==='function')tabShow($('studio'));
 TRACK=Object.keys(TRK).find(k=>TRK[k].indexOf(l)>=0)||'rock';LID=id;PH=ph||'learn';CO.di=0;
+/* A lesson that the style filter hides clears the filter to All, so the open lesson is always in the list. */
+if(!stylePass(l)){STYLESEL='all';S.set('style','all')}
 [...$('tracks').children].forEach(b=>b.classList.toggle('on',b.dataset.t===TRACK));
 $('studio').classList.add('open');$('stuio').hidden=false;
 setFocusMode(!TOURST.on && S.get('lessonFocus',true));
 list();renderStage();markStep('lesson');hashSet()}
-function closeStudio(){demoStop();coachStop(true);LID=null;$('studio').classList.remove('open');$('stuio').hidden=true;
+function closeStudio(){if(typeof mixReset==='function')mixReset();demoStop();coachStop(true);LID=null;$('studio').classList.remove('open');$('stuio').hidden=true;
 setFocusMode(false);
 list();renderStage();hashSet()}
 function setPhase(p){if(!LID)return;if(PH==='watch'&&p!=='watch')demoStop();if(PH==='play'&&p!=='play')coachStop(true);
@@ -250,7 +289,5 @@ PH=p;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.data
 ['learn','watch','prove','play'].forEach(x=>{const e=$('p'+x[0].toUpperCase()+x.slice(1));if(e)e.classList.toggle('on',x===p)});
 if(p==='watch')demoShow(DM.i,false);if(p==='prove'&&!QZ.done&&!QZ.marks.length)qShow();if(p==='play')renderPlay();hashSet()}
 $('tracks').onclick=e=>{const b=e.target.closest('.trk');if(!b)return;TRACK=b.dataset.t;
-[...$('tracks').children].forEach(x=>x.classList.toggle('on',x===b));demoStop();coachStop(true);LID=null;
-$('studio').classList.remove('open');$('stuio').hidden=true;
-setFocusMode(false);
-list();renderStage();hashSet()};
+[...$('tracks').children].forEach(x=>x.classList.toggle('on',x===b));closeStudio()};
+$('styles').onclick=e=>{const b=e.target.closest('.stl');if(b)setStyle(b.dataset.s)};

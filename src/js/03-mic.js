@@ -24,7 +24,7 @@ function hwLatSync(){const e=hwLatEntry();MIC.hwLat=e?cl(Math.round(+e.ms),0,600
  if(!e&&MIC.on){const k=hwKey();if(Object.keys(hwLatMap()).length&&!HWHINT.has(k)){HWHINT.add(k);try{toast('🎯 New input — recalibrate for accurate Highway timing','warn')}catch(x){}}}
  try{hwCalBadge()}catch(x){}return MIC.hwLat}
 function hwLatSet(ms,kind){const m=hwLatMap();m[hwKey()]={ms:cl(Math.round(+ms)||0,0,600),kind:kind==='line'?'line':'mic',label:MIC.prof.label||'',at:Date.now()};S.set('hwlat',m);
- const r=hwLatSync();try{if(typeof fwDraw==='function')fwDraw()}catch(x){}return r}
+ const r=hwLatSync();try{if(typeof firstStepsApply==='function')firstStepsApply()}catch(x){}return r}
 function hwCalNeeded(){return !!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)&&!S.get('hwcalno',false)&&!Object.keys(hwLatMap()).length}
 let MICTOK=0,MICREC=false;
 function micDetach(){if(MIC.stream){MIC.stream.getTracks().forEach(t=>{try{t.stop()}catch(e){}})}

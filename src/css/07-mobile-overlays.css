@@ -42,13 +42,11 @@ body.hero-min .hero{display:none}
 /* ── v2.8: settings menu + first-wins checklist ── */
 #navMenuP{position:absolute;right:10px;top:100%;z-index:455;display:flex;flex-direction:column;gap:10px;padding:12px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;max-width:calc(100vw - 20px)}
 #navMenuP[hidden]{display:none}.nmr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.fw{margin-top:10px;padding:10px;border:1px dashed var(--ln);border-radius:11px;background:var(--sf2)}
 .fwh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.fwh .btn{margin-left:auto}
 .fwl{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
 .fwl li{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.fwl li.ok .fwt{opacity:.6;text-decoration:line-through}
 .fwk{width:24px;height:24px;border-radius:50%;border:1px solid var(--ln);display:inline-flex;align-items:center;justify-content:center;font-size:12px}
 /* checklist must survive Focus mode (which hides every Learn child except #studio) */
-#panel-learn.lesson-focus > #firstWins{display:block!important;grid-column:span 12}
 #navMenuBtn{display:inline-flex!important;align-items:center}
 #hcD{text-align:center;margin:8px 0}.hcd{display:inline-block;width:12px;height:12px;border-radius:50%;margin:0 3px;background:currentColor;opacity:.25}.hcd.on{background:#4ade80;opacity:1}
 .dly{margin:0 0 9px;padding:10px 12px;border:1px solid var(--ln);border-radius:12px;background:var(--sf2)}.dly .fwh b{font-size:14px}.dly .dstr{margin-left:auto;font-weight:700}.dly .fwl{margin-top:8px}.dly .dgo{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
@@ -70,6 +68,9 @@ body.hero-min .hero{display:none}
 #songplay .sprow>input[type=range]{flex:1 1 120px;width:auto;min-width:90px;max-width:220px}
 #songplay .sprow>input#spSeek{flex:1 1 100%;width:100%;min-width:0;max-width:none}
 #songplay .spval{text-decoration:none;font-family:var(--m);font-size:11.5px;color:var(--br);min-width:40px}
+#songplay .spdpre{display:inline-flex;gap:4px}
+#songplay .spdpre .btn.s{padding:4px 8px;font-size:11px}
+#songplay .spdpre .btn.s.on{border-color:var(--br);color:var(--br)}
 #songplay .sptime{font-family:var(--m);font-size:12px;font-weight:700;min-width:0}
 #songplay #spTrack{min-width:0;overflow-wrap:anywhere}
 #songplay .spwarn{font-size:11.5px;font-weight:700;color:var(--warn);margin:6px 0 0;line-height:1.45}

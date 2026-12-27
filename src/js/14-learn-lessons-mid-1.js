@@ -1,9 +1,10 @@
 const MID=[
 {
 "id": "i1",
+"styles": ["rock", "blues", "metal"],
 "e": "🧩",
 "t": "Five Pentatonic Positions",
-"src": "Level Up · Intermediate · lesson 1",
+"src": "More Tools · lesson 1",
 "pre": "r2",
 "rule": "The minor pentatonic has <span class=\"k\">five positions</span> that tile the neck. Each one overlaps the next, and the whole pattern repeats an octave higher (12 frets up).",
 "why": "Neighbouring positions share one note on every string, so you can shift from box to box in the middle of a phrase without leaving the scale. Learn where the roots sit in each box and you always know where you are.",
@@ -178,9 +179,10 @@ const MID=[
 },
 {
 "id": "i2",
+"styles": ["rock", "metal", "blues"],
 "e": "🔨",
 "t": "Hammer-ons, Pull-offs & Slides",
-"src": "Level Up · Intermediate · lesson 2",
+"src": "More Tools · lesson 2",
 "pre": "p2",
 "rule": "Legato means sounding notes with the fretting hand: <span class=\"k\">hammer-on (h)</span> up, <span class=\"k\">pull-off (p)</span> down, <span class=\"k\">slide (/)</span> between frets.",
 "why": "Picking every note limits speed and tone. Legato gives smooth, fast lines with little picking effort — but only if the hammered and pulled notes are as loud and even as the picked ones.",
@@ -306,9 +308,10 @@ const MID=[
 },
 {
 "id": "i3",
+"styles": ["rock", "blues", "country"],
 "e": "☀️",
 "t": "Major vs Minor Pentatonic",
-"src": "Level Up · Intermediate · lesson 3",
+"src": "More Tools · lesson 3",
 "rule": "The <span class=\"k\">major pentatonic (1 2 3 5 6)</span> is the minor pentatonic in the same five shapes, moved <span class=\"k\">three frets down</span>: A major pentatonic is F# minor pentatonic.",
 "why": "Same box, different home note. Resolve to A and it sounds sweet and major; resolve to F# and the very same notes sound dark. Choose the pentatonic that matches the chord you are over.",
 "pts": [

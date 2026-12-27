@@ -1,9 +1,10 @@
 const ADV=[
 {
 "id": "a1",
+"styles": ["jazz", "metal", "funk"],
 "e": "🌀",
 "t": "The Altered Scale over Dominant 7ths",
-"src": "Level Up · Advanced · lesson 1",
+"src": "Advanced · lesson 1",
 "pre": "r5",
 "rule": "Over a dominant 7 chord that resolves, play the <span class=\"k\">altered scale (1 b2 #2 3 b5 #5 b7)</span> — the 7th mode of melodic minor. Shortcut: melodic minor a half step above the chord root.",
 "why": "Altered tones (b9, #9, b5, #5) pile on tension, and that tension resolves strongly to the I chord. Use them only where a V7 is resolving; over a static dominant they just sound wrong.",
@@ -127,9 +128,10 @@ const ADV=[
 },
 {
 "id": "a2",
+"styles": ["metal", "rock", "jazz"],
 "e": "🧹",
 "t": "Sweep & Economy Picking",
-"src": "Level Up · Advanced · lesson 2",
+"src": "Advanced · lesson 2",
 "pre": "r4",
 "rule": "Sweep picking plays <span class=\"k\">one pick stroke across several strings</span>: downstrokes while ascending to thinner strings, upstrokes while descending.",
 "why": "An arpeggio has one note per string, so a single sweeping stroke is more efficient than alternate picking. The catch is the fretting hand: it must release each note the instant the pick moves on, or the notes smear into a chord.",
@@ -253,9 +255,10 @@ const ADV=[
 },
 {
 "id": "a3",
+"styles": ["jazz", "blues", "funk"],
 "e": "🔗",
 "t": "Voice Leading & Guide Tones",
-"src": "Level Up · Advanced · lesson 3",
+"src": "Advanced · lesson 3",
 "gym": "prg",
 "pre": "c5",
 "chords": ["Dm7", "G7", "Cmaj7"],

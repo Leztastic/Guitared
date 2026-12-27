@@ -22,9 +22,6 @@ const m=$('mute');if(m&&m.parentNode){const b=document.createElement('button');b
 const fio=document.querySelector('.fio');if(fio){const h=document.createElement('button');h.type='button';h.className='btn s';h.id='heroBtn';h.onclick=()=>heroMin(!document.body.classList.contains('hero-min'),true);fio.appendChild(h);
 const p=document.createElement('button');p.type='button';p.className='btn s';p.id='primerBtn';p.textContent='📖 Beginner primer';p.onclick=primerOpen;fio.appendChild(p);heroMin(document.body.classList.contains('hero-min'),false)}
 setInterval(()=>{if(BEG.on&&mastered.size>=3)begUnlock(true);if(mastered.size>=1&&S.get('heroMin',null)===null)heroMin(true,true)},5000)},'beginner flow');
-/* ── v2.8: "First 3 wins" checklist, top-bar settings menu ── */
-/* v2.13.12: the old First 3 wins checklist now lives in the merged "Your first steps" card (36). */
-function fwDraw(){if(typeof firstStepsApply==='function')firstStepsApply()}
 safe(()=>{const nav=$('nav'),nt=nav&&nav.querySelector('.ntools');if(!nt)return;
 const btn=document.createElement('button');btn.type='button';btn.id='navMenuBtn';btn.className='navquick';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','navMenuP');btn.title='Level, theme and settings';
 const pnl=document.createElement('div');pnl.id='navMenuP';pnl.hidden=true;pnl.setAttribute('role','group');pnl.setAttribute('aria-label','Settings');

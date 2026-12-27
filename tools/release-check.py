@@ -168,7 +168,7 @@ def zipcheck(path):
     (ok if want and not not_in_zip else fail)('zip has all %d release files' % len(want) if want and not not_in_zip else 'zip is missing release files: ' + ', '.join(not_in_zip))
     for bad in ('.venv/', '__pycache__', 'src/parts_order.txt'):
         (ok if not any(bad in n for n in names) else fail)('zip has no ' + bad)
-    extra = [n for n in names if '/' in n and not (n.startswith('tests/') or n.startswith('tools/') or n.startswith('src/'))]
+    extra = [n for n in names if '/' in n and not (n.startswith('tests/') or n.startswith('tools/') or n.startswith('src/') or n.startswith('docs/'))]
     (ok if not extra else fail)('flat layout' if not extra else 'unexpected folders: ' + ', '.join(extra))
 
 def get(url):
