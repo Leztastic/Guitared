@@ -8,6 +8,8 @@ WHAT'S NEW IN 2.13.27
   through all of them, one per day. Hear it plays the riff on the app's guitar sound. Play it opens that
   lesson's Play step with the drill ready. The pick works offline and saves nothing.
 - Service worker: the cache name is now guitared-v2.13.27.
+- Amp saved rigs: the rig list now uses a list number as the option value, not the rig name, so a saved
+  name stays in label text only. This clears the fuzz test hit on a hostile saved rig name.
 - README: notes the riff of the day card.
 - Tests: new smoke group p28 covers the card (today's pick, the 18-riff cycle, a new riff the next day,
   Hear it, Play it opens the lesson drill, 390 px fit). p27 now checks the 2.13.27 version and docs.

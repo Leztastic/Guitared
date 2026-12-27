@@ -9167,10 +9167,12 @@ function ampRigDraw(pick){
  const s=$('ampRig');if(!s)return;
  while(s.firstChild)s.removeChild(s.firstChild);
  const o0=document.createElement('option');o0.value='';o0.textContent=AMP_RIGS.length?'— pick a saved rig ('+AMP_RIGS.length+') —':'— no saved rigs —';s.appendChild(o0);
- AMP_RIGS.forEach(r=>{const o=document.createElement('option');o.value=r.name;o.textContent=r.name+' · '+ampRigToneLabel(r.tone);s.appendChild(o)});
- s.value=pick&&AMP_RIGS.some(r=>r.name===pick)?pick:'';
+ AMP_RIGS.forEach((r,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=r.name+' · '+ampRigToneLabel(r.tone);s.appendChild(o)});
+ const pi=pick?AMP_RIGS.findIndex(r=>r.name===pick):-1;s.value=pi>=0?String(pi):'';
  const l=$('ampRigLoad'),d=$('ampRigDel');if(l)l.disabled=!s.value;if(d)d.disabled=!s.value;
  const note=$('ampRigNote');if(note)note.textContent=AMP_RIGS.length?AMP_RIGS.length+' saved in this browser (up to '+AMP_RIG_MAX+'). Pick one and press Load.':'Saved rigs stay in this browser. Type a name and press Save rig.'}
+/* The pick is the option value, never the rig name: a saved name stays in the label text only. */
+function ampRigPickName(v){if(v===''||v==null)return '';const r=AMP_RIGS[+v];return r?r.name:''}
 function ampRigSave(){
  const inp=$('ampRigName'),name=inp?inp.value.trim().slice(0,40):'';
  if(!name){ampRigMsg('Type a name for the rig first.','warn');if(inp)inp.focus();return false}
@@ -9369,14 +9371,14 @@ function ampInit(){ampToneInit();ampLoad();ampLabels();ampDraw();ampTuneIdle();
  AMP_RIGS=ampRigsLoad();ampRigDraw('');
  const rn=$('ampRigName');if(rn)rn.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ampRigSave()}};
  const rs=$('ampRigSave');if(rs)rs.onclick=ampRigSave;
- const rsel=$('ampRig');if(rsel)rsel.onchange=()=>{const id=rsel.value,l=$('ampRigLoad'),d=$('ampRigDel');if(l)l.disabled=!id;if(d)d.disabled=!id};
- const rl=$('ampRigLoad');if(rl)rl.onclick=()=>ampRigLoad(rsel?rsel.value:'');
- const rd=$('ampRigDel');if(rd)rd.onclick=()=>ampRigDelete(rsel?rsel.value:'');
+ const rsel=$('ampRig');if(rsel)rsel.onchange=()=>{const id=ampRigPickName(rsel.value),l=$('ampRigLoad'),d=$('ampRigDel');if(l)l.disabled=!id;if(d)d.disabled=!id};
+ const rl=$('ampRigLoad');if(rl)rl.onclick=()=>ampRigLoad(rsel?ampRigPickName(rsel.value):'');
+ const rd=$('ampRigDel');if(rd)rd.onclick=()=>ampRigDelete(rsel?ampRigPickName(rsel.value):'');
  ampClickDraw();ampSongDraw();
  setInterval(()=>{if(typeof CURTAB==='undefined'||CURTAB!=='amp')return;ampSongDraw();ampClickDraw()},350);
  ampDevices()}
 ampInit();
-if(typeof window!=='undefined')window.__gtdAmp={on:()=>AMP.on,muted:()=>AMP.muted,chainReady:()=>!!AMP.chain,tone:()=>AMP.tone,cfg:ampCfg,meter:()=>$('ampMeter')?$('ampMeter').style.width:'',start:ampStart,stop:ampStop,tune:()=>({note:$('ampTuneNote')?$('ampTuneNote').textContent:'',cents:$('ampTuneCents')?$('ampTuneCents').textContent:'',stat:$('ampTuneStat')?$('ampTuneStat').textContent:'',str:$('ampTuneStr')?$('ampTuneStr').textContent:'',hz:AMPT.hz}),fx:()=>({in:!!AMP.fxIn,conv:!!(AMP.fxConv&&AMP.fxConv.buffer),rev:AMP.fxRev?+AMP.fxRev.gain.value:null,mix:AMP.fxDlyWet?+AMP.fxDlyWet.gain.value:null,fb:AMP.fxFb?+AMP.fxFb.gain.value:null,dly:AMP.fxDly?+AMP.fxDly.delayTime.value:null}),click:()=>({on:typeof MT!=='undefined'&&MT.on,bpm:typeof MT!=='undefined'?MT.bpm:0,vol:AMP.clickVol,mb:typeof MB!=='undefined'&&MB?+MB.gain.value:null}),rigs:()=>AMP_RIGS.map(r=>Object.assign({},r)),saveRig:ampRigSave,loadRig:ampRigLoad,delRig:ampRigDelete};
+if(typeof window!=='undefined')window.__gtdAmp={on:()=>AMP.on,muted:()=>AMP.muted,chainReady:()=>!!AMP.chain,tone:()=>AMP.tone,cfg:ampCfg,meter:()=>$('ampMeter')?$('ampMeter').style.width:'',rigName:ampRigPickName,start:ampStart,stop:ampStop,tune:()=>({note:$('ampTuneNote')?$('ampTuneNote').textContent:'',cents:$('ampTuneCents')?$('ampTuneCents').textContent:'',stat:$('ampTuneStat')?$('ampTuneStat').textContent:'',str:$('ampTuneStr')?$('ampTuneStr').textContent:'',hz:AMPT.hz}),fx:()=>({in:!!AMP.fxIn,conv:!!(AMP.fxConv&&AMP.fxConv.buffer),rev:AMP.fxRev?+AMP.fxRev.gain.value:null,mix:AMP.fxDlyWet?+AMP.fxDlyWet.gain.value:null,fb:AMP.fxFb?+AMP.fxFb.gain.value:null,dly:AMP.fxDly?+AMP.fxDly.delayTime.value:null}),click:()=>({on:typeof MT!=='undefined'&&MT.on,bpm:typeof MT!=='undefined'?MT.bpm:0,vol:AMP.clickVol,mb:typeof MB!=='undefined'&&MB?+MB.gain.value:null}),rigs:()=>AMP_RIGS.map(r=>Object.assign({},r)),saveRig:ampRigSave,loadRig:ampRigLoad,delRig:ampRigDelete};
 if(typeof window!=='undefined')window.__gtdTab={parse:(t,o)=>parseTab(t,o),all:()=>allTabs(),TAB:TAB};
 if(typeof window!=='undefined')window.__gtdDaily={get:dailyGet,hook:dailyHook,bump:streakBump,now:streakNow,P:P,S:S};
 /* ── v2.11: support dialog, milestone banner, honor-system Supporter theme ──
